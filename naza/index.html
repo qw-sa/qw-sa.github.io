@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>حاسبة تعويض نزع الملكية</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 400 400%22%3E%3Cdefs%3E%3ClinearGradient id=%22qg%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%232a6fd0%22/%3E%3Cstop offset=%221%22 stop-color=%22%2303398a%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx=%22200%22 cy=%22200%22 r=%22200%22 fill=%22url%28%23qg%29%22/%3E%3Cpath d=%22M95 400V120l70-30v310M235 400V60l80 35v305%22 fill=%22none%22 stroke=%22%23ffffff%22 stroke-opacity=%22.10%22 stroke-width=%2210%22/%3E%3Ctext x=%22200%22 y=%22182%22 text-anchor=%22middle%22 font-family=%22Cairo%2CTajawal%2Csans-serif%22 font-weight=%22800%22 font-size=%2284%22 fill=%22%23ffffff%22%3E%D8%A7%D9%84%D9%82%D8%A7%D9%86%D9%88%D9%86%3C/text%3E%3Ctext x=%22200%22 y=%22282%22 text-anchor=%22middle%22 font-family=%22Cairo%2CTajawal%2Csans-serif%22 font-weight=%22800%22 font-size=%2284%22 fill=%22%23ffffff%22%3E%D8%A7%D9%84%D8%B9%D9%82%D8%A7%D8%B1%D9%8A%3C/text%3E%3C/svg%3E">
+<link rel="canonical" href="https://qw-sa.github.io/naza/">
+<meta name="description" content="حاسبة تفاعلية: كم تعويضك إذا نُزعت ملكية عقارك أو وُضعت اليد عليه مؤقتاً للمصلحة العامة؟ القيمة السوقية + ٢٠٪ + الأضرار، والنزع الجزئي، وأجرة المثل، ومواعيد الاعتراض بالتاريخ، وفق النظام الجديد 1447هـ.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_SA">
+<meta property="og:site_name" content="القانون العقاري">
+<meta property="og:title" content="حاسبة تعويض نزع الملكية: كم تستحق؟">
+<meta property="og:description" content="القيمة السوقية + ٢٠٪ + الأضرار. احسب تعويضك واعرف مواعيد الاعتراض بالتاريخ وفق نظام نزع ملكية العقارات الجديد.">
+<meta property="og:url" content="https://qw-sa.github.io/naza/">
+<meta property="og:image" content="https://qw-sa.github.io/naza/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="حاسبة تعويض نزع الملكية: كم تستحق؟">
+<meta name="twitter:description" content="القيمة السوقية + ٢٠٪ + الأضرار. احسب تعويضك واعرف مواعيد الاعتراض بالتاريخ.">
+<meta name="twitter:image" content="https://qw-sa.github.io/naza/og.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=Tajawal:wght@400;500;700&display=swap">
+<style>
+/* القانون العقاري — "المخطط المساحي": blueprint grid band, a land parcel with a dashed cut line, and the result printed as a compensation statement */
+:root{
+  --bg:#eef3fa; --paper:#ffffff; --ink:#13203a; --muted:#56637a; --line:#d6dfec; --grid:rgba(29,94,184,.07);
+  --blue:#0a47a8; --blue2:#1d5eb8; --soft:#e5eefb; --hi:#a9d0ff; --cut:#e0453a;
+  --ok:#1f6e4a; --ok-soft:#e1f1e7; --warn:#9a6410; --warn-soft:#f8ecd6; --no:#a2271b; --no-soft:#f7e2de;
+  --f-display:"Cairo","Tajawal",sans-serif; --f-body:"Tajawal",Tahoma,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0a1220; --paper:#111b2e; --ink:#e3e9f4; --muted:#9eabc0; --line:#25334c; --grid:rgba(127,179,255,.06);
+  --blue:#7fb3ff; --blue2:#5c9cf5; --soft:#15284a; --hi:#a9d0ff; --cut:#ff7a6e;
+  --ok:#6fcf9b; --ok-soft:#133024; --warn:#e8b863; --warn-soft:#342814; --no:#f08c7f; --no-soft:#3a1c19; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0a1220; --paper:#111b2e; --ink:#e3e9f4; --muted:#9eabc0; --line:#25334c; --grid:rgba(127,179,255,.06);
+  --blue:#7fb3ff; --blue2:#5c9cf5; --soft:#15284a; --hi:#a9d0ff; --cut:#ff7a6e;
+  --ok:#6fcf9b; --ok-soft:#133024; --warn:#e8b863; --warn-soft:#342814; --no:#f08c7f; --no-soft:#3a1c19; color-scheme:dark}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16.5px;line-height:1.75;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px}
+h1,h2,h3{font-family:var(--f-display);line-height:1.3;margin:0}
+a{color:var(--blue)}
+.wrap{max-width:1080px;margin:0 auto;padding-inline:max(16px,env(safe-area-inset-left,0px))}
+.num{font-variant-numeric:tabular-nums}
+
+/* band */
+.band{background:#0a47a8;background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(135deg,#0345a0,#1d5eb8 60%,#2a6fd0);
+  background-size:24px 24px,24px 24px,100% 100%;color:#f2f6fd;padding-block:22px 30px;position:relative;overflow:hidden}
+.band .wrap{display:grid;gap:16px;position:relative;z-index:1}
+.acct{display:flex;align-items:center;gap:12px}
+.acct svg{width:52px;height:52px;flex:none;border-radius:50%;box-shadow:0 0 0 2px rgba(255,255,255,.5)}
+.acct b{font-family:var(--f-display);font-size:1.3rem;display:block;line-height:1.2}
+.acct span{font-size:.85rem;opacity:.75}
+.acct .kind{margin-inline-start:auto;border:1px solid var(--hi);color:var(--hi);border-radius:4px;padding:2px 10px;font-size:.8rem;opacity:1}
+.hero{display:grid;gap:18px;align-items:center}
+@media(min-width:820px){.hero{grid-template-columns:1.35fr 1fr}}
+.band h1{font-size:clamp(2rem,6.4vw,3.2rem);color:#fff}
+.band h1 em{font-style:normal;color:var(--hi)}
+.band .lead{max-width:60ch;opacity:.9;margin:.4rem 0 0}
+.formula{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px;font-family:var(--f-display);font-weight:700}
+.formula span{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);border-radius:8px;padding:4px 12px}
+.formula i{font-style:normal;opacity:.7}
+.parcel{width:100%;max-width:360px;justify-self:center}
+.facts{display:flex;flex-wrap:wrap;gap:8px;font-size:.82rem}
+.facts span{border:1px dashed rgba(255,255,255,.4);border-radius:4px;padding:2px 10px}
+
+/* layout */
+main{padding-block:26px 40px}
+.grid{display:grid;gap:20px}
+@media(min-width:960px){.grid{grid-template-columns:1fr 1fr;align-items:start}.res{position:sticky;top:14px}}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px}
+.step{display:flex;gap:10px;align-items:center;margin-bottom:10px}
+.step b{width:30px;height:30px;border-radius:8px;background:var(--blue);color:#fff;display:grid;place-items:center;font-family:var(--f-display);flex:none}
+:root[data-theme="dark"] .step b{color:#0a1220}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .step b{color:#0a1220}}
+.step h2{font-size:1.12rem}
+.q{border-top:1px dashed var(--line);padding-top:14px;margin-top:14px}
+.q:first-of-type{border-top:0;margin-top:0;padding-top:0}
+.q > label,.q > .lbl{display:block;font-weight:700;margin-bottom:6px}
+.hint{color:var(--muted);font-size:.88rem;margin:4px 0 0}
+.seg{position:relative;display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg label{display:block;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer;background:var(--paper);line-height:1.45}
+.seg label small{display:block;color:var(--muted);font-size:.8rem;font-weight:400}
+.seg input:checked + label{border-color:var(--blue);background:var(--soft);box-shadow:inset 0 0 0 1px var(--blue)}
+.seg input:focus-visible + label{outline:3px solid var(--hi);outline-offset:2px}
+.row{display:grid;gap:10px;grid-template-columns:1fr 1fr}
+.row.one{grid-template-columns:1fr}
+.fld{display:grid;gap:4px}
+.fld span{font-size:.86rem;color:var(--muted)}
+.inp{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:10px;background:var(--paper);overflow:hidden}
+.inp:focus-within{border-color:var(--blue)}
+.inp input{flex:1;min-width:0;border:0;background:transparent;color:var(--ink);font:inherit;font-size:1.05rem;padding:9px 12px;outline:0}
+.inp em{font-style:normal;color:var(--muted);font-size:.82rem;padding-inline:10px;white-space:nowrap}
+input[type=date]{color-scheme:light dark}
+.hide{display:none!important}
+.note{border-radius:10px;padding:10px 12px;font-size:.9rem;margin-top:10px}
+.note.warn{background:var(--warn-soft);color:var(--warn)}
+.note.ok{background:var(--ok-soft);color:var(--ok)}
+.note.no{background:var(--no-soft);color:var(--no)}
+.note.info{background:var(--soft);color:var(--ink)}
+
+/* statement */
+.stmt{background:var(--paper);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.stmt-h{background:var(--blue);color:#fff;padding:14px 18px;display:flex;justify-content:space-between;gap:10px;align-items:center;
+  background-image:linear-gradient(rgba(255,255,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.08) 1px,transparent 1px);background-size:18px 18px}
+:root[data-theme="dark"] .stmt-h{background-color:#0b3a85}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .stmt-h{background-color:#0b3a85}}
+.stmt-h h2{font-size:1.1rem}
+.stmt-h small{opacity:.8;font-size:.8rem}
+.stmt table{width:100%;border-collapse:collapse}
+.stmt td{padding:10px 18px;border-bottom:1px dashed var(--line);vertical-align:top}
+.stmt td:last-child{text-align:left;white-space:nowrap;font-weight:700;font-family:var(--f-display)}
+.stmt td small{display:block;color:var(--muted);font-size:.8rem;font-weight:400;font-family:var(--f-body)}
+.stmt tr.sub td{color:var(--muted)}
+.total{padding:16px 18px;display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;border-top:3px double var(--blue)}
+.total b{font-family:var(--f-display);font-size:1rem}
+.total strong{font-family:var(--f-display);font-size:clamp(1.6rem,5vw,2.1rem);color:var(--blue)}
+.empty{padding:22px 18px;color:var(--muted)}
+.extra{padding:0 18px 16px}
+.acts{display:flex;gap:8px;flex-wrap:wrap;padding:0 18px 18px}
+.btn{font:inherit;font-weight:700;border-radius:10px;padding:8px 14px;cursor:pointer;border:1.5px solid var(--blue);background:var(--blue);color:#fff}
+.btn.ghost{background:transparent;color:var(--blue)}
+:root[data-theme="dark"] .btn:not(.ghost){color:#0a1220}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn:not(.ghost){color:#0a1220}}
+
+/* timeline */
+.tl{list-style:none;margin:0;padding:0;position:relative}
+.tl li{position:relative;padding:0 30px 16px 0}
+.tl li::before{content:"";position:absolute;right:8px;top:8px;bottom:-8px;width:2px;background:var(--line)}
+.tl li:last-child::before{display:none}
+.tl li::after{content:"";position:absolute;right:2px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--paper);border:3px solid var(--blue)}
+.tl li.urgent::after{border-color:var(--cut)}
+.tl li.past::after{border-color:var(--muted);background:var(--muted)}
+.tl b{display:block}
+.tl .d{font-family:var(--f-display);font-weight:700;color:var(--blue)}
+.tl li.urgent .d{color:var(--cut)}
+.tl li.past .d{color:var(--muted)}
+.tl p{margin:2px 0 0;font-size:.9rem;color:var(--muted)}
+
+.rights{display:grid;gap:12px;margin-top:20px}
+@media(min-width:720px){.rights{grid-template-columns:1fr 1fr}}
+.rights article{background:var(--paper);border:1px solid var(--line);border-inline-start:4px solid var(--blue);border-radius:12px;padding:14px 16px}
+.rights h3{font-size:1rem;margin-bottom:4px}
+.rights p{margin:0;font-size:.93rem}
+.rights cite{display:block;font-style:normal;color:var(--muted);font-size:.8rem;margin-top:6px}
+.sec-t{font-size:1.3rem;margin:34px 0 4px}
+.sec-t + p{color:var(--muted);margin:0}
+
+footer{background:linear-gradient(135deg,#072f73,#0a3f94);color:#f2f6fd;font-size:.84rem}
+footer .wrap{display:grid;gap:8px;padding-block:22px 30px}
+footer .acct svg{width:34px;height:34px}
+footer p{opacity:.85;margin:0}
+footer a{color:#cfe3ff}
+.acct a{color:inherit;font-weight:700;text-decoration:none}
+@media print{.band,.grid>.card,footer,.acts{display:none}.res{position:static}}
+</style>
+</head>
+<body>
+<header class="band">
+ <div class="wrap">
+  <div class="acct"><svg aria-hidden="true" viewBox="0 0 400 400"><defs><linearGradient id="qg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a6fd0"/><stop offset="1" stop-color="#03398a"/></linearGradient></defs><circle cx="200" cy="200" r="200" fill="url(#qg)"/><path d="M95 400V120l70-30v310M235 400V60l80 35v305" fill="none" stroke="#ffffff" stroke-opacity=".10" stroke-width="10"/><text x="200" y="182" text-anchor="middle" font-family="Cairo,Tajawal,sans-serif" font-weight="800" font-size="84" fill="#ffffff">القانون</text><text x="200" y="282" text-anchor="middle" font-family="Cairo,Tajawal,sans-serif" font-weight="800" font-size="84" fill="#ffffff">العقاري</text></svg><div><b>القانون العقاري</b><span class="h"><a href="https://x.com/re_laws" target="_blank" rel="noopener" dir="ltr">@re_laws</a> · مصدرك الموثوق لأحدث القوانين والأنظمة العقارية</span></div><span class="kind">أداة نظامية</span></div>
+  <div class="hero">
+   <div>
+    <h1>نُزعت ملكية عقارك؟ <em>احسب تعويضك</em></h1>
+    <p class="lead">نظام نزع ملكية العقارات الجديد يعطيك القيمة السوقية وفوقها ٢٠٪، ومقابل الأضرار، وأجرة المثل إذا أخليت قبل الصرف. أدخل أرقام عقارك، وتطلع لك قائمة بتعويضك المتوقع ومواعيدك المهمة بالتاريخ.</p>
+    <div class="formula" aria-label="معادلة التعويض"><span>القيمة السوقية</span><i>+</i><span>٢٠٪ منها</span><i>+</i><span>الأضرار</span></div>
+   </div>
+   <svg class="parcel" viewBox="0 0 360 230" aria-hidden="true">
+    <g fill="none" stroke="#fff" stroke-width="2">
+     <path d="M30 40 L300 22 L335 190 L48 208 Z" fill="rgba(255,255,255,.08)"/>
+     <path d="M30 40 L120 34 L136 202 L48 208 Z" fill="rgba(224,69,58,.28)" stroke="none"/>
+     <path d="M120 34 L136 202" stroke="#ff8d84" stroke-width="3" stroke-dasharray="9 7"/>
+     <rect x="170" y="70" width="90" height="70" stroke-opacity=".8"/>
+     <path d="M170 105 h90 M215 70 v70" stroke-opacity=".4"/>
+    </g>
+    <g font-family="Cairo,sans-serif" font-weight="700" fill="#fff" text-anchor="middle">
+     <text x="82" y="126" font-size="15">منزوع</text>
+     <text x="250" y="178" font-size="14" opacity=".8">الجزء الباقي</text>
+    </g>
+    <g fill="#fff" opacity=".55" font-family="Tajawal,sans-serif" font-size="11" text-anchor="middle"><text x="165" y="16">٢٧٠ م</text><text x="345" y="110" transform="rotate(78 345 110)">١٧٠ م</text></g>
+   </svg>
+  </div>
+  <div class="facts"><span>نظام نزع ملكية العقارات للمصلحة العامة ووضع اليد المؤقت (م/56، 1447هـ)</span><span>يحل محل نظام 1424هـ</span><span>آخر مراجعة: ٢٩ نوفمبر ٢٠٢٦م</span></div>
+ </div>
+</header>
+
+<main class="wrap">
+ <div class="grid">
+  <div class="card" id="form">
+   <div class="step"><b>١</b><h2>وش وضع عقارك؟</h2></div>
+   <div class="q">
+    <div class="seg" role="radiogroup" aria-label="نوع الإجراء">
+     <input type="radio" name="kind" id="k-full" value="full" checked><label for="k-full">نزع العقار كاملاً<small>الدولة تأخذ العقار كله</small></label>
+     <input type="radio" name="kind" id="k-part" value="part"><label for="k-part">نزع جزء منه<small>طريق أو توسعة تأخذ جزءاً</small></label>
+     <input type="radio" name="kind" id="k-temp" value="temp"><label for="k-temp">وضع يد مؤقت<small>تستخدمه الجهة مدة ثم ترده</small></label>
+    </div>
+   </div>
+
+   <div class="q" id="g-type">
+    <span class="lbl">نوع العقار</span>
+    <div class="seg">
+     <input type="radio" name="ptype" id="p-built" value="built" checked><label for="p-built">مبنى أو أرض عادية</label>
+     <input type="radio" name="ptype" id="p-grant" value="grant"><label for="p-grant">أرض منحة لم تُطوّر<small>بلا بناء أو زراعة</small></label>
+    </div>
+   </div>
+
+   <div class="step" style="margin-top:22px"><b>٢</b><h2>أرقام العقار</h2></div>
+
+   <div id="g-own">
+    <div class="q">
+     <span class="lbl">كيف تعرف قيمة عقارك؟</span>
+     <div class="seg">
+      <input type="radio" name="vmode" id="v-total" value="total" checked><label for="v-total">أعرف القيمة الإجمالية</label>
+      <input type="radio" name="vmode" id="v-m2" value="m2"><label for="v-m2">بالمساحة وسعر المتر</label>
+     </div>
+     <p class="hint">التقييم الرسمي يجريه ٣ مقيّمين معتمدين ويُعتمد متوسطهم. ضع تقديرك لسعر السوق اليوم لتعرف الرقم التقريبي.</p>
+    </div>
+    <div class="q" id="g-total">
+     <div class="row one"><label class="fld"><span>القيمة السوقية للعقار كاملاً</span><div class="inp"><input id="total" inputmode="decimal" placeholder="مثال: ١٬٥٠٠٬٠٠٠"><em>ريال</em></div></label></div>
+    </div>
+    <div class="q hide" id="g-m2">
+     <div class="row">
+      <label class="fld"><span>المساحة في الصك</span><div class="inp"><input id="aDeed" inputmode="decimal" placeholder="٦٢٥"><em>م²</em></div></label>
+      <label class="fld"><span>المساحة على الطبيعة (اختياري)</span><div class="inp"><input id="aReal" inputmode="decimal" placeholder="٦١٠"><em>م²</em></div></label>
+      <label class="fld"><span>سعر متر الأرض</span><div class="inp"><input id="pm2" inputmode="decimal" placeholder="٢٬٤٠٠"><em>ريال</em></div></label>
+      <label class="fld"><span>قيمة المبنى (اختياري)</span><div class="inp"><input id="bldg" inputmode="decimal" placeholder="٠"><em>ريال</em></div></label>
+     </div>
+     <p class="hint" id="areaNote"></p>
+    </div>
+
+    <div class="q hide" id="g-part">
+     <span class="lbl">الجزء المنزوع</span>
+     <div class="row">
+      <label class="fld"><span>نسبة الجزء المنزوع من العقار</span><div class="inp"><input id="pct" inputmode="decimal" placeholder="٣٠"><em>٪</em></div></label>
+      <label class="fld"><span>أو مساحته</span><div class="inp"><input id="aTaken" inputmode="decimal" placeholder="١٨٠"><em>م²</em></div></label>
+     </div>
+     <span class="lbl" style="margin-top:12px">هل الجزء الباقي صالح للانتفاع؟</span>
+     <div class="seg">
+      <input type="radio" name="rem" id="r-yes" value="yes" checked><label for="r-yes">نعم، يُنتفع به</label>
+      <input type="radio" name="rem" id="r-no" value="no"><label for="r-no">لا، صار لا يُنتفع به<small>أو إصلاحه يكلف مثل نزعه</small></label>
+     </div>
+     <div class="row" id="g-repair" style="margin-top:10px">
+      <label class="fld"><span>تكاليف إصلاح الباقي</span><div class="inp"><input id="repair" inputmode="decimal" placeholder="٠"><em>ريال</em></div></label>
+      <label class="fld"><span>نقص قيمة الباقي</span><div class="inp"><input id="drop" inputmode="decimal" placeholder="٠"><em>ريال</em></div></label>
+     </div>
+    </div>
+
+    <div class="q">
+     <label class="fld"><span>الأضرار الناتجة عن النزع (اختياري): نقل، سكن مؤقت، توقف نشاط..</span><div class="inp"><input id="dmg" inputmode="decimal" placeholder="٠"><em>ريال</em></div></label>
+    </div>
+
+    <div class="q">
+     <span class="lbl">هل أخليت العقار قبل أن تستلم التعويض؟</span>
+     <div class="seg">
+      <input type="radio" name="early" id="e-no" value="no" checked><label for="e-no">لا</label>
+      <input type="radio" name="early" id="e-yes" value="yes"><label for="e-yes">نعم، أخليت قبل الصرف</label>
+     </div>
+     <div class="row hide" id="g-early" style="margin-top:10px">
+      <label class="fld"><span>أجرة المثل الشهرية</span><div class="inp"><input id="eRent" inputmode="decimal" placeholder="٥٬٠٠٠"><em>ريال</em></div></label>
+      <label class="fld"><span>أشهر الانتظار</span><div class="inp"><input id="eMon" inputmode="decimal" placeholder="٦"><em>شهر</em></div></label>
+     </div>
+    </div>
+   </div>
+
+   <div id="g-tmp" class="hide">
+    <div class="q">
+     <div class="row">
+      <label class="fld"><span>أجرة المثل الشهرية للعقار</span><div class="inp"><input id="tRent" inputmode="decimal" placeholder="٨٬٠٠٠"><em>ريال</em></div></label>
+      <label class="fld"><span>مدة وضع اليد</span><div class="inp"><input id="tMon" inputmode="decimal" placeholder="١٨"><em>شهر</em></div></label>
+     </div>
+     <p class="hint">أجرة المثل: ما يُؤجَّر به عقار مماثل في نفس الموقع. الحد الأقصى ٣ سنوات، تُمدد ٣ سنوات أخرى فقط بموافقتك.</p>
+     <div id="tNote"></div>
+    </div>
+    <div class="q">
+     <label class="fld"><span>الأضرار الناتجة عن وضع اليد (اختياري)</span><div class="inp"><input id="tDmg" inputmode="decimal" placeholder="٠"><em>ريال</em></div></label>
+    </div>
+   </div>
+
+   <div class="step" style="margin-top:22px"><b>٣</b><h2>تواريخك (اختياري)</h2></div>
+   <p class="hint" style="margin-top:-4px">أدخل ما تعرفه، ونحسب لك المواعيد بالتاريخ.</p>
+   <div class="q">
+    <div class="row">
+     <label class="fld"><span>تاريخ إبلاغك بقرار البدء في النزع</span><div class="inp"><input type="date" id="dStart"></div></label>
+     <label class="fld"><span>تاريخ علمك بقرار تعترض عليه</span><div class="inp"><input type="date" id="dObj"></div></label>
+     <label class="fld"><span>تاريخ استلامك التعويض</span><div class="inp"><input type="date" id="dPaid"></div></label>
+    </div>
+    <p class="hint">«قرار تعترض عليه»: قرار البدء أو قرار اعتماد التقييم (مبلغ التعويض). إذا لم يُبلغك أحد وعرفت من الجريدة الرسمية، فأنت تُعد مبلَّغاً بعد ٣٠ يوماً من النشر.</p>
+   </div>
+  </div>
+
+  <aside class="res">
+   <div class="stmt" id="stmt" aria-live="polite">
+    <div class="stmt-h"><div><h2 id="stTitle">بيان التعويض المتوقع</h2><small>تقدير تثقيفي، والرقم النهائي من قرار اعتماد التقييم</small></div></div>
+    <div id="stBody"><p class="empty">أدخل قيمة العقار، ويظهر لك البيان هنا.</p></div>
+    <div class="acts"><button class="btn" id="copy" type="button">نسخ البيان</button><button class="btn ghost" id="print" type="button">طباعة</button></div>
+   </div>
+   <div class="card" style="margin-top:16px">
+    <div class="step"><b>⏱</b><h2>مواعيدك المهمة</h2></div>
+    <ol class="tl" id="tl"></ol>
+   </div>
+  </aside>
+ </div>
+
+ <h2 class="sec-t">حقوقك في سطور</h2>
+ <p>من نص النظام الجديد، ومع كل حق رقم مادته.</p>
+ <div class="rights">
+  <article><h3>ما يُنزع عقارك إلا لمصلحة عامة</h3><p>وبتعويض عادل، وبشرط ألا تتوفر أرض للدولة تفي بالغرض، وألا يصدر قرار البدء قبل توفر المال للتعويض.</p><cite>المواد ٢ و٤ و١٠</cite></article>
+  <article><h3>التعويض قبل الإخلاء</h3><p>الأصل أن يُصرف تعويضك كاملاً قبل موعد الإخلاء. وإن أخليت قبل الصرف فلك أجرة المثل للمدة وفوقها ١٠٪.</p><cite>المادتان ٢٣ و٢٤</cite></article>
+  <article><h3>تأخر الصرف ٣ سنوات؟</h3><p>لك أن تطلب إعادة التقدير إذا لم يكتمل الصرف خلال ٣ سنوات من قرار البدء، ما لم يكن التأخير بسببك، ويُعتمد التقدير الأعلى.</p><cite>المادة ٢٣</cite></article>
+  <article><h3>سعر يوم الوقوف لا يوم الصرف</h3><p>تُحسب القيمة على تاريخ أول وقوف للمقيّم على العقار، وما تبنيه أو تضيفه بعد نشر قرار البدء لا يُحسب.</p><cite>المادة ٢٠</cite></article>
+  <article><h3>مساحة الصك والطبيعة</h3><p>إذا اختلفتا يُعوَّض على الأقل منهما، ويبقى لك حق إثبات ملكية الجزء المستبعد.</p><cite>المادة ٢١</cite></article>
+  <article><h3>إعفاء عند شراء البديل</h3><p>تُعفى من ضريبة التصرفات العقارية إذا اشتريت عقاراً بديلاً خلال ٥ سنوات من استلام التعويض، في حدود مبلغ التعويض.</p><cite>المادة ١٧</cite></article>
+  <article><h3>تعويض عيني برضاك</h3><p>الأصل النقد، ويجوز عقار بديل أو حصص في المشروع إذا رضيت. وأرض المنحة غير المطورة يجوز تعويضها بمنحة بديلة أعلى قيمة بـ٢٠٪ إلى ٤٠٪.</p><cite>المواد ١٦ و١٨ و١٩</cite></article>
+  <article><h3>أُلغي المشروع؟ استرد عقارك</h3><p>لك طلب استرداده خلال سنة من إبلاغك بانتفاء الحاجة، بشرط رد التعويض، ومدة إخلائك تُعامل كوضع يد مؤقت.</p><cite>المادة ٣٢</cite></article>
+  <article><h3>المستأجر وغير المالك</h3><p>النظام لا يمنع غير المالكين المتضررين، كالمستأجر، من طلب التعويض عن ضررهم.</p><cite>المادة ٣٠</cite></article>
+  <article><h3>تقدر تبيع عقارك</h3><p>البيع جائز بعد قرار النزع، ويحل المشتري محلك، وعليك إبلاغه. لكن يُمنع تقسيم الأرض أو دمجها أو الترخيص عليها من تاريخ إبلاغك.</p><cite>المادتان ٣١ و٣٤</cite></article>
+ </div>
+</main>
+
+<footer>
+ <div class="wrap">
+  <div class="acct"><svg aria-hidden="true" viewBox="0 0 400 400"><defs><linearGradient id="qg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a6fd0"/><stop offset="1" stop-color="#03398a"/></linearGradient></defs><circle cx="200" cy="200" r="200" fill="url(#qg)"/><path d="M95 400V120l70-30v310M235 400V60l80 35v305" fill="none" stroke="#ffffff" stroke-opacity=".10" stroke-width="10"/><text x="200" y="182" text-anchor="middle" font-family="Cairo,Tajawal,sans-serif" font-weight="800" font-size="84" fill="#ffffff">القانون</text><text x="200" y="282" text-anchor="middle" font-family="Cairo,Tajawal,sans-serif" font-weight="800" font-size="84" fill="#ffffff">العقاري</text></svg><div><b>القانون العقاري</b><span>تابعنا على X: <a href="https://x.com/re_laws" target="_blank" rel="noopener" dir="ltr">@re_laws</a> · مصدرك الموثوق لأحدث القوانين والأنظمة العقارية</span></div></div>
+  <p>المصادر: نظام نزع ملكية العقارات للمصلحة العامة ووضع اليد المؤقت على العقار، الصادر بالمرسوم الملكي م/56 وقرار مجلس الوزراء (177) في 1447/03/03هـ، والمنشور في جريدة أم القرى 1447/03/27هـ (<a href="https://uqn.gov.sa/details?p=27461" target="_blank" rel="noopener">نص النظام</a>)، والمادة الثامنة من نظام المرافعات أمام ديوان المظالم (مدة التظلم ورفع الدعوى). الجهة المختصة: الهيئة العامة لعقارات الدولة.</p>
+  <p>تنبيه: النظام لم يحدد مدة خاصة للاعتراض (المادة ٣٦ تحيل إلى الإجراءات النظامية)، والمواعيد المعروضة هي القاعدة العامة في ديوان المظالم، وقد تضيف اللائحة التنفيذية تفاصيل. الحاسبة تقدير تثقيفي ولا تغني عن استشارة محامٍ، والرقم النهائي ما يعتمده محافظ الهيئة بناءً على تقارير المقيّمين المعتمدين.</p>
+ </div>
+</footer>
+
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const AR='٠١٢٣٤٥٦٧٨٩', FA='۰۱۲۳۴۵۶۷۸۹';
+function num(id){let v=($(id).value||'').replace(/[٠-٩]/g,d=>AR.indexOf(d)).replace(/[۰-۹]/g,d=>FA.indexOf(d)).replace(/[٬,\s]/g,'').replace('٫','.');const n=parseFloat(v);return isFinite(n)&&n>0?n:0}
+const fmt=n=>Math.round(n).toLocaleString('ar-SA');
+const R=n=>fmt(n)+' ريال';
+const val=name=>document.querySelector('input[name="'+name+'"]:checked').value;
+const show=(id,on)=>$(id).classList.toggle('hide',!on);
+function dt(d){try{const g=d.toLocaleDateString('ar-SA-u-ca-gregory-nu-arab',{day:'numeric',month:'long',year:'numeric'});const h=d.toLocaleDateString('ar-SA-u-ca-islamic-umalqura-nu-arab',{day:'numeric',month:'long',year:'numeric'});return g+'م ('+h+')'}catch(e){return d.toISOString().slice(0,10)}}
+function add(d,days){const x=new Date(d);x.setDate(x.getDate()+days);return x}
+function addY(d,y){const x=new Date(d);x.setFullYear(x.getFullYear()+y);return x}
+function getDate(id){const v=$(id).value;if(!v)return null;const d=new Date(v+'T12:00:00');return isNaN(d)?null:d}
+
+let lines=[], totalV=0;
+function calc(){
+ const kind=val('kind'), ptype=val('ptype'), vmode=val('vmode');
+ show('g-own',kind!=='temp');show('g-tmp',kind==='temp');show('g-type',kind!=='temp');
+ show('g-total',vmode==='total');show('g-m2',vmode==='m2');show('g-part',kind==='part');
+ const remYes=val('rem')==='yes';show('g-repair',remYes);
+ show('g-early',val('early')==='yes');
+ const rows=[]; const extra=[]; lines=[]; totalV=0;
+ const row=(t,s,v,cls)=>{rows.push('<tr'+(cls?' class="'+cls+'"':'')+'><td>'+t+(s?'<small>'+s+'</small>':'')+'</td><td class="num">'+R(v)+'</td></tr>');lines.push(t+': '+R(v));totalV+=v};
+
+ if(kind==='temp'){
+  $('stTitle').textContent='بيان تعويض وضع اليد المؤقت';
+  const r=num('tRent'),m=num('tMon'),d=num('tDmg');
+  let tn='';
+  if(m>72) tn='<div class="note no">المدة تتجاوز الحد الأقصى (٣ سنوات + تمديد ٣ سنوات بموافقتك). بعد ذلك لا يستمر وضع اليد نظاماً.</div>';
+  else if(m>36) tn='<div class="note warn">ما زاد على ٣٦ شهراً لا يكون إلا بتمديد توافق عليه أنت واللجنة. إن لم توافق يُخلى عقارك بنهاية السنوات الثلاث.</div>';
+  $('tNote').innerHTML=tn;
+  if(!(r&&m)){$('stBody').innerHTML='<p class="empty">أدخل أجرة المثل الشهرية والمدة، ويظهر لك البيان هنا.</p>';timeline(kind);return}
+  const base=r*m;
+  row('أجرة المثل للمدة',fmt(r)+' × '+fmt(m)+' شهر · المادة ٦',base);
+  row('عوض وضع اليد ٢٠٪','٢٠٪ من أجرة المثل · المادة ٦',base*.2);
+  if(d) row('مقابل الأضرار','حسب تقديرك · المادة ٦',d);
+  extra.push('<div class="note info">هذا هو <b>الحد الأدنى</b> نظاماً: «لا يقل» التعويض عن أجرة المثل وفوقها ٢٠٪. وما لم يرد فيه نص تُطبَّق أحكام إيجار العقارات (المادة ٢٩)، ولا يمنع وضع اليد نزع الملكية لاحقاً (المادة ٢٥).</div>');
+  render(rows,extra);timeline(kind);return;
+ }
+
+ // market value
+ let mv=0, areaUsed=0;
+ if(vmode==='total'){mv=num('total')}
+ else{
+  const ad=num('aDeed'),ar=num('aReal'),p=num('pm2'),b=num('bldg');
+  areaUsed=ad&&ar?Math.min(ad,ar):(ad||ar);
+  mv=areaUsed*p+b;
+  $('areaNote').innerHTML=(ad&&ar&&ad!==ar)?'<span style="color:var(--warn)">المساحتان مختلفتان، فالتعويض على الأقل: '+fmt(areaUsed)+' م² (المادة ٢١)، ولك إثبات ملكية الفرق '+fmt(Math.abs(ad-ar))+' م².</span>':'';
+ }
+ if(!mv){$('stBody').innerHTML='<p class="empty">أدخل قيمة العقار، ويظهر لك البيان هنا.</p>';timeline(kind);return}
+
+ let takenV=mv, fullTake=true, label='القيمة السوقية للعقار';
+ if(kind==='part'){
+  let pct=num('pct'); const at=num('aTaken');
+  if(!pct&&at&&areaUsed) pct=at/areaUsed*100;
+  if(remYes){
+   fullTake=false;
+   if(!pct){$('stBody').innerHTML='<p class="empty">أدخل نسبة الجزء المنزوع أو مساحته (مع المساحة وسعر المتر).</p>';timeline(kind);return}
+   pct=Math.min(pct,100);
+   takenV=mv*pct/100; label='القيمة السوقية للجزء المنزوع';
+   if(vmode==='m2'&&at&&num('pm2')){takenV=at*num('pm2');label='قيمة الجزء المنزوع ('+fmt(at)+' م²)'}
+  }
+ }
+ $('stTitle').textContent=kind==='part'&&!fullTake?'بيان تعويض النزع الجزئي':'بيان تعويض نزع الملكية';
+ row(label,(kind==='part'&&!fullTake?fmt(num('pct')||takenV/mv*100)+'٪ من '+R(mv)+' · ':'')+'المادة ٦',takenV);
+ row('عوض النزع ٢٠٪','٢٠٪ من القيمة السوقية · المادة ٦',takenV*.2);
+ if(kind==='part'&&!fullTake){
+  const rp=num('repair'),dr=num('drop');
+  if(rp) row('تكاليف إصلاح الجزء الباقي','المادة ٢٢',rp);
+  if(dr) row('نقص قيمة الجزء الباقي','المادة ٢٢',dr);
+  if(rp && rp>=takenV) extra.push('<div class="note warn">تكاليف الإصلاح تساوي تعويض الجزء المنزوع أو تزيد، وفي هذه الحالة يُنزع العقار كاملاً (المادة ٢٢). اطلب ذلك من اللجنة.</div>');
+ }
+ if(kind==='part'&&!remYes) extra.push('<div class="note warn">الباقي لا يُنتفع به، فالنظام يقضي بنزع العقار <b>كاملاً</b> وتعويضك عنه كله (المادة ٢٢). القرار للجنة فيها ممثل عن وزارة البلديات والإسكان.</div>');
+ const d=num('dmg'); if(d) row('مقابل الأضرار','حسب تقديرك · المادة ٦',d);
+ if(val('early')==='yes'){
+  const r=num('eRent'),m=num('eMon');
+  if(r&&m){row('أجرة المثل عن مدة الانتظار',fmt(r)+' × '+fmt(m)+' شهر · المادة ٢٤',r*m);row('زيادة ١٠٪ على أجرة المثل','المادة ٢٤',r*m*.1)}
+  else extra.push('<div class="note info">أدخل أجرة المثل الشهرية وأشهر الانتظار لتُضاف للبيان.</div>');
+ }
+ if(ptype==='grant') extra.push('<div class="note ok">أرض منحة لم تُطوّر: يجوز تعويضك بأرض منحة بديلة في الموقع نفسه أو مماثل، قيمتها بين <b>'+R(takenV*1.2)+'</b> و<b>'+R(takenV*1.4)+'</b> (أعلى بـ٢٠٪ إلى ٤٠٪، المادتان ١٨ و١٩)، وتُعفى من رسوم الأراضي البيضاء للمدة التي تحددها الجهات المختصة.</div>');
+ extra.push('<div class="note info">إعفاء ضريبة التصرفات العقارية إذا اشتريت بديلاً خلال ٥ سنوات من الاستلام: حتى ضريبة <b>'+R(totalV*.05)+'</b> تقريباً (٥٪ من مبلغ التعويض، المادة ١٧).</div>');
+ render(rows,extra);timeline(kind);
+}
+function render(rows,extra){
+ $('stBody').innerHTML='<table>'+rows.join('')+'</table><div class="total"><b>إجمالي التعويض المتوقع</b><strong class="num">'+R(totalV)+'</strong></div><div class="extra">'+extra.join('')+'</div>';
+}
+function timeline(kind){
+ const items=[]; const today=new Date(); today.setHours(0,0,0,0);
+ const st=getDate('dStart'), ob=getDate('dObj'), pd=getDate('dPaid');
+ const it=(date,title,desc,urg)=>items.push({date,title,desc,urg});
+ if(st){
+  it(add(st,15),'أقل مهلة لتقديم مستندات ملكيتك','الصك والمستندات خلال المدة المحددة في الإبلاغ، ولا تقل عن ١٥ يوماً (المادة ١٢). ومن تاريخ الإبلاغ يُمنع تقسيم الأرض أو الترخيص عليها (المادة ٣٤).',1);
+  if(kind!=='temp') it(addY(st,3),'يحق لك طلب إعادة التقدير','إذا لم يكتمل صرف التعويض خلال ٣ سنوات من قرار البدء، ما لم يكن التأخير بسببك، ويُعتمد التقدير الأعلى (المادة ٢٣). (التاريخ محسوب من تاريخ إبلاغك تقريباً، والعبرة بتاريخ القرار.)');
+  if(kind==='temp') it(addY(st,3),'نهاية الحد الأقصى لوضع اليد','٣ سنوات، ولا تُمدد إلا بموافقتك وموافقة اللجنة (المادة ٢٨). التاريخ تقريبي والعبرة بالمدة في القرار.');
+ }
+ if(ob){
+  it(add(ob,60),'آخر يوم للتظلم إلى الهيئة','تظلّم إلى الجهة مصدرة القرار (الهيئة العامة لعقارات الدولة) خلال ٦٠ يوماً من علمك بالقرار، وتبت فيه خلال ٦٠ يوماً، وسكوتها يُعد رفضاً (المادة ٣٦ من نظام النزع، والمادة ٨ من نظام المرافعات أمام ديوان المظالم).',1);
+  it(add(ob,120),'إذا لم يردوا على تظلمك حتى هذا اليوم','يُعد سكوتهم رفضاً إذا قدّمت التظلم في آخر يوم. وتبدأ مهلة رفع الدعوى من تاريخ علمك بالرفض أو مضي ٦٠ يوماً من تقديم التظلم.');
+  it(add(ob,180),'آخر موعد تقريبي لرفع الدعوى في المحكمة الإدارية','٦٠ يوماً من رفض التظلم أو مضي مدة البت. قدّم تظلمك مبكراً لتبكر المواعيد، ولا تنتظر آخر يوم.',1);
+ }
+ if(pd && kind!=='temp'){
+  it(addY(pd,5),'نهاية مهلة إعفاء ضريبة التصرفات','اشترِ العقار البديل قبل هذا التاريخ لتُعفى من الضريبة في حدود مبلغ التعويض (المادة ١٧).');
+ }
+ items.sort((a,b)=>a.date-b.date);
+ const out=items.map(x=>{const past=x.date<today;const left=Math.round((x.date-today)/864e5);
+  const tag=past?' · مضى':(left<=30?' · باقي '+fmt(left)+' يوم':'');
+  return '<li class="'+(past?'past':(x.urg&&left<=30?'urgent':''))+'"><span class="d">'+dt(x.date)+tag+'</span><b>'+x.title+'</b><p>'+x.desc+'</p></li>'});
+ if(!out.length){
+  out.push('<li><span class="d">من تاريخ إبلاغك</span><b>١٥ يوماً على الأقل لتقديم المستندات</b><p>ويُعد من لم يُبلَّغ مبلَّغاً بعد ٣٠ يوماً من نشر القرار (المادتان ١١ و١٢).</p></li>');
+  out.push('<li class="urgent"><span class="d">٦٠ يوماً من علمك بالقرار</span><b>التظلم إلى الهيئة</b><p>ثم ٦٠ يوماً للبت، ثم ٦٠ يوماً لرفع الدعوى في المحكمة الإدارية.</p></li>');
+  out.push('<li><span class="d">٣ سنوات من قرار البدء</span><b>طلب إعادة التقدير إذا تأخر الصرف</b><p>ويُعتمد التقدير الأعلى (المادة ٢٣).</p></li>');
+  out.push('<li><span class="d">٥ سنوات من استلام التعويض</span><b>إعفاء ضريبة التصرفات عند شراء البديل</b><p>المادة ١٧. أدخل تواريخك في الخطوة ٣ لتظهر لك بالتاريخ.</p></li>');
+ }
+ $('tl').innerHTML=out.join('');
+}
+document.addEventListener('input',calc);document.addEventListener('change',calc);
+$('copy').addEventListener('click',()=>{if(!lines.length)return;const t=$('stTitle').textContent+'\n'+lines.join('\n')+'\nالإجمالي المتوقع: '+R(totalV)+'\n\nاحسب تعويضك: https://qw-sa.github.io/naza/';
+ const done=()=>{$('copy').textContent='تم النسخ ✓';setTimeout(()=>$('copy').textContent='نسخ البيان',1800)};
+ if(navigator.clipboard)navigator.clipboard.writeText(t).then(done,()=>{});});
+$('print').addEventListener('click',()=>window.print());
+// deep links: #part #temp #grant
+const h=location.hash.slice(1);
+if(h==='part')$('k-part').checked=true; if(h==='temp')$('k-temp').checked=true; if(h==='grant')$('p-grant').checked=true;
+calc();
+})();
+</script>
+</body>
+</html>
