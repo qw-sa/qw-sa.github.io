@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>كم نصيبك من مصاريف العمارة؟</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 400 400%22%3E%3Cdefs%3E%3ClinearGradient id=%22qg%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%232a6fd0%22/%3E%3Cstop offset=%221%22 stop-color=%22%2303398a%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx=%22200%22 cy=%22200%22 r=%22200%22 fill=%22url%28%23qg%29%22/%3E%3Cpath d=%22M95 400V120l70-30v310M235 400V60l80 35v305%22 fill=%22none%22 stroke=%22%23ffffff%22 stroke-opacity=%22.10%22 stroke-width=%2210%22/%3E%3Ctext x=%22200%22 y=%22182%22 text-anchor=%22middle%22 font-family=%22Cairo%2CTajawal%2Csans-serif%22 font-weight=%22800%22 font-size=%2284%22 fill=%22%23ffffff%22%3E%D8%A7%D9%84%D9%82%D8%A7%D9%86%D9%88%D9%86%3C/text%3E%3Ctext x=%22200%22 y=%22282%22 text-anchor=%22middle%22 font-family=%22Cairo%2CTajawal%2Csans-serif%22 font-weight=%22800%22 font-size=%2284%22 fill=%22%23ffffff%22%3E%D8%A7%D9%84%D8%B9%D9%82%D8%A7%D8%B1%D9%8A%3C/text%3E%3C/svg%3E">
+<link rel="canonical" href="https://qw-sa.github.io/ittihad/">
+<meta name="description" content="حاسبة رسوم جمعية الملاك (اتحاد الملاك): احسب نصيبك من مصاريف العمارة بنسبة مساحة شقتك، ووزن صوتك في الجمعية، وماذا تفعل لو جارك ما دفع، وفق نظام ملكية الوحدات العقارية ولائحته.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_SA">
+<meta property="og:site_name" content="القانون العقاري">
+<meta property="og:title" content="كم نصيبك من مصاريف العمارة؟ احسبها">
+<meta property="og:description" content="حاسبة رسوم جمعية الملاك (اتحاد الملاك): احسب نصيبك من مصاريف العمارة بنسبة مساحة شقتك، ووزن صوتك في الجمعية، وماذا تفعل لو جارك ما دفع، وفق نظام ملكية الوحدات العقارية ولائحته.">
+<meta property="og:url" content="https://qw-sa.github.io/ittihad/">
+<meta property="og:image" content="https://qw-sa.github.io/ittihad/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="كم نصيبك من مصاريف العمارة؟ احسبها">
+<meta name="twitter:description" content="حاسبة رسوم جمعية الملاك (اتحاد الملاك): احسب نصيبك من مصاريف العمارة بنسبة مساحة شقتك، ووزن صوتك في الجمعية، وماذا تفعل لو جارك ما دفع، وفق نظام ملكية الوحدات العقارية ولائحته.">
+<meta name="twitter:image" content="https://qw-sa.github.io/ittihad/og.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=Tajawal:wght@400;500;700;800&display=swap">
+<style>
+/* Layout: «مخطط العمارة»: building elevation hero, then a tabbed sheet: calculator -> statement-of-account receipt; late-neighbour path; Q&A */
+:root{
+  --bg:#eef2f8; --sheet:#ffffff; --ink:#14233b; --muted:#5a6880; --line:#d6deea;
+  --b1:#0345a0; --b2:#1d5eb8; --b3:#2a6fd0; --soft:#e3ecf9; --mine:#f2a516; --mine-soft:#fdf1d8;
+  --ok:#17744f; --ok-soft:#e0f2e9; --no:#b0281c; --no-soft:#f9e3e0;
+  --f-d:Cairo,Tajawal,sans-serif; --f-b:Tajawal,Tahoma,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0b1320; --sheet:#121d2e; --ink:#e4eaf4; --muted:#9aa8bd; --line:#26354b;
+  --b1:#5b9cf0; --b2:#6aa8f4; --b3:#86b9f7; --soft:#16294a; --mine:#f5b53a; --mine-soft:#3a2c10;
+  --ok:#5fd09c; --ok-soft:#12301f; --no:#f2877b; --no-soft:#3a1c19; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0b1320; --sheet:#121d2e; --ink:#e4eaf4; --muted:#9aa8bd; --line:#26354b;
+  --b1:#5b9cf0; --b2:#6aa8f4; --b3:#86b9f7; --soft:#16294a; --mine:#f5b53a; --mine-soft:#3a2c10;
+  --ok:#5fd09c; --ok-soft:#12301f; --no:#f2877b; --no-soft:#3a1c19; color-scheme:dark}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html{direction:rtl}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-b);font-size:16px;line-height:1.75}
+.wrap{max-width:880px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--f-d);line-height:1.35;margin:0;text-wrap:balance}
+p{margin:0}a{color:var(--b2)}
+/* hero */
+.hero{background:linear-gradient(135deg,#0345a0,#1d5eb8 60%,#2a6fd0);color:#fff;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:28px 28px;pointer-events:none}
+.bar{display:flex;align-items:center;gap:10px;padding-top:18px;position:relative;z-index:1}
+.bar svg{width:46px;height:46px;border-radius:50%;flex:none;box-shadow:0 0 0 2px rgba(255,255,255,.35)}
+.bar b{font-family:var(--f-d);font-size:1.05rem;display:block;line-height:1.2}
+.bar a{color:#dbe7fb;text-decoration:none;font-size:.85rem}
+.bar .kind{margin-inline-start:auto;font-size:.78rem;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:2px 12px;white-space:nowrap}
+.hgrid{display:grid;grid-template-columns:1fr 220px;gap:24px;align-items:end;padding-block:26px 0;position:relative;z-index:1}
+.eyebrow{font-weight:800;color:#ffd37a;font-size:.95rem}
+.hero h1{font-size:clamp(1.8rem,6vw,2.7rem);font-weight:800;margin-top:4px}
+.lead{color:#e4ecfa;margin-top:8px;max-width:520px}
+.tower{align-self:end;display:block;width:100%;height:auto}
+@media (max-width:640px){.hgrid{grid-template-columns:1fr 120px;gap:12px}.lead{font-size:.95rem}}
+/* tabs */
+.tabs{display:flex;gap:6px;margin-top:-1px;position:relative;z-index:2;overflow-x:auto;scrollbar-width:none}
+.tabs button{font:800 .95rem var(--f-d);border:0;background:rgba(255,255,255,.14);color:#fff;padding:10px 16px;border-radius:12px 12px 0 0;cursor:pointer;white-space:nowrap}
+.tabs button[aria-selected="true"]{background:var(--bg);color:var(--b1)}
+main{padding-block:22px 40px}
+.card{background:var(--sheet);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 6px 24px rgba(10,40,90,.06)}
+.card+.card{margin-top:16px}
+.step{display:flex;gap:10px;align-items:center;margin-bottom:12px}
+.step i{font-style:normal;font:800 .9rem var(--f-d);background:var(--b1);color:#fff;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;flex:none}
+.step h2{font-size:1.15rem}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg button{font:700 .92rem var(--f-b);border:1.5px solid var(--line);background:var(--sheet);color:var(--ink);border-radius:999px;padding:6px 14px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--b1);border-color:var(--b1);color:#fff}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-top:14px}
+label.f{display:grid;gap:4px;align-content:start;font-weight:700;font-size:.92rem}
+label.f small{font-weight:500;color:var(--muted);font-size:.8rem;line-height:1.5}
+input[type=number],input[type=text]{font:700 1.05rem var(--f-b);width:100%;padding:9px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+input:focus{outline:2px solid var(--b3);outline-offset:1px}
+.unit{position:relative}.unit input{padding-inline-end:52px}.unit span{position:absolute;inset-inline-end:12px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:.85rem;pointer-events:none}
+.note{font-size:.85rem;color:var(--muted);margin-top:10px}
+.ref{font-size:.78rem;color:var(--b2);font-weight:800;white-space:nowrap}
+.items{display:grid;gap:8px;margin-top:12px}
+.item{display:grid;grid-template-columns:1fr 150px;gap:10px;align-items:center;padding:6px 0;border-bottom:1px dashed var(--line)}
+.item label{font-weight:700;font-size:.95rem}.item label small{display:block;font-weight:500;color:var(--muted);font-size:.78rem}
+.sw{display:flex;gap:8px;align-items:flex-start;margin-top:14px;font-weight:700;cursor:pointer}
+.sw input{width:20px;height:20px;margin-top:4px;accent-color:var(--b1);flex:none}
+.sub{margin-top:10px;padding:12px;border-radius:12px;background:var(--soft)}
+/* receipt */
+.receipt{background:var(--sheet);border-radius:16px;margin-top:16px;position:relative;border:1px solid var(--line);overflow:hidden}
+.receipt .rh{background:var(--b1);color:#fff;padding:16px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.receipt .rh h2{font-size:1.1rem}.receipt .rh span{font-size:.82rem;opacity:.85}
+.big{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line)}
+.big div{background:var(--sheet);padding:14px 10px;text-align:center}
+.big small{display:block;color:var(--muted);font-weight:700;font-size:.8rem}
+.big b{font:800 1.35rem var(--f-d);color:var(--b1);display:block;line-height:1.4}
+.big div.on{background:var(--mine-soft)}.big div.on b{color:var(--ink)}
+@media (max-width:560px){.big{grid-template-columns:repeat(2,1fr)}}
+.rb{padding:16px 20px;display:grid;gap:14px}
+.share{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.pie{width:86px;height:86px;border-radius:50%;flex:none;background:conic-gradient(var(--mine) calc(var(--p)*1%),var(--soft) 0);display:grid;place-items:center}
+.pie span{width:58px;height:58px;border-radius:50%;background:var(--sheet);display:grid;place-items:center;font:800 .9rem var(--f-d)}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+td,th{padding:7px 4px;border-bottom:1px solid var(--line);text-align:start}
+th{color:var(--muted);font-size:.8rem}td.n{text-align:end;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+tfoot td{border-bottom:0;font-weight:800;border-top:2px solid var(--ink)}
+.perf{height:14px;background:radial-gradient(circle at 7px 0,var(--bg) 6px,transparent 6.5px) 0 0/18px 14px repeat-x}
+.chk{display:grid;gap:8px}
+.chk div{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:12px;background:var(--soft);font-size:.93rem}
+.chk div b.t{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:.8rem;margin-top:2px}
+.chk .y b.t{background:var(--ok)}.chk .x b.t{background:var(--muted)}.chk .w b.t{background:var(--mine)}
+.vote{display:grid;gap:6px}
+.meter{height:18px;border-radius:999px;background:var(--soft);position:relative;overflow:hidden}
+.meter i{position:absolute;inset-block:0;inset-inline-start:0;background:var(--mine);border-radius:999px}
+.meter s{position:absolute;inset-block:-3px;inset-inline-start:75%;width:3px;background:var(--ink)}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.btn{font:800 .92rem var(--f-d);border:0;border-radius:999px;padding:9px 18px;cursor:pointer;background:var(--b1);color:#fff;text-decoration:none;display:inline-block}
+.btn.o{background:transparent;color:var(--b1);border:1.5px solid var(--b1)}
+.toast{color:var(--ok);font-weight:800;font-size:.9rem;align-self:center}
+/* late tab */
+.road{display:grid;gap:0;margin-top:8px;counter-reset:r}
+.road li{list-style:none;position:relative;padding:0 44px 18px 0;counter-increment:r}
+.road li::before{content:counter(r,arabic-indic);position:absolute;right:0;top:0;width:30px;height:30px;border-radius:50%;background:var(--b1);color:#fff;font:800 .9rem var(--f-d);display:grid;place-items:center}
+.road li::after{content:"";position:absolute;right:14px;top:32px;bottom:2px;width:2px;background:var(--line)}
+.road li:last-child::after{display:none}
+.road b{font-family:var(--f-d)}
+.road{padding:0;margin:8px 0 0}
+.myth{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin-top:10px}
+.myth div{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--sheet)}
+.myth q{display:block;font-weight:800;color:var(--no);quotes:none}
+.myth q::before{content:"✗ "}
+.myth p{margin-top:6px;font-size:.92rem}
+.myth p::before{content:"✓ ";color:var(--ok);font-weight:800}
+.out{margin-top:12px;padding:14px;border-radius:12px;background:var(--mine-soft);font-weight:700}
+.out b{font:800 1.4rem var(--f-d)}
+/* faq */
+.search{margin-bottom:12px}
+details{border-bottom:1px solid var(--line);padding:10px 0}
+summary{cursor:pointer;font-weight:800;list-style:none;display:flex;gap:8px;justify-content:space-between}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--b2);font:800 1.2rem var(--f-d);line-height:1}
+details[open] summary::after{content:"−"}
+details p{margin-top:6px;color:var(--ink);font-size:.95rem}
+footer{border-top:1px solid var(--line);padding-block:20px 36px;font-size:.85rem;color:var(--muted);display:grid;gap:8px}
+footer b{color:var(--ink)}
+</style>
+</head>
+<body>
+<header class="hero">
+ <div class="wrap bar"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400"><defs><linearGradient id="qg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a6fd0"/><stop offset="1" stop-color="#03398a"/></linearGradient></defs><circle cx="200" cy="200" r="200" fill="url(#qg)"/><path d="M95 400V120l70-30v310M235 400V60l80 35v305" fill="none" stroke="#ffffff" stroke-opacity=".10" stroke-width="10"/><text x="200" y="182" text-anchor="middle" font-family="Cairo,Tajawal,sans-serif" font-weight="800" font-size="84" fill="#ffffff">القانون</text><text x="200" y="282" text-anchor="middle" font-family="Cairo,Tajawal,sans-serif" font-weight="800" font-size="84" fill="#ffffff">العقاري</text></svg><div><b>القانون العقاري</b><a href="https://x.com/re_laws" target="_blank" rel="noopener" dir="ltr">@re_laws</a></div><span class="kind">حاسبة جمعية الملاك</span></div>
+ <div class="wrap hgrid">
+  <div style="padding-bottom:22px">
+   <p class="eyebrow">ساكن في عمارة أو مجمع؟</p>
+   <h1>كم نصيبك من مصاريف العمارة؟</h1>
+   <p class="lead">النظام يوزع تكاليف الأجزاء المشتركة على الملاك <b>بنسبة مساحة كل شقة</b>. أدخل مساحتك وميزانية الجمعية، واعرف قسطك وصوتك، وماذا تفعل لو جارك ما دفع.</p>
+  </div>
+  <svg class="tower" id="tower" viewBox="0 0 220 260" aria-hidden="true"></svg>
+ </div>
+ <div class="wrap"><div class="tabs" role="tablist">
+  <button role="tab" id="t-calc" aria-selected="true" data-p="calc">احسب نصيبك</button>
+  <button role="tab" id="t-late" aria-selected="false" data-p="late">جارك ما دفع؟</button>
+  <button role="tab" id="t-faq" aria-selected="false" data-p="faq">أسئلة الملاك</button>
+ </div></div>
+</header>
+
+<main class="wrap">
+<section id="p-calc">
+ <div class="card">
+  <div class="step"><i>١</i><h2>كيف تُحسب حصتك؟</h2></div>
+  <div class="seg" id="mode">
+   <button aria-pressed="true" data-m="area">بالمساحة (الأصل)</button>
+   <button aria-pressed="false" data-m="equal">الشقق متساوية</button>
+   <button aria-pressed="false" data-m="pct">نسبة محددة في النظام الأساسي</button>
+  </div>
+  <div class="fields">
+   <label class="f m-area">مساحة شقتك<div class="unit"><input type="number" id="ua" value="150" min="0" inputmode="decimal"><span>م²</span></div><small>كما في الصك أو وثيقة الفرز</small></label>
+   <label class="f m-area">مجموع المساحات المفرزة<div class="unit"><input type="number" id="ta" value="1800" min="0" inputmode="decimal"><span>م²</span></div><small>كل الشقق والمحلات المفرزة في العقار</small></label>
+   <label class="f m-pct">نسبتك المحددة<div class="unit"><input type="number" id="pc" value="8.5" min="0" max="100" step="0.01" inputmode="decimal"><span>٪</span></div><small>إذا ميّز النظام الأساسي بين الاستعمالات (تجاري/سكني)</small></label>
+   <label class="f">عدد الوحدات في العقار<div class="unit"><input type="number" id="nu" value="12" min="1" inputmode="numeric"><span>وحدة</span></div><small class="m-equal">تُقسم المصاريف عليها بالتساوي</small></label>
+   <label class="f">عدد الملاك<div class="unit"><input type="number" id="no" value="10" min="1" inputmode="numeric"><span>مالك</span></div><small>لمعرفة هل الجمعية إلزامية</small></label>
+   <label class="f">حصتك في الشقة<div class="unit"><input type="number" id="os" value="100" min="0" max="100" inputmode="decimal"><span>٪</span></div><small>لو الشقة مشتركة بين ورثة أو شركاء</small></label>
+  </div>
+  <p class="note m-area">الأصل: تكاليف الصيانة والإدارة تُوزع بنسبة مساحة وحدتك إلى إجمالي المساحات المفرزة، ويجوز أن تختلف باختلاف استعمال الوحدة. <span class="ref">(ن ٢٦، ن ٧)</span></p>
+ </div>
+
+ <div class="card">
+  <div class="step"><i>٢</i><h2>ميزانية الجمعية</h2></div>
+  <div class="seg" id="per">
+   <button aria-pressed="true" data-k="1">المبالغ سنوية</button>
+   <button aria-pressed="false" data-k="12">المبالغ شهرية</button>
+  </div>
+  <p class="note">الأرقام الموجودة مثال لعمارة صغيرة. ضع مكانها أرقام الميزانية التي اعتمدتها جمعيتكم العامة <span class="ref">(ن ١٨)</span></p>
+  <div class="items" id="items"></div>
+  <label class="sw"><input type="checkbox" id="lift"><span>المصعد (أو جزء مشترك) يخدم بعض الملاك فقط<small style="display:block;font-weight:500;color:var(--muted);font-size:.82rem">يدفع تكلفته المستفيدون منه فقط، كلٌّ بنسبة مساحته إلى مساحات المستفيدين، ما لم يُتفق على غير ذلك <span class="ref">(ل ٣٤)</span></small></span></label>
+  <div class="sub" id="liftBox" hidden>
+   <div class="fields" style="margin-top:0">
+    <label class="f m-area">مجموع مساحات الوحدات المستفيدة<div class="unit"><input type="number" id="la" value="1200" min="0" inputmode="decimal"><span>م²</span></div></label>
+    <label class="f m-equal">عدد الوحدات المستفيدة<div class="unit"><input type="number" id="ln" value="8" min="1" inputmode="numeric"><span>وحدة</span></div></label>
+    <div class="f"><span>هل شقتك مستفيدة من المصعد؟</span><div class="seg" id="mine"><button aria-pressed="true" data-v="1">نعم</button><button aria-pressed="false" data-v="0">لا</button></div></div>
+   </div>
+  </div>
+ </div>
+
+ <div class="receipt" id="res" aria-live="polite">
+  <div class="rh"><h2>كشف نصيبك من مصاريف العقار المشترك</h2><span id="rdate"></span></div>
+  <div class="big" id="big"></div>
+  <div class="rb">
+   <div class="share"><div class="pie" id="pie"><span id="pieT"></span></div><div id="shareTxt"></div></div>
+   <table><thead><tr><th>البند</th><th style="text-align:end">على العقار سنوياً</th><th style="text-align:end">نصيبك سنوياً</th></tr></thead><tbody id="rows"></tbody><tfoot><tr><td>الإجمالي</td><td class="n" id="tAll"></td><td class="n" id="tMine"></td></tr></tfoot></table>
+   <div class="vote"><b style="font-family:var(--f-d)">وزن صوتك في الجمعية العامة</b><div class="meter"><i id="vbar"></i><s title="٧٥٪"></s></div><p class="note" id="vtxt" style="margin-top:0"></p></div>
+   <div><b style="font-family:var(--f-d)">ماذا يلزم جمعيتكم؟</b><div class="chk" id="chk" style="margin-top:8px"></div></div>
+   <div class="acts"><button class="btn" id="copyBtn">انسخ النتيجة</button><button class="btn o" id="linkBtn">انسخ رابط الأداة</button><span class="toast" id="toast" hidden>تم النسخ ✓</span></div>
+  </div>
+  <div class="perf"></div>
+ </div>
+</section>
+
+<section id="p-late" hidden>
+ <div class="card">
+  <div class="step"><i>؟</i><h2>من أنت في القصة؟</h2></div>
+  <div class="seg" id="who">
+   <button aria-pressed="true" data-w="owner">مالك ملتزم وجاري متأخر</button>
+   <button aria-pressed="false" data-w="mgr">مدير العقار أو رئيس الجمعية</button>
+   <button aria-pressed="false" data-w="late">أنا المتأخر في السداد</button>
+  </div>
+  <div id="whoBody" style="margin-top:14px"></div>
+ </div>
+ <div class="card">
+  <div class="step"><i>٢</i><h2>كم المتأخر على جارك؟</h2></div>
+  <div class="fields" style="margin-top:0">
+   <label class="f">قسطه الشهري<div class="unit"><input type="number" id="lm" value="350" min="0" inputmode="decimal"><span>ريال</span></div><small>من فاتورته في منصة ملاك</small></label>
+   <label class="f">عدد الأشهر غير المسددة<div class="unit"><input type="number" id="lk" value="6" min="0" inputmode="numeric"><span>شهر</span></div></label>
+  </div>
+  <div class="out" id="lateOut"></div>
+ </div>
+ <div class="card">
+  <div class="step"><i>!</i><h2>أعذار ما تعفي من الدفع</h2></div>
+  <div class="myth">
+   <div><q>أتنازل عن حصتي في السطح والمصعد وما أدفع</q><p>لا يجوز لمالك التخلي عن حصته في الأجزاء المشتركة ليتهرب من التكاليف. <span class="ref">(ن ٢٤)</span></p></div>
+   <div><q>شقتي مؤجرة، المستأجر هو اللي يدفع</q><p>المالك يبقى ملزماً أمام الجمعية والغير، ما لم يُتفق على غير ذلك. <span class="ref">(ن ٢٣)</span></p></div>
+   <div><q>ما صوّت على القرار فما يلزمني</q><p>تملّكك وحدة في عقار له جمعية قبولٌ بنظامها الأساسي والتزام بقرارات جمعيتها العامة. <span class="ref">(ن ١٥)</span></p></div>
+   <div><q>شقتي مقفلة وما أستخدم شيء</q><p>التوزيع بنسبة المساحة، والنظام لم يجعل إغلاق الوحدة سبباً للإعفاء، وأنت ملزم بصيانة وحدتك ولو كانت مغلقة. <span class="ref">(ن ٢٦، ن ٢٧)</span></p></div>
+   <div><q>الجمعية انحلت فسقطت الديون</q><p>انقضاء الجمعية لا يُسقط الديون السابقة. <span class="ref">(ن ٢٥)</span></p></div>
+   <div><q>الشقة ورث، ونحن كثير</q><p>يختار الورثة من يمثلهم، وتلزمهم القرارات جميعاً كلٌّ بحسب حصته. <span class="ref">(ن ١٧)</span></p></div>
+  </div>
+ </div>
+</section>
+
+<section id="p-faq" hidden>
+ <div class="card">
+  <input type="text" class="search" id="q" placeholder="ابحث: المصعد، الواجهة، المدير، الحسابات…">
+  <div id="faq"></div>
+ </div>
+</section>
+
+<footer>
+ <p><b>المصادر:</b> نظام ملكية الوحدات العقارية وفرزها وإدارتها (م/٨٥ لعام ١٤٤١هـ) ولائحته التنفيذية، ودليل مستخدم منصة ملاك، من موقع الهيئة العامة للعقار. (ن) = النظام، (ل) = اللائحة.</p>
+ <p>أداة توعوية والأرقام تقديرية. المرجع النهائي هو النظام الأساسي لجمعيتكم وقراراتها والفواتير الصادرة من منصة ملاك.</p>
+ <p>إعداد حساب <a href="https://x.com/re_laws" target="_blank" rel="noopener">القانون العقاري @re_laws</a>.</p>
+</footer>
+</main>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const nf=new Intl.NumberFormat('ar-SA',{maximumFractionDigits:0});
+const pf=new Intl.NumberFormat('ar-SA',{maximumFractionDigits:2});
+const R=v=>nf.format(Math.round(v))+' ريال';
+const ITEMS=[
+ ['clean','النظافة','الممرات والدرج والمدخل',6000],
+ ['guard','الحراسة أو الأمن','',0],
+ ['lift','صيانة المصعد','عقد الصيانة الدوري',4800],
+ ['elec','كهرباء العداد المشترك','تحددها الجمعية العامة (ل ٣٧)',3600],
+ ['water','المياه المشتركة','',2400],
+ ['mgr','أتعاب مدير العقار','يحددها قرار الجمعية العامة (ن ١٨)',6000],
+ ['maint','صيانة عامة وإصلاحات','السطح، الخزانات، الإنارة',4000],
+ ['ins','التأمين','إن قررته الجمعية',0],
+ ['res','احتياطي الطوارئ','للتكاليف فوق الميزانية (ل ٣٠)',2000]
+];
+$('#items').innerHTML=ITEMS.map(([k,t,s,v])=>`<div class="item"><label for="i-${k}">${t}${s?`<small>${s}</small>`:''}</label><div class="unit"><input type="number" id="i-${k}" value="${v}" min="0" inputmode="decimal"><span>ريال</span></div></div>`).join('');
+let mode='area', per=1, mine=1, who='owner';
+const num=id=>{const v=parseFloat(String($('#'+id).value).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)));return isFinite(v)&&v>0?v:0};
+function seg(id,attr,cb){$$('#'+id+' button').forEach(b=>b.addEventListener('click',()=>{$$('#'+id+' button').forEach(x=>x.setAttribute('aria-pressed',x===b));cb(b.dataset[attr]);}));}
+seg('mode','m',v=>{mode=v;calc()});
+seg('per','k',v=>{const old=per;per=+v;ITEMS.forEach(([k])=>{const i=$('#i-'+k);const a=parseFloat(i.value)||0;i.value=Math.round(a*old/per)});calc()});
+seg('mine','v',v=>{mine=+v;calc()});
+seg('who','w',v=>{who=v;late()});
+$('#lift').addEventListener('change',calc);
+document.addEventListener('input',e=>{if(e.target.closest('#p-calc'))calc();if(e.target.closest('#p-late'))late();});
+
+function tower(n,hi){
+ n=Math.max(1,Math.min(n,40));const cols=n<=4?2:n<=12?3:4, rows=Math.ceil(n/cols);
+ const W=220,top=24,base=250,fh=Math.min(40,(base-top-30)/rows),cw=(W-60)/cols;
+ let s=`<rect x="22" y="${base-rows*fh-14}" width="${W-44}" height="${rows*fh+14}" rx="6" fill="rgba(255,255,255,.12)" stroke="rgba(255,255,255,.5)" stroke-width="2"/>`;
+ s+=`<rect x="14" y="${base-rows*fh-22}" width="${W-28}" height="10" rx="3" fill="rgba(255,255,255,.55)"/>`;
+ let k=0;
+ for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){if(k>=n)break;const x=30+c*cw+4,y=base-(r+1)*fh+4;const me=k===hi;
+  s+=`<rect x="${x}" y="${y}" width="${cw-8}" height="${fh-10}" rx="3" fill="${me?'#f2a516':'rgba(255,255,255,.28)'}"/>`;
+  if(me)s+=`<text x="${x+(cw-8)/2}" y="${y+(fh-10)/2+5}" text-anchor="middle" font-family="Cairo" font-weight="800" font-size="${Math.min(14,fh/2.4)}" fill="#14233b">شقتك</text>`;k++;}
+ s+=`<rect x="0" y="${base}" width="${W}" height="4" fill="rgba(255,255,255,.6)"/>`;
+ $('#tower').innerHTML=s;
+}
+
+let last='';
+function calc(){
+ $$('.m-area').forEach(e=>e.hidden=mode!=='area');$$('.m-equal').forEach(e=>e.hidden=mode!=='equal');$$('.m-pct').forEach(e=>e.hidden=mode!=='pct');
+ const lift=$('#lift').checked;$('#liftBox').hidden=!lift||mode==='pct';
+ const nu=Math.round(num('nu'))||1, no=Math.round(num('no')), os=Math.min(num('os'),100)/100;
+ let p; // unit share 0..1
+ if(mode==='area'){const ta=num('ta'),ua=num('ua');p=ta?Math.min(ua/ta,1):0}
+ else if(mode==='equal')p=1/nu; else p=Math.min(num('pc'),100)/100;
+ let pl=p;
+ if(lift&&mode!=='pct'){ if(!mine)pl=0; else if(mode==='area'){const la=num('la');pl=la?Math.min(num('ua')/la,1):0} else {pl=1/(Math.round(num('ln'))||1)} }
+ let tot=0,myT=0,rows='';
+ ITEMS.forEach(([k,t])=>{const y=(parseFloat($('#i-'+k).value)||0)*per;if(!y)return;const sh=(k==='lift'?pl:p)*y*os;tot+=y;myT+=sh;
+  rows+=`<tr><td>${t}${k==='lift'&&lift&&mode!=='pct'?' <span class="ref">(ل ٣٤)</span>':''}</td><td class="n">${R(y)}</td><td class="n">${R(sh)}</td></tr>`;});
+ $('#rows').innerHTML=rows||'<tr><td colspan="3">أدخل بنود الميزانية</td></tr>';
+ $('#tAll').textContent=R(tot);$('#tMine').textContent=R(myT);
+ const F=[['شهرياً',12],['ربع سنوي',4],['نصف سنوي',2],['سنوياً',1]];
+ $('#big').innerHTML=F.map(([t,d],i)=>`<div class="${i===0?'on':''}"><small>${t}</small><b>${R(myT/d)}</b></div>`).join('');
+ const pp=p*100;$('#pie').style.setProperty('--p',Math.min(pp,100));$('#pieT').textContent=pf.format(pp)+'٪';
+ $('#shareTxt').innerHTML=`<b>حصة شقتك ${pf.format(pp)}٪</b> من الأجزاء المشتركة والتكاليف${os<1?`، ونصيبك أنت منها ${pf.format(os*100)}٪ فتدفع ${R(myT/12)} شهرياً`:''}.<br><span class="note">الاستحقاق شهري أو ربع سنوي أو نصف سنوي أو سنوي بحسب ما يقره الملاك في منصة ملاك.</span>`;
+ // vote
+ const vp=Math.min(pp,50);$('#vbar').style.width=vp+'%';
+ $('#vtxt').innerHTML=`صوتك يمثل <b>${pf.format(vp)}٪</b> من الأصوات${pp>50?' (خُفّض إلى النصف لأن حصتك تتجاوزه)':''}. القرار يصح بموافقة ملاك يمثلون <b>٧٥٪</b> من إجمالي المساحة على الأقل، ما لم يشترط النظام الأساسي أكثر. <span class="ref">(ن ١٨)</span>`;
+ // obligations
+ const c=[];
+ if(no>=3)c.push(['y','✓',`عدد الملاك ${nf.format(no)}: <b>تأسيس جمعية الملاك واجب</b>، وتُسجل لدى الهيئة خلال ٣٠ يوماً من التأسيس، فإن تأخروا جاز لأي مالك التقديم. <span class="ref">(ن ١٢، ل ١٠)</span>`]);
+ else c.push(['x','–',`عدد الملاك أقل من ثلاثة: الجمعية غير واجبة نظاماً. <span class="ref">(ن ١٢)</span>`]);
+ if(nu>=100)c.push(['w','!',`${nf.format(nu)} وحدة: <b>يجب تعيين مراجع حسابات</b> <span class="ref">(ل ٢٧)</span>، وللمالك الباني تعيين المدير منفرداً إن احتفظ بـ١٠٪ من الوحدات. <span class="ref">(ل ٢٢)</span>`]);
+ else c.push(['x','–',`أقل من ١٠٠ وحدة: مراجع الحسابات غير واجب إلا إذا تجاوزت موجودات الجمعية مليون ريال. <span class="ref">(ل ٢٧)</span>`]);
+ if(no>=3){c.push(['y','✓',`أموال الجمعية في حساب بنكي باسمها لدى بنك مرخص. <span class="ref">(ل ٣١)</span>`]);
+ c.push(['y','✓',`يحق لك الاطلاع على المحاضر والحسابات، ويصلك نسخة من القوائم المالية خلال شهر من إعدادها. <span class="ref">(ل ٣٢، ن ٢٠)</span>`]);}
+ $('#chk').innerHTML=c.map(([k,i,t])=>`<div class="${k}"><b class="t">${i}</b><span>${t}</span></div>`).join('');
+ tower(nu, Math.min(nu,40)>2?Math.min(nu,40)-2:0);
+ last=`نصيبي من مصاريف العمارة (حاسبة القانون العقاري):\nحصة الشقة: ${pf.format(pp)}٪\nشهرياً: ${R(myT/12)}\nسنوياً: ${R(myT)}\nمن ميزانية سنوية: ${R(tot)}\nhttps://qw-sa.github.io/ittihad/`;
+}
+
+const ROAD={
+ owner:[['المدير يطالبه','تحصيل الاشتراكات من صلاحيات مدير العقار، فراجع المدير أولاً. (ل ٢٣)'],['اطلب الاطلاع على الحسابات','لك أن تطلب المحاضر والحسابات لتعرف المتأخرات وأثرها على الميزانية. (ل ٣٢)'],['المدير يصدر السند التنفيذي','قرارات المدير وعقوده بعد اعتمادها من الهيئة سند تنفيذي في مواجهة الملاك، فتُنفذ مباشرة عبر محكمة التنفيذ. (ن ٢١)'],['المدير مقصر؟','الهيئة تخطر المدير المقصر وتحدد له مدة للمعالجة، ثم تتخذ التدابير اللازمة. ولملاك يمثلون نصف الوحدات دعوة الجمعية العامة. (ل ٢٦، ن ١٨)']],
+ mgr:[['الفواتير تصدر آلياً','تظهر للملاك في «فواتير جمعياتي»، والمالك يوثق السداد بإرفاق الإيصال، ولك اعتماده أو توثيقه مباشرة. (دليل منصة ملاك)'],['أنشئ طلب سند تنفيذي','من «طلبات الجمعية» في منصة ملاك، حدد الملاك المتعثرين وأقر بصحة البيانات. (دليل منصة ملاك)'],['حمّل نموذج السند بعد الاعتماد','بعد اعتماد الطلب يُحمّل نموذج السند التنفيذي. (دليل منصة ملاك)'],['أكمل الإصدار عبر ناجز','يستكمل إصداره عبر منصة ناجز، ثم يُنفذ عبر محكمة التنفيذ. (ن ٢١)']],
+ late:[['راجع فاتورتك','تأكد أن قسطك محسوب بنسبة مساحة شقتك أو النسبة في النظام الأساسي، من تبويب «احسب نصيبك». (ن ٢٦)'],['اعترض بالطريق الصحيح','لك الاطلاع على الحسابات، ولملاك يمثلون نصف الوحدات دعوة الجمعية العامة. أما الامتناع عن الدفع فلا يعفيك. (ل ٣٢، ن ١٨)'],['سدد ووثّق','ادفع ثم وثّق الفاتورة في منصة ملاك بإرفاق الإيصال وتاريخه واسم الحساب المحول منه. (دليل منصة ملاك)'],['لو تأخرت','قرارات المدير المعتمدة سند تنفيذي، أي تُنفذ عليك مباشرة عبر محكمة التنفيذ دون دعوى. (ن ٢١)']]
+};
+function late(){
+ const r=ROAD[who];
+ $('#whoBody').innerHTML='<ol class="road">'+r.map(([t,d])=>`<li><b>${t}</b><p class="note" style="margin-top:2px;color:var(--ink)">${d.replace(/\(([^)]+)\)$/,'<span class="ref">($1)</span>')}</p></li>`).join('')+'</ol>'+
+ (who!=='late'?'<p class="note">وليس للجمعية أن تقيّد حق المالك في التصرف بوحدته أو الانتفاع بها ما دام لا يضر بباقي الملاك؛ الطريق النظامي للتحصيل هو السند التنفيذي. <span class="ref">(ن ١٦، ن ٢١)</span></p>':'');
+ const m=num('lm'),k=Math.round(num('lk'));
+ $('#lateOut').innerHTML=`المتأخر على جارك: <b>${R(m*k)}</b><br><span class="note" style="color:inherit">هذا المبلغ هو ما يُحدد في طلب السند التنفيذي عبر منصة ملاك. (${nf.format(k)} شهر × ${R(m)})</span>`;
+}
+
+const FAQ=[
+['متى يجب تأسيس جمعية الملاك؟','إذا بلغ عدد الملاك ثلاثة فأكثر، ويجب تسجيلها لدى الهيئة. وفي البيع على الخارطة يبدأ التسجيل من تسليم الوحدة الثانية.','ن ١٢'],
+['كيف تُوزّع تكاليف الصيانة بين الملاك؟','بنسبة مساحة كل وحدة إلى إجمالي المساحات المفرزة، ويجوز أن تختلف باختلاف استعمال الوحدة.','ن ٢٦'],
+['ما نصيبي في الأجزاء المشتركة كالسطح والمدخل والمصعد؟','بنسبة مساحة وحدتك إلى إجمالي المساحات المعتمدة، ويجوز الاتفاق على احتساب القيمة مع المساحة.','ن ٧'],
+['المصعد يخدم جزءاً من الملاك فقط، كيف توزع تكلفته؟','يشترك المستفيدون منه في تكاليف صيانته وإدارته بنسبة مساحة كل منهم إلى إجمالي مساحة المستفيدين، ما لم يُتفق على غير ذلك.','ل ٣٤'],
+['عداد الكهرباء أو الماء مشترك، كيف يُوزع؟','يلتزم كل مالك بسداد القيمة التي تحددها الجمعية العامة للعدادات المشتركة.','ل ٣٧'],
+['مالك يرفض دفع رسوم الجمعية، كيف تُحصّل منه؟','قرارات المدير وعقوده بعد اعتمادها من الهيئة سند تنفيذي في مواجهة الملاك، فتُنفذ مباشرة عبر محكمة التنفيذ. ويطلبه المدير من «طلبات الجمعية» في منصة ملاك ثم يستكمله عبر ناجز.','ن ٢١'],
+['من يحق له تعديل رسوم الاشتراك؟','رئيس الجمعية أو مدير العقار يرفع القرار ويُطرح للتصويت، ولا يمكن رفع أكثر من قرار في الوقت نفسه.','دليل منصة ملاك'],
+['ما النسبة المطلوبة لصحة قرارات الجمعية؟','موافقة ملاك يمثلون ثلاثة أرباع إجمالي المساحة على الأقل، ما لم يشترط النظام الأساسي أكثر. ومن تجاوزت حصته النصف تُخفّض أصواته إلى النصف.','ن ١٨'],
+['هل يجوز للجمعية تكوين احتياطي للطوارئ؟','نعم، للجمعية العامة أن تقرر تكوين احتياطي للتكاليف التي تتجاوز الميزانية المعتمدة.','ل ٣٠'],
+['أصلحت جزءاً مشتركاً على حسابي، هل يصبح ملكي؟','لا، التحسينات التي يجريها المالك على الأجزاء المشتركة لا تكسبه ملكيتها.','ل ٣٥'],
+['هل يجوز لي تغيير واجهة شقتي؟','لا، إلا بموافقة الجمعية العامة، وأي عمل يزيد قيمة العقار يكون على نفقة طالبه وبشروط الجمعية.','ن ٣٠'],
+['احتاجت الجمعية للعمل داخل شقتي، ما حقوقي؟','إشعارك مسبقاً بنوع الأعمال ومدتها، وإعادة الوحدة إلى حالها، وعدم تحميلك تكاليف إلا بقدر مسؤوليتك، وتعويضك بأجرة المثل وتكاليف السكن البديل إن احتجت للإخلاء.','ل ٣٦'],
+['هل يحق للجمعية منعي من بيع شقتي أو تأجيرها؟','لا، لا يجوز لها تقييد حقك في التصرف أو الانتفاع بوحدتك ما دمت لا تضر بباقي الملاك.','ن ١٦'],
+['ما مدة السنة المالية وموعد القوائم المالية؟','١٢ شهراً، والأولى بين ٦ و١٨ شهراً من التسجيل. ويُعد المدير القوائم خلال ثلاثة أشهر من نهايتها، ويزود الهيئة وكل مالك بنسخة خلال شهر.','ن ٢٠'],
+['كم مرة تجتمع الجمعية العامة؟','مرة على الأقل سنوياً خلال ثلاثة أشهر من نهاية السنة المالية، ويجوز دعوتها بطلب من المدير أو المراجع أو ملاك يمثلون نصف الوحدات.','ن ١٨'],
+['متى يجب تعيين مراجع حسابات؟','إذا بلغت الوحدات المفرزة ١٠٠ وحدة فأكثر، أو تجاوزت موجودات الجمعية مليون ريال.','ل ٢٧'],
+['أين تحفظ أموال الجمعية؟','في حساب مصرفي باسم الجمعية لدى بنك مرخص في المملكة.','ل ٣١'],
+['عيوب البناء ظهرت بعد البيع، من يصلحها؟','الفارز ملزم بتصحيح العيوب حتى تأسيس الجمعية، ثم تنتقل ضمانات الإنشاء والتشغيل إلى الجمعية دون أن تسقط مسؤوليته.','ل ٣٨'],
+['كيف أنضم إلى جمعية عمارتي أو أنشئها؟','سجّل في منصة ملاك عبر نفاذ، واضغط «انضم لجمعيتك» وأدخل بيانات وحدتك، فإن لم توجد جمعية اختر «لا أملك رقم جمعية» وأدخل بياناتها ليُرسل طلب الإنشاء.','دليل منصة ملاك']
+];
+function faq(f){const k=(f||'').trim();
+ $('#faq').innerHTML=FAQ.filter(x=>!k||(x[0]+x[1]).includes(k)).map(([q,a,r])=>`<details><summary>${q}</summary><p>${a} <span class="ref">(${r})</span></p></details>`).join('')||'<p class="note">لا توجد نتيجة، جرّب كلمة أخرى.</p>';}
+$('#q').addEventListener('input',e=>faq(e.target.value));
+
+function show(p){$$('[role=tab]').forEach(b=>b.setAttribute('aria-selected',b.dataset.p===p));['calc','late','faq'].forEach(x=>$('#p-'+x).hidden=x!==p);}
+$$('[role=tab]').forEach(b=>b.addEventListener('click',()=>{show(b.dataset.p);history.replaceState(null,'','#'+b.dataset.p)}));
+const toast=()=>{$('#toast').hidden=false;setTimeout(()=>$('#toast').hidden=true,1800)};
+const copy=t=>{try{navigator.clipboard.writeText(t).then(toast,()=>prompt('انسخ:',t))}catch(_){}};
+$('#copyBtn').addEventListener('click',()=>copy(last));
+$('#linkBtn').addEventListener('click',()=>copy('https://qw-sa.github.io/ittihad/'));
+$('#rdate').textContent=new Intl.DateTimeFormat('ar-SA-u-ca-gregory',{dateStyle:'long'}).format(new Date());
+calc();late();faq();
+const h=location.hash.slice(1);if(['calc','late','faq'].includes(h))show(h);
+})();
+</script>
+</body>
+</html>
