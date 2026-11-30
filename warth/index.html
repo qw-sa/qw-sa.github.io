@@ -1,0 +1,566 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>قسمة الورث العقاري</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 400 400%22%3E%3Cdefs%3E%3ClinearGradient id=%22qg%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%232a6fd0%22/%3E%3Cstop offset=%221%22 stop-color=%22%2303398a%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx=%22200%22 cy=%22200%22 r=%22200%22 fill=%22url%28%23qg%29%22/%3E%3Cpath d=%22M95 400V120l70-30v310M235 400V60l80 35v305%22 fill=%22none%22 stroke=%22%23ffffff%22 stroke-opacity=%22.10%22 stroke-width=%2210%22/%3E%3Ctext x=%22200%22 y=%22182%22 text-anchor=%22middle%22 font-family=%22Cairo%2CTajawal%2Csans-serif%22 font-weight=%22800%22 font-size=%2284%22 fill=%22%23ffffff%22%3E%D8%A7%D9%84%D9%82%D8%A7%D9%86%D9%88%D9%86%3C/text%3E%3Ctext x=%22200%22 y=%22282%22 text-anchor=%22middle%22 font-family=%22Cairo%2CTajawal%2Csans-serif%22 font-weight=%22800%22 font-size=%2284%22 fill=%22%23ffffff%22%3E%D8%A7%D9%84%D8%B9%D9%82%D8%A7%D8%B1%D9%8A%3C/text%3E%3C/svg%3E">
+<link rel="canonical" href="https://qw-sa.github.io/warth/">
+<meta name="description" content="أداة تفاعلية: أضف ورثة المتوفى وبيانات العقار، واعرف نصيب كل وارث بالكسر والريال والمتر، ومن يُحجب، ثم طريق القسمة أو البيع وفق لائحة قسمة الأموال المشتركة.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_SA">
+<meta property="og:site_name" content="القانون العقاري">
+<meta property="og:title" content="قسمة الورث العقاري: نصيب كل وارث وطريق القسمة">
+<meta property="og:description" content="أداة تفاعلية: أضف ورثة المتوفى وبيانات العقار، واعرف نصيب كل وارث بالكسر والريال والمتر، ومن يُحجب، ثم طريق القسمة أو البيع وفق لائحة قسمة الأموال المشتركة.">
+<meta property="og:url" content="https://qw-sa.github.io/warth/">
+<meta property="og:image" content="https://qw-sa.github.io/warth/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@re_laws">
+<meta name="twitter:title" content="قسمة الورث العقاري: نصيب كل وارث وطريق القسمة">
+<meta name="twitter:description" content="أداة تفاعلية: أضف ورثة المتوفى وبيانات العقار، واعرف نصيب كل وارث بالكسر والريال والمتر، ومن يُحجب، ثم طريق القسمة أو البيع وفق لائحة قسمة الأموال المشتركة.">
+<meta name="twitter:image" content="https://qw-sa.github.io/warth/og.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=Tajawal:wght@400;500;700&display=swap">
+<style>
+/* القانون العقاري — "مخطط القسمة": ورق مخططات أزرق، قطع أرض ملونة لكل وارث */
+:root{
+  --ink:#0d1b33;--ink2:#41506b;--mut:#6b7891;--line:#d8e0ec;--bg:#eef3fa;--card:#fff;
+  --b1:#03398a;--b2:#0345a0;--b3:#1d5eb8;--b4:#2a6fd0;--sky:#e3edfb;--sand:#c9973f;--sand2:#fbf3e4;
+  --ok:#1f7a4d;--okbg:#e7f5ee;--warn:#9a5b00;--warnbg:#fff4e0;--bad:#a12a2a;--badbg:#fdecec;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Tajawal,system-ui,sans-serif;font-size:17px;line-height:1.7}
+h1,h2,h3,b,strong,.num{font-family:Cairo,Tajawal,sans-serif}
+a{color:var(--b3)}
+.wrap{max-width:980px;margin:0 auto;padding:0 16px}
+/* hero */
+.hero{background:var(--b1);color:#fff;position:relative;overflow:hidden;padding:26px 0 70px}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:80px 80px,80px 80px,16px 16px,16px 16px}
+.hero .wrap{position:relative}
+.acct{display:flex;gap:10px;align-items:center;margin-bottom:22px}
+.acct svg{width:46px;height:46px;flex:none;border-radius:50%;box-shadow:0 0 0 2px rgba(255,255,255,.35)}
+.acct b{display:block;font-size:16px;line-height:1.2}.acct .h{font-size:13px;opacity:.85}.acct a{color:#fff}
+.hero h1{font-size:clamp(30px,6vw,48px);line-height:1.25;margin:0 0 10px;font-weight:800}
+.hero h1 em{font-style:normal;color:#ffd58a}
+.hero p{max-width:640px;margin:0 0 16px;opacity:.92}
+.stamp{position:absolute;left:16px;top:70px;border:2px dashed rgba(255,213,138,.7);color:#ffd58a;border-radius:6px;padding:6px 12px;font:700 13px Cairo;transform:rotate(-6deg);background:rgba(3,57,138,.6)}
+.facts{display:flex;flex-wrap:wrap;gap:8px}
+.facts span{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);border-radius:99px;padding:3px 12px;font-size:13.5px}
+main{margin-top:-46px;position:relative}
+.sheet{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 8px 30px rgba(3,57,138,.08);margin-bottom:18px;overflow:hidden}
+.sheet>header{display:flex;gap:12px;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line);background:linear-gradient(#fff,#f7f9fd)}
+.sheet>header .n{width:34px;height:34px;flex:none;border-radius:8px;background:var(--b2);color:#fff;display:grid;place-items:center;font:800 17px Cairo}
+.sheet>header h2{margin:0;font-size:19px;line-height:1.3}
+.sheet>header small{display:block;color:var(--mut);font:400 13.5px Tajawal}
+.sheet .body{padding:16px 18px}
+/* toggles */
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#f5f8fc}
+.seg button{border:0;background:none;padding:8px 18px;font:700 15px Cairo;color:var(--ink2);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--b2);color:#fff}
+.row{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-bottom:12px}
+.lbl{font:700 15px Cairo;color:var(--ink2)}
+/* groups */
+.groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:12px}
+.grp{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fbfcfe}
+.grp h3{margin:0 0 6px;font-size:15px;color:var(--b2);display:flex;justify-content:space-between;align-items:center}
+.grp h3 span{font:400 12.5px Tajawal;color:var(--mut)}
+.heir{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:5px 0;border-top:1px dashed #e6ebf3}
+.heir:first-of-type{border-top:0}
+.heir .nm{font-size:15.5px}
+.heir.off{opacity:.42}
+.heir .why{display:block;font-size:12px;color:var(--mut);line-height:1.3}
+.ctr{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:9px;background:#fff;flex:none}
+.ctr button{width:34px;height:34px;border:0;background:none;font:800 19px Cairo;color:var(--b2);cursor:pointer}
+.ctr button:disabled{color:#c4cddc;cursor:default}
+.ctr output{min-width:26px;text-align:center;font:800 16px Cairo}
+.chk{width:22px;height:22px;accent-color:var(--b2)}
+details.more{margin-top:12px}
+details.more summary{cursor:pointer;font:700 15px Cairo;color:var(--b3)}
+/* estate inputs */
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.fld label{display:block;font:700 14.5px Cairo;color:var(--ink2);margin-bottom:4px}
+.fld input{width:100%;font:500 17px Tajawal;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;direction:ltr;text-align:right}
+.fld input:focus,.ctr:focus-within{outline:2px solid var(--b4);outline-offset:1px}
+.fld small{color:var(--mut);font-size:12.5px}
+.order{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;font-size:14px;align-items:center}
+.order span{background:var(--sky);color:var(--b1);border-radius:8px;padding:3px 10px;font-weight:700}
+.order i{font-style:normal;color:var(--mut)}
+.msg{border-radius:10px;padding:10px 14px;margin:10px 0;font-size:15px}
+.msg.warn{background:var(--warnbg);color:var(--warn);border:1px solid #f1d6a8}
+.msg.bad{background:var(--badbg);color:var(--bad);border:1px solid #f2c4c4}
+.msg.ok{background:var(--okbg);color:var(--ok);border:1px solid #bfe3cf}
+.msg.info{background:var(--sky);color:var(--b1);border:1px solid #c7d9f4}
+/* plot */
+.plotwrap{display:grid;grid-template-columns:1fr;gap:14px}
+.plot{position:relative;margin-top:30px;border:2px solid var(--b1);border-radius:4px;height:240px;display:flex;background:repeating-linear-gradient(45deg,#f6f8fc 0 8px,#eef2f8 8px 16px)}
+.plot .par{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;color:#fff;border-left:2px solid #fff;overflow:hidden;min-width:0;text-align:center;padding:4px;transition:flex-grow .4s}
+.plot .par:last-child{border-left:0}
+.plot .par b{font-size:14px;line-height:1.2}
+.plot .par span{font-size:12px;opacity:.9}
+.plot .compass{position:absolute;left:-2px;top:-26px;font:700 12px Cairo;color:var(--b1)}
+.plot .dim{position:absolute;bottom:-24px;right:0;left:0;text-align:center;font:600 12.5px Cairo;color:var(--b1)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;margin-top:32px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-left:6px;vertical-align:-1px}
+.base{display:flex;flex-wrap:wrap;gap:10px;margin:4px 0 12px}
+.base div{background:var(--sand2);border:1px solid #ecd9b4;border-radius:10px;padding:6px 14px;font-size:14px}
+.base b{font-size:18px;color:#7a5414}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
+th{font:700 13.5px Cairo;color:var(--mut);background:#f7f9fd}
+td .bs{display:block;font-size:12.5px;color:var(--mut);line-height:1.4}
+td.num,th.num{white-space:nowrap}
+.frac{display:inline-flex;flex-direction:column;align-items:center;line-height:1.05;font:800 15px Cairo;vertical-align:middle}
+.frac span:first-child{border-bottom:2px solid currentColor;padding:0 3px}
+.sw{display:inline-block;width:10px;height:10px;border-radius:3px;margin-left:6px}
+.tblwrap{overflow-x:auto}
+.excl{margin-top:12px;font-size:14.5px}
+.excl li{margin:2px 0}
+/* path */
+.qs{display:grid;gap:12px}
+.q{border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.q p{margin:0 0 8px;font:700 15.5px Cairo}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts button{border:1px solid var(--line);background:#fff;border-radius:99px;padding:6px 16px;font:600 14.5px Tajawal;cursor:pointer;color:var(--ink)}
+.opts button[aria-pressed="true"]{background:var(--b2);border-color:var(--b2);color:#fff}
+.route{margin-top:16px;border:2px solid var(--b2);border-radius:14px;overflow:hidden}
+.route h3{margin:0;background:var(--b2);color:#fff;padding:10px 16px;font-size:18px}
+.route .rb{padding:12px 16px}
+.route ol{margin:0;padding-inline-start:22px}
+.route li{margin:6px 0}
+.ref{display:inline-block;font:700 12px Cairo;color:var(--b2);background:var(--sky);border-radius:6px;padding:0 7px;margin-inline-start:4px;white-space:nowrap}
+.alt{margin-top:10px;font-size:14.5px;color:var(--ink2)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin-top:10px}
+.cards div{border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14.5px;background:#fbfcfe}
+.cards b{display:block;color:var(--b2);font-size:15px}
+.share{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.btn{border:0;background:var(--b2);color:#fff;border-radius:10px;padding:9px 16px;font:700 14.5px Cairo;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn.ghost{background:#fff;color:var(--b2);border:1px solid var(--b2)}
+footer{background:#0b2350;color:#cfdaee;font-size:14px;padding:22px 0 30px;margin-top:26px}
+footer a{color:#fff}
+footer p{margin:0}
+.disc{border-inline-start:4px solid var(--sand);background:var(--sand2);padding:10px 14px;border-radius:8px;font-size:14.5px;color:#5c4514}
+@media (max-width:600px){
+  html,body{font-size:16px}
+  .stamp{display:none}
+  .plot{height:200px}
+  .plot .par b{font-size:12px}.plot .par span{display:none}
+  th.hide,td.hide{display:none}
+}
+@media print{.hero::before,.share,.opts,.ctr button{display:none}}
+</style>
+</head>
+<body>
+<div class="hero">
+ <div class="wrap">
+  <div class="acct"><svg aria-hidden="true" viewBox="0 0 400 400"><defs><linearGradient id="qg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a6fd0"/><stop offset="1" stop-color="#03398a"/></linearGradient></defs><circle cx="200" cy="200" r="200" fill="url(#qg)"/><path d="M95 400V120l70-30v310M235 400V60l80 35v305" fill="none" stroke="#ffffff" stroke-opacity=".10" stroke-width="10"/><text x="200" y="182" text-anchor="middle" font-family="Cairo,Tajawal,sans-serif" font-weight="800" font-size="84" fill="#ffffff">القانون</text><text x="200" y="282" text-anchor="middle" font-family="Cairo,Tajawal,sans-serif" font-weight="800" font-size="84" fill="#ffffff">العقاري</text></svg><div><b>القانون العقاري</b><span class="h"><a href="https://x.com/re_laws" target="_blank" rel="noopener" dir="ltr">@re_laws</a> · مصدرك الموثوق لأحدث القوانين والأنظمة العقارية</span></div></div>
+  <div class="stamp">مخطط قسمة تقديري</div>
+  <h1>ورثتوا عقاراً؟ <em>كم نصيب كل واحد؟</em></h1>
+  <p>أضف ورثة المتوفى وبيانات العقار، ويطلع لك نصيب كل وارث بالكسر والنسبة والريال والمتر، ومن يُحجب ولماذا، ثم الطريق النظامي للقسمة أو البيع: بالتراضي، أو عبر مركز الإسناد والتصفية، أو بدعوى قسمة.</p>
+  <div class="facts"><span>٢٣ صنفاً من الورثة</span><span>العَوْل والرد والعُمَريتان</span><span>لائحة قسمة الأموال المشتركة</span><span>آخر مراجعة: ٢٩ نوفمبر ٢٠٢٦م</span></div>
+ </div>
+</div>
+
+<main class="wrap">
+
+<section class="sheet" id="s1">
+ <header><span class="n">١</span><div><h2>من الورثة؟</h2><small>أضف الأحياء فقط وقت وفاة المورث. من مات قبله لا يُذكر.</small></div></header>
+ <div class="body">
+  <div class="row"><span class="lbl">المتوفى:</span>
+   <div class="seg" role="group" aria-label="جنس المتوفى"><button type="button" data-g="m" aria-pressed="true">رجل</button><button type="button" data-g="f" aria-pressed="false">امرأة</button></div>
+  </div>
+  <div class="groups" id="groups"></div>
+  <details class="more" id="moreBox"><summary>أقارب أبعد (أبناء الإخوة والأعمام وأبناؤهم)</summary><div class="groups" id="groups2" style="margin-top:10px"></div></details>
+ </div>
+</section>
+
+<section class="sheet" id="s2">
+ <header><span class="n">٢</span><div><h2>العقار والتركة</h2><small>اختياري: لتحويل الأنصبة إلى ريالات وأمتار.</small></div></header>
+ <div class="body">
+  <div class="fields">
+   <div class="fld"><label for="val">قيمة العقار التقديرية (ريال)</label><input id="val" inputmode="numeric" placeholder="مثال: 1,200,000"></div>
+   <div class="fld"><label for="area">مساحة العقار (م²)</label><input id="area" inputmode="numeric" placeholder="مثال: 625"></div>
+   <div class="fld"><label for="debt">ديون على التركة (ريال)</label><input id="debt" inputmode="numeric" placeholder="0"><small>تُسدد من النقد أولاً، ولا يُلجأ للعقار إلا عند الحاجة.</small></div>
+   <div class="fld"><label for="will">وصية لغير وارث (ريال)</label><input id="will" inputmode="numeric" placeholder="0"><small>لا تتجاوز ثلث التركة بعد الديون إلا بإجازة الورثة.</small></div>
+  </div>
+  <div class="order"><i>ترتيب ما يُخرج من التركة:</i><span>تجهيز المتوفى</span><i>←</i><span>الديون</span><i>←</i><span>الوصية (حتى الثلث)</span><i>←</i><span>قسمة الباقي على الورثة</span></div>
+  <div id="estMsg"></div>
+ </div>
+</section>
+
+<section class="sheet" id="s3">
+ <header><span class="n">٣</span><div><h2>مخطط القسمة</h2><small>نصيب كل وارث، ومن يُحجب ولماذا.</small></div></header>
+ <div class="body" id="result"></div>
+</section>
+
+<section class="sheet" id="s4">
+ <header><span class="n">٤</span><div><h2>كيف تقسمون العقار أو تبيعونه؟</h2><small>أجب عن ٤ أسئلة، ويظهر لك الطريق النظامي وخطواته.</small></div></header>
+ <div class="body">
+  <div class="qs" id="qs"></div>
+  <div id="route"></div>
+  <div class="cards">
+   <div><b>أول خطوة دائماً: صك حصر الورثة</b>يُطلب إلكترونياً عبر منصة ناجز، وهو الذي يحدد الورثة رسمياً قبل أي قسمة أو بيع.</div>
+   <div><b>القسمة معفاة من الضريبة</b>قسمة التركة من التصرفات المعفاة من ضريبة التصرفات العقارية، وكذلك البيع الجبري بحكم قضائي. أما بيعكم العقار لغيركم بالتراضي فتصرف خاضع لها. <span class="ref">نظام ضريبة التصرفات م٣</span></div>
+   <div><b>الصك عند أحد الورثة؟</b>تزود الجهة المصدرة المحكمة بصورة تقوم مقام الأصل، ولأي شريك استكمال وثائق التملك منفرداً. <span class="ref">لائحة القسمة م١٠ و١٤</span></div>
+  </div>
+ </div>
+</section>
+
+<section class="sheet">
+ <div class="body">
+  <div class="disc"><b>تنبيه مهم:</b> النتيجة تقديرية للتوعية، وتغطي الحالات الشائعة على المذهب الحنبلي المعمول به في المحاكم السعودية، وأحكام التركة والإرث في نظام الأحوال الشخصية. لا تغني عن صك حصر الورثة ولا عن حكم المحكمة أو قسمة كاتب العدل. لا تحسب الأداة: الجد مع الإخوة، والحمل، والمفقود، وذوي الأرحام، والوصية الواجبة، والتخارج.</div>
+  <div class="share" style="margin-top:12px">
+   <button class="btn" type="button" id="copyLink">نسخ رابط النتيجة</button>
+   <a class="btn ghost" id="xShare" target="_blank" rel="noopener" href="#">شارك في X</a>
+   <button class="btn ghost" type="button" id="reset">ابدأ من جديد</button>
+  </div>
+ </div>
+</section>
+
+</main>
+
+<footer>
+ <div class="wrap" style="display:grid;gap:8px">
+  <p>المراجع الرسمية: لائحة قسمة الأموال المشتركة (قرار وزير العدل ١٦١٠ وتاريخ ١٤٣٩/٠٥/١٩هـ)، تنظيم مركز الإسناد والتصفية (قرار مجلس الوزراء ٤١٥ وتاريخ ١٤٤٠/٠٧/١٩هـ)، نظام التوثيق (م/١٦٤ لعام ١٤٤١هـ) المادة ١١، نظام ضريبة التصرفات العقارية (م/٨٤ لعام ١٤٤٦هـ) المادة ٣، نظام الأحوال الشخصية (م/٧٣ وتاريخ ١٤٤٣/٠٨/٠٦هـ) باب التركة والإرث، وكتاب «القانون العقاري سؤال وجواب».</p>
+  <p>أدوات أخرى: <a href="https://qw-sa.github.io/jiha/">من الجهة المختصة؟</a> · <a href="https://qw-sa.github.io/sijil/">هل عقارك مسجل عينياً؟</a> · <a href="https://qw-sa.github.io/rett/">إعفاءات ضريبة التصرفات</a> · <a href="https://qw-sa.github.io/mohal/">تقويم المهل النظامية</a></p>
+  <p>© القانون العقاري <a href="https://x.com/re_laws" target="_blank" rel="noopener" dir="ltr">@re_laws</a></p>
+ </div>
+</footer>
+
+<script>
+// محرك الفرائض — الحالات الشائعة وفق المذهب الحنبلي المعمول به في المحاكم السعودية
+// H: {gender:'m'|'f', husband, wives, father, mother, gf, gmM, gmF, sons, daus, ss, sd,
+//     fb, fs, pb, ps, mb, ms, fbs, pbs, fu, pu, fus, pus}
+(function (root) {
+  const gcd = (a, b) => { a = Math.abs(a); b = Math.abs(b); while (b) [a, b] = [b, a % b]; return a || 1; };
+  const lcm = (a, b) => a / gcd(a, b) * b;
+  const F = (n, d = 1) => { const g = gcd(n, d); return [n / g, d / g]; };
+  const add = (a, b) => F(a[0] * b[1] + b[0] * a[1], a[1] * b[1]);
+  const sub = (a, b) => F(a[0] * b[1] - b[0] * a[1], a[1] * b[1]);
+  const mul = (a, b) => F(a[0] * b[0], a[1] * b[1]);
+  const div = (a, b) => F(a[0] * b[1], a[1] * b[0]);
+  const cmp = (a, b) => a[0] * b[1] - b[0] * a[1];
+
+  const LABEL = {
+    husband: ['الزوج', 'الزوج'], wives: ['الزوجة', 'الزوجات'], father: ['الأب', 'الأب'], mother: ['الأم', 'الأم'],
+    gf: ['الجد (أبو الأب)', 'الجد'], gmM: ['الجدة (أم الأم)', ''], gmF: ['الجدة (أم الأب)', ''],
+    sons: ['الابن', 'الأبناء'], daus: ['البنت', 'البنات'], ss: ['ابن الابن', 'أبناء الابن'], sd: ['بنت الابن', 'بنات الابن'],
+    fb: ['الأخ الشقيق', 'الإخوة الأشقاء'], fs: ['الأخت الشقيقة', 'الأخوات الشقيقات'],
+    pb: ['الأخ لأب', 'الإخوة لأب'], ps: ['الأخت لأب', 'الأخوات لأب'],
+    mb: ['الأخ لأم', 'الإخوة لأم'], ms: ['الأخت لأم', 'الأخوات لأم'],
+    fbs: ['ابن الأخ الشقيق', 'أبناء الأخ الشقيق'], pbs: ['ابن الأخ لأب', 'أبناء الأخ لأب'],
+    fu: ['العم الشقيق', 'الأعمام الأشقاء'], pu: ['العم لأب', 'الأعمام لأب'],
+    fus: ['ابن العم الشقيق', 'أبناء العم الشقيق'], pus: ['ابن العم لأب', 'أبناء العم لأب'],
+  };
+  const KEYS = Object.keys(LABEL);
+
+  function solve(input) {
+    const h = {}; KEYS.forEach(k => h[k] = Math.max(0, Math.floor(+input[k] || 0)));
+    if (input.gender === 'f') h.wives = 0; else h.husband = 0;
+    h.husband = Math.min(h.husband, 1); h.wives = Math.min(h.wives, 4);
+    ['father', 'mother', 'gf', 'gmM', 'gmF'].forEach(k => h[k] = Math.min(h[k], 1));
+    if (h.father) h.gf = 0; // الجد لا يرث مع الأب (يُخفى في الواجهة)
+
+    const notes = [], flags = [], excluded = [];
+    const ex = (k, by) => { if (h[k]) excluded.push({ key: k, n: h[k], by }); h[k] = 0; };
+
+    const maleDesc = h.sons + h.ss > 0;
+    const femDesc = h.daus + h.sd > 0;
+    const desc = maleDesc || femDesc;
+    const sibCount = h.fb + h.fs + h.pb + h.ps + h.mb + h.ms; // يُعد حتى المحجوب منهم في حجب الأم
+    const anyHeir = KEYS.some(k => h[k] > 0);
+    if (!anyHeir) return { ok: false, reason: 'none' };
+
+    // الجد مع الإخوة الأشقاء أو لأب: مسألة لها تفصيل خاص (المقاسمة/المعادة/الأكدرية) — لا نحسبها تقديرياً
+    if (h.gf && !maleDesc && (h.fb + h.fs + h.pb + h.ps) > 0)
+      return { ok: false, reason: 'gf_sibs' };
+
+    // ===== الحجب =====
+    if (h.mother) { ex('gmM', 'الأم'); ex('gmF', 'الأم'); }
+    if (h.father && h.gmF) notes.push('الجدة أم الأب ترث مع وجود الأب على المذهب الحنبلي المعمول به، وهي مسألة فيها خلاف، فتأكد منها عند حصر الورثة.');
+    if (h.sons) { ex('ss', 'الابن'); ex('sd', 'الابن'); }
+    if (h.daus >= 2 && !h.ss && h.sd) ex('sd', 'البنتين فأكثر لاستكمالهن الثلثين');
+    const paternalAsc = h.father ? 'الأب' : (h.gf ? 'الجد' : '');
+    // الإخوة لأم: يحجبهم الفرع الوارث مطلقاً والأصل الذكر
+    if (desc || paternalAsc) { const by = desc ? 'الفرع الوارث' : paternalAsc; ex('mb', by); ex('ms', by); }
+    // الأشقاء: يحجبهم الابن وابن الابن والأب
+    const fullBlock = h.sons ? 'الابن' : h.ss ? 'ابن الابن' : h.father ? 'الأب' : '';
+    if (fullBlock) { ex('fb', fullBlock); ex('fs', fullBlock); }
+    const fsWithGhayr = !h.fb && h.fs > 0 && femDesc; // الأخت الشقيقة عصبة مع الغير
+    // الإخوة لأب
+    const patBlock = fullBlock || (h.fb ? 'الأخ الشقيق' : '') || (fsWithGhayr ? 'الأخت الشقيقة (عصبة مع البنات)' : '');
+    if (patBlock) { ex('pb', patBlock); ex('ps', patBlock); }
+    if (h.fs >= 2 && !h.fb && !h.pb && h.ps && !femDesc) ex('ps', 'الأختين الشقيقتين لاستكمالهما الثلثين');
+    const psWithGhayr = !h.pb && h.ps > 0 && femDesc;
+
+    // ===== الفروض =====
+    const shares = {}; // key -> fraction for the whole class
+    const put = (k, f, basis) => { shares[k] = { f, basis }; };
+
+    if (h.husband) put('husband', desc ? F(1, 4) : F(1, 2), desc ? 'الربع لوجود الفرع الوارث' : 'النصف لعدم الفرع الوارث');
+    if (h.wives) put('wives', desc ? F(1, 8) : F(1, 4), (desc ? 'الثمن لوجود الفرع الوارث' : 'الربع لعدم الفرع الوارث') + (h.wives > 1 ? '، يقتسمنه بالتساوي' : ''));
+
+    // العمريتان
+    const umariyya = h.mother && h.father && (h.husband || h.wives) && !desc && sibCount < 2;
+    if (h.mother) {
+      if (desc || sibCount >= 2) put('mother', F(1, 6), desc ? 'السدس لوجود الفرع الوارث' : 'السدس لوجود جمع من الإخوة');
+      else if (!umariyya) put('mother', F(1, 3), 'الثلث لعدم الفرع الوارث وعدم الجمع من الإخوة');
+    }
+    const gms = h.gmM + h.gmF;
+    if (gms) { const f = F(1, 6), b = gms > 1 ? 'السدس تشتركان فيه' : 'السدس';
+      if (h.gmM) put('gmM', gms > 1 ? F(1, 12) : f, b); if (h.gmF) put('gmF', gms > 1 ? F(1, 12) : f, b); }
+
+    const asc = h.father ? 'father' : (h.gf ? 'gf' : '');
+    if (asc && desc) put(asc, F(1, 6), maleDesc ? 'السدس لوجود الفرع الوارث الذكر' : 'السدس فرضاً والباقي تعصيباً لوجود البنات');
+
+    // البنات
+    if (h.daus && !h.sons) put('daus', h.daus === 1 ? F(1, 2) : F(2, 3), h.daus === 1 ? 'النصف لانفرادها' : 'الثلثان يقتسمنه بالتساوي');
+    if (h.sd && !h.ss) {
+      if (!h.daus) put('sd', h.sd === 1 ? F(1, 2) : F(2, 3), h.sd === 1 ? 'النصف لانفرادها' : 'الثلثان يقتسمنه بالتساوي');
+      else if (h.daus === 1) put('sd', F(1, 6), 'السدس تكملة الثلثين مع البنت');
+    }
+    // الإخوة لأم
+    const mCount = h.mb + h.ms;
+    if (mCount) { const tot = mCount === 1 ? F(1, 6) : F(1, 3), b = mCount === 1 ? 'السدس لانفراده' : 'الثلث يقتسمونه بالتساوي ذكوراً وإناثاً';
+      if (h.mb) put('mb', mul(tot, F(h.mb, mCount)), b); if (h.ms) put('ms', mul(tot, F(h.ms, mCount)), b); }
+    // الأخوات الشقيقات
+    if (h.fs && !h.fb && !fsWithGhayr) put('fs', h.fs === 1 ? F(1, 2) : F(2, 3), h.fs === 1 ? 'النصف لانفرادها' : 'الثلثان يقتسمنه بالتساوي');
+    if (h.ps && !h.pb && !psWithGhayr) {
+      if (!h.fs) put('ps', h.ps === 1 ? F(1, 2) : F(2, 3), h.ps === 1 ? 'النصف لانفرادها' : 'الثلثان يقتسمنه بالتساوي');
+      else if (h.fs === 1) put('ps', F(1, 6), 'السدس تكملة الثلثين مع الأخت الشقيقة');
+    }
+
+    // العمريتان: الأم ثلث الباقي بعد فرض الزوج/الزوجة
+    if (umariyya) {
+      const sp = shares.husband ? shares.husband.f : shares.wives.f;
+      put('mother', mul(F(1, 3), sub(F(1), sp)), 'ثلث الباقي بعد نصيب ' + (h.husband ? 'الزوج' : 'الزوجة') + ' (العُمَرية)');
+      notes.push('هذه إحدى المسألتين العُمَريتين: الأم تأخذ ثلث الباقي بعد نصيب الزوج أو الزوجة، لا ثلث التركة كلها.');
+    }
+
+    // ===== التعصيب =====
+    const chain = [
+      ['sons', 'daus', 'الابن'], ['ss', 'sd', 'ابن الابن'], ['father'], ['gf'],
+      ['fb', 'fs', 'الأخ الشقيق'], ['fs*'], ['pb', 'ps', 'الأخ لأب'], ['ps*'],
+      ['fbs'], ['pbs'], ['fu'], ['pu'], ['fus'], ['pus'],
+    ];
+    let asabaGroup = null;
+    for (const g of chain) {
+      const k = g[0];
+      if (k === 'fs*') { if (fsWithGhayr) { asabaGroup = { m: null, f: 'fs', ghayr: true }; break; } continue; }
+      if (k === 'ps*') { if (psWithGhayr) { asabaGroup = { m: null, f: 'ps', ghayr: true }; break; } continue; }
+      if (h[k]) { asabaGroup = { m: k, f: g[1] || null }; break; }
+    }
+    // كل من تحت العصبة الأقرب من العصبات محجوب
+    const asabaOrder = ['sons', 'ss', 'father', 'gf', 'fb', 'pb', 'fbs', 'pbs', 'fu', 'pu', 'fus', 'pus'];
+    if (asabaGroup) {
+      const top = asabaGroup.m || (asabaGroup.f === 'fs' ? 'fb' : 'pb');
+      const idx = asabaOrder.indexOf(top);
+      const byName = asabaGroup.m ? LABEL[asabaGroup.m][0] : LABEL[asabaGroup.f][0] + ' (عصبة مع البنات)';
+      asabaOrder.slice(idx + 1).forEach(k => { if (h[k] && !['father', 'gf'].includes(k) && !shares[k]) ex(k, byName); });
+    }
+
+    let fardSum = F(0);
+    Object.values(shares).forEach(s => fardSum = add(fardSum, s.f));
+
+    let awl = false, radd = false, residueToNobody = false;
+    const rest = sub(F(1), fardSum);
+    const asabaShares = {}; // key -> fraction
+    if (asabaGroup && cmp(rest, F(0)) > 0) {
+      const mk = asabaGroup.m, fk = asabaGroup.f;
+      const mN = mk ? h[mk] : 0, fN = fk && (h[fk] > 0) && (!shares[fk] || asabaGroup.ghayr) ? h[fk] : 0;
+      const units = mN * 2 + fN;
+      if (mk) asabaShares[mk] = mul(rest, F(mN * 2, units));
+      if (fN) asabaShares[fk] = mul(rest, F(fN, units));
+    } else if (asabaGroup && cmp(rest, F(0)) <= 0) {
+      // العصبة لا يبقى لها شيء (مثل المسألة المشتركة على المذهب الحنبلي)
+      const mk = asabaGroup.m, fk = asabaGroup.f;
+      if (mk && !['father', 'gf'].includes(mk)) excluded.push({ key: mk, n: h[mk], by: 'استغراق الفروض للتركة' });
+      if (fk && h[fk] && !shares[fk]) excluded.push({ key: fk, n: h[fk], by: 'استغراق الفروض للتركة' });
+      if (mk === 'fb' && h.husband && mCount >= 2 && (h.mother || gms))
+        notes.push('هذه «المسألة المشتركة»: على المذهب الحنبلي لا يشترك الإخوة الأشقاء مع الإخوة لأم في الثلث، وفيها خلاف فقهي، فتأكد منها عند المحكمة.');
+    }
+
+    let total = fardSum; Object.values(asabaShares).forEach(f => total = add(total, f));
+    const final = {};
+    KEYS.forEach(k => { let f = F(0); if (shares[k]) f = add(f, shares[k].f); if (asabaShares[k]) f = add(f, asabaShares[k]); if (f[0]) final[k] = f; });
+
+    if (cmp(total, F(1)) > 0) { // العول
+      awl = true; KEYS.forEach(k => { if (final[k]) final[k] = div(final[k], total); });
+      notes.push('زادت الفروض على التركة فدخلها «العَوْل»: نقص نصيب كل صاحب فرض بنسبة واحدة.');
+    } else if (cmp(total, F(1)) < 0) {
+      const spouseK = h.husband ? 'husband' : (h.wives ? 'wives' : null);
+      const raddKeys = Object.keys(final).filter(k => k !== spouseK);
+      if (raddKeys.length) { // الرد على أصحاب الفروض عدا الزوجين
+        radd = true;
+        const spF = spouseK && final[spouseK] ? final[spouseK] : F(0);
+        let rs = F(0); raddKeys.forEach(k => rs = add(rs, final[k]));
+        const avail = sub(F(1), spF);
+        raddKeys.forEach(k => final[k] = mul(div(final[k], rs), avail));
+        notes.push('بقي من التركة شيء بعد الفروض ولا يوجد عاصب، فرُدّ الباقي على أصحاب الفروض بنسبة فروضهم (عدا الزوج والزوجة).');
+      } else {
+        residueToNobody = true;
+        notes.push('لا يوجد وارث غير ' + (h.husband ? 'الزوج' : 'الزوجة') + '، والباقي بعد فرضه يُنظر فيه لذوي الأرحام أو على ما تقرره المحكمة، فلا تعتمد هذه النتيجة قبل مراجعة المحكمة.');
+      }
+    }
+
+    // ===== تقسيم على الأفراد وتصحيح المسألة =====
+    let base = 1;
+    const rows = [];
+    KEYS.forEach(k => {
+      if (!final[k]) return;
+      const n = h[k];
+      const mates = asabaShares[k] && asabaGroup && asabaGroup.m === k && asabaGroup.f && asabaShares[asabaGroup.f];
+      const per = div(final[k], F(n));
+      rows.push({ key: k, n, total: final[k], per,
+        basis: [shares[k] && shares[k].basis, asabaShares[k] && (asabaGroup.ghayr ? 'الباقي تعصيباً مع البنات' : (asabaGroup.f && asabaShares[asabaGroup.f] ? 'الباقي تعصيباً، للذكر مثل حظ الأنثيين' : (shares[k] ? '' : 'الباقي تعصيباً')))].filter(Boolean).join('، ') });
+      base = lcm(base, per[1]);
+    });
+    rows.forEach(r => { r.perSahm = r.per[0] * base / r.per[1]; r.totSahm = r.perSahm * r.n; });
+
+    return { ok: true, rows, base, excluded, notes, flags, awl, radd, residueToNobody, label: LABEL };
+  }
+
+  const api = { solve, LABEL, KEYS, F };
+  root.Faraid = api;
+})(this);
+
+(function(){
+const {solve,LABEL}=window.Faraid;
+const AR=n=>Number(n).toLocaleString('ar-SA');
+const ARd=(n,d=2)=>Number(n).toLocaleString('ar-SA',{maximumFractionDigits:d});
+const COLORS=['#03398a','#2a6fd0','#c9973f','#1f7a4d','#6b4fb3','#0e8fa3','#b5523b','#5d6f8f','#8a6d1d','#2f4f9e','#7d3c6b','#3c7d5a'];
+const G1=[
+ {t:'الزوجية',hint:'',items:[['husband','الزوج',1,'f'],['wives','الزوجة / الزوجات',4,'m']]},
+ {t:'الأصول',hint:'الآباء والأجداد',items:[['father','الأب',1],['mother','الأم',1],['gf','الجد أبو الأب',1],['gmM','الجدة أم الأم',1],['gmF','الجدة أم الأب',1]]},
+ {t:'الفروع',hint:'الأبناء وأبناؤهم',items:[['sons','الأبناء',30],['daus','البنات',30],['ss','أبناء الابن',30],['sd','بنات الابن',30]]},
+ {t:'الإخوة والأخوات',hint:'',items:[['fb','إخوة أشقاء',20],['fs','أخوات شقيقات',20],['pb','إخوة لأب',20],['ps','أخوات لأب',20],['mb','إخوة لأم',20],['ms','أخوات لأم',20]]},
+];
+const G2=[
+ {t:'أبناء الإخوة',hint:'',items:[['fbs','أبناء الأخ الشقيق',20],['pbs','أبناء الأخ لأب',20]]},
+ {t:'الأعمام وأبناؤهم',hint:'إخوة الأب',items:[['fu','أعمام أشقاء',20],['pu','أعمام لأب',20],['fus','أبناء العم الشقيق',20],['pus','أبناء العم لأب',20]]},
+];
+const ALL=[...G1,...G2].flatMap(g=>g.items);
+const MAX=Object.fromEntries(ALL.map(i=>[i[0],i[2]]));
+let S={gender:'m'};ALL.forEach(i=>S[i[0]]=0);
+let P={agree:null,minor:null,div:null,occ:null};
+const est={val:'',area:'',debt:'',will:''};
+
+// URL state
+function load(){try{const q=new URLSearchParams(location.hash.slice(1));if(!q.toString())return;
+ if(q.get('g'))S.gender=q.get('g')==='f'?'f':'m';ALL.forEach(([k])=>{if(q.has(k))S[k]=Math.min(MAX[k],Math.max(0,parseInt(q.get(k))||0))});
+ ['val','area','debt','will'].forEach(k=>{if(q.has(k))est[k]=q.get(k)});['agree','minor','div','occ'].forEach(k=>{if(q.has('p'+k))P[k]=q.get('p'+k)});}catch(e){}}
+function save(){const q=new URLSearchParams();q.set('g',S.gender);ALL.forEach(([k])=>{if(S[k])q.set(k,S[k])});
+ ['val','area','debt','will'].forEach(k=>{if(est[k])q.set(k,est[k])});Object.entries(P).forEach(([k,v])=>{if(v)q.set('p'+k,v)});
+ history.replaceState(null,'','#'+q.toString());}
+
+function blocked(k){ // why a field is disabled in the UI
+ if(k==='husband'&&S.gender==='m')return 'المتوفى رجل';
+ if(k==='wives'&&S.gender==='f')return 'المتوفاة امرأة';
+ if(k==='gf'&&S.father)return 'لا يرث مع وجود الأب';
+ if((k==='gmM'||k==='gmF')&&S.mother)return 'لا ترث مع وجود الأم';
+ return '';}
+function grpHTML(g){return `<div class="grp"><h3>${g.t}${g.hint?`<span>${g.hint}</span>`:''}</h3>`+g.items.map(([k,n,max])=>{
+  const why=blocked(k);if((k==='husband'&&S.gender==='m')||(k==='wives'&&S.gender==='f'))return '';
+  return `<div class="heir${why?' off':''}"><span class="nm">${n}${why?`<span class="why">${why}</span>`:''}</span>`+
+   (max===1?`<input type="checkbox" class="chk" data-k="${k}" ${S[k]?'checked':''} ${why?'disabled':''} aria-label="${n}">`:
+   `<span class="ctr"><button type="button" data-k="${k}" data-d="-1" aria-label="إنقاص ${n}" ${S[k]?'':'disabled'}>−</button><output>${AR(S[k])}</output><button type="button" data-k="${k}" data-d="1" aria-label="زيادة ${n}" ${S[k]>=max||why?'disabled':''}>+</button></span>`)+`</div>`}).join('')+`</div>`}
+function renderInputs(){document.getElementById('groups').innerHTML=G1.map(grpHTML).join('');document.getElementById('groups2').innerHTML=G2.map(grpHTML).join('');
+ document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g===S.gender));}
+
+const num=s=>{const v=parseFloat(String(s).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[,،\s]/g,''));return isFinite(v)&&v>0?v:0};
+const fracH=f=>f[1]===1?`<span class="num">${AR(f[0])}</span>`:`<span class="frac"><span>${AR(f[0])}</span><span>${AR(f[1])}</span></span>`;
+const nm=(k,n)=>n>1&&LABEL[k][1]?LABEL[k][1]:LABEL[k][0];
+
+function renderResult(){
+ const el=document.getElementById('result');const any=ALL.some(([k])=>S[k]>0&&!blocked(k));
+ const val=num(est.val),area=num(est.area),debt=num(est.debt);let will=num(est.will);
+ let em='';let netRatio=1;
+ if(val){if(debt>=val)em+=`<div class="msg bad">الديون تساوي قيمة العقار أو تزيد عليها، فلا يبقى للورثة شيء من العقار بعد السداد (ما لم يكن في التركة نقد أو أموال أخرى).</div>`;
+  const afterDebt=Math.max(0,val-debt);if(will>afterDebt/3){em+=`<div class="msg warn">الوصية أكثر من ثلث التركة بعد الديون (${AR(Math.round(afterDebt/3))} ريال)، والزائد لا يُنفذ إلا بإجازة الورثة البالغين. حُسبت بحد الثلث.</div>`;will=afterDebt/3;}
+  const net=Math.max(0,afterDebt-will);netRatio=val?net/val:1;
+  if(debt||will)em+=`<div class="msg info">الصافي للورثة من قيمة العقار: <b>${AR(Math.round(net))} ريال</b> بعد الديون والوصية.</div>`;}
+ document.getElementById('estMsg').innerHTML=em;
+ if(!any){el.innerHTML=`<div class="msg info">ابدأ بإضافة الورثة في الخطوة ١، ويظهر المخطط هنا مباشرة.</div>`;return}
+ const r=solve(S);
+ if(!r.ok){el.innerHTML=r.reason==='gf_sibs'?`<div class="msg warn"><b>الجد مع الإخوة الأشقاء أو لأب</b> من المسائل التي لها تفصيل خاص في الحساب (المقاسمة، أو ثلث الباقي، أو السدس، والمعادّة، والأكدرية)، وفيها خلاف فقهي مشهور. لذلك لا تحسبها الأداة تقديرياً حتى لا تعطيك رقماً غير دقيق. اطلب صك حصر الورثة عبر ناجز، وتُحسب الأنصبة في المحكمة أو لدى مختص في الفرائض.</div>`:`<div class="msg info">لا يوجد وارث.</div>`;return}
+ const rows=r.rows;const tot=rows.reduce((a,x)=>a+x.totSahm,0);
+ let h=`<div class="base"><div>أصل المسألة بعد التصحيح: <b class="num">${AR(r.base)}</b> سهماً</div>${r.awl?'<div>عالت المسألة</div>':''}${r.radd?'<div>فيها رد</div>':''}</div>`;
+ if(r.residueToNobody)h+=`<div class="msg warn">${r.notes.find(n=>n.includes('ذوي الأرحام'))}</div>`;
+ h+=`<div class="plot" role="img" aria-label="مخطط تقسيم العقار بين الورثة"><span class="compass">مخطط تقريبي للنصيب</span>`;
+ const parts=[];rows.forEach((x,i)=>{for(let j=0;j<x.n;j++)parts.push({x,i,j})});
+ const tooMany=parts.length>16;
+ (tooMany?rows.map((x,i)=>({x,i,j:-1})):parts).forEach(p=>{const w=tooMany?p.x.totSahm:p.x.perSahm;
+  h+=`<div class="par" style="flex-grow:${w};background:${COLORS[p.i%COLORS.length]}" title="${nm(p.x.key,1)}"><b>${tooMany?nm(p.x.key,p.x.n):LABEL[p.x.key][0]}</b><span>${ARd(w/r.base*100,1)}٪</span></div>`});
+ if(area)h+=`<span class="dim">المساحة الكلية ${AR(area)} م²${netRatio<1?' (الأمتار هنا قبل خصم الديون والوصية)':''}</span>`;
+ h+=`</div><div class="legend">${rows.map((x,i)=>`<span><i style="background:${COLORS[i%COLORS.length]}"></i>${nm(x.key,x.n)}${x.n>1?' ('+AR(x.n)+')':''}</span>`).join('')}</div>`;
+ h+=`<div class="tblwrap" style="margin-top:14px"><table><thead><tr><th>الوارث</th><th class="num">نصيب الفرد</th><th class="num hide">الأسهم</th><th class="num">النسبة</th>${val?'<th class="num">بالريال</th>':''}${area?'<th class="num hide">بالمتر²</th>':''}</tr></thead><tbody>`;
+ rows.forEach((x,i)=>{const pct=x.perSahm/r.base;h+=`<tr><td><span class="sw" style="background:${COLORS[i%COLORS.length]}"></span><b>${LABEL[x.key][0]}</b>${x.n>1?` × ${AR(x.n)}`:''}<span class="bs">${x.basis}${r.awl&&!x.basis.includes('تعصيب')?' (بعد العول)':''}${r.radd&&x.key!=='husband'&&x.key!=='wives'?' + الرد':''}</span></td>
+ <td class="num">${fracH(x.per)}</td><td class="num hide">${AR(x.perSahm)} من ${AR(r.base)}</td><td class="num">${ARd(pct*100,2)}٪</td>${val?`<td class="num">${AR(Math.round(val*netRatio*pct))}</td>`:''}${area?`<td class="num hide">${ARd(area*pct,2)}</td>`:''}</tr>`});
+ h+=`</tbody></table></div>`;
+ if(r.excluded.length)h+=`<div class="excl"><b>لا يرث (محجوب):</b><ul>${r.excluded.map(e=>`<li>${nm(e.key,e.n)}${e.n>1?' ('+AR(e.n)+')':''}: ${e.by.startsWith('استغراق')?'لم يبق له شيء بعد أصحاب الفروض':'حجبه '+e.by}</li>`).join('')}</ul></div>`;
+ r.notes.filter(n=>!n.includes('ذوي الأرحام')).forEach(n=>h+=`<div class="msg info">${n}</div>`);
+ if(S.sons+S.daus===0&&S.ss+S.sd===0)h+=`<div class="msg info">إذا كان للمتوفى ابن أو بنت مات في حياته وترك أولاداً، فأولاد البنت لا يرثون بالفرض ولا التعصيب، وأولاد الابن يُضافون في خانة «أبناء الابن / بنات الابن».</div>`;
+ el.innerHTML=h;}
+
+// path questions
+const QS=[
+ ['agree','هل الورثة متفقون على طريقة القسمة أو البيع؟',[['y','نعم، كلنا متفقون'],['n','لا، فيه خلاف'],['s','بعضهم يرفض أو لا يرد']]],
+ ['minor','هل بين الورثة قاصر أو غائب أو حمل، أو في التركة وقف أو وصية؟',[['y','نعم'],['n','لا']]],
+ ['div','هل يمكن قسمة العقار بين الورثة دون ضرر؟',[['y','نعم يقبل القسمة'],['n','لا (شقة، بيت واحد، أرض صغيرة)'],['u','لا أعرف']]],
+ ['occ','هل أحد الورثة يسكن العقار أو يستغله ويمنع البقية؟',[['y','نعم'],['n','لا']]],
+];
+function renderQs(){document.getElementById('qs').innerHTML=QS.map(([k,t,o])=>`<div class="q"><p>${t}</p><div class="opts" role="group">${o.map(([v,l])=>`<button type="button" data-q="${k}" data-v="${v}" aria-pressed="${P[k]===v}">${l}</button>`).join('')}</div></div>`).join('');}
+const R=(t,a)=>`<span class="ref">${t}${a?' م'+(typeof a==='number'?AR(a):a):''}</span>`;
+function renderRoute(){const el=document.getElementById('route');
+ if(!P.agree){el.innerHTML='';return}
+ let t,steps=[],alt='';
+ const first=`اطلبوا <b>صك حصر الورثة</b> عبر ناجز، وتأكدوا أن صكوك العقار سارية ومحدثة.`;
+ if(P.agree==='y'){
+  if(P.div==='n'){t='بيع العقار بالتراضي وتوزيع الثمن';
+   steps=[first,`اتفقوا على البيع وحددوا السعر، ثم أفرغوا العقار للمشتري لدى كاتب العدل أو الموثق، ويأخذ كل وارث نصيبه من الثمن بنسبة المخطط أعلاه. ${R('لائحة القسمة',2)}`,
+   `إن أردتم جهة محايدة تتولى البيع والتسويق: لمركز الإسناد والتصفية بيع أصول التركة التي ليس فيها نزاع منظور أمام القضاء إذا طلب ذلك أصحاب الشأن، بمقابل يتقاضاه منهم. ${R('تنظيم مركز الإسناد',3)} ${R('تنظيم مركز الإسناد',8)}`,
+   `بديل عن البيع للغير: أن يشتري أحد الورثة أنصبة الباقين (التخارج) ويُفرغ له العقار.`];}
+  else{t='قسمة رضائية موثقة';
+   steps=[first,`للشركاء كاملي الأهلية قسمة المال المشترك بالطريقة التي يتفقون عليها بما لا يخالف الشرع والنظام. ${R('لائحة القسمة',2)}`,
+   `وثّقوا القسمة لدى كاتب العدل؛ فهو المختص بقسمة الأموال الشائعة ومنها العقار إذا لم يكن فيها نزاع. ${R('نظام التوثيق',11)} ${R('لائحة القسمة',3)}`,
+   `يصدر لكل وارث صك مستقل بنصيبه، والقسمة معفاة من ضريبة التصرفات العقارية إذا عكست حقوق كل مالك دون مقابل يدفعه أحدهم للآخر.`];
+   if(P.div==='u')steps.push(`لا تعرفون هل يقبل القسمة؟ استعينوا بمهندس أو مقيم معتمد قبل الاتفاق، فبعض العقارات لا تُفرز إلا بموافقة البلدية.`);}
+  if(P.minor==='y')steps.splice(1,0,`لوجود قاصر أو غائب أو وقف أو وصية: تُطبق الأحكام الخاصة بهم، وكاتب العدل يوثق القسمة في هذه الحالة أيضاً، أما بيع نصيب القاصر فيحتاج إذن المحكمة. ${R('لائحة القسمة',3)} ${R('نظام التوثيق',11)} ${R('نظام التوثيق',12)}`);
+ }else{
+  t='دعوى قسمة لدى المحكمة';
+  steps=[first,`ارفعوا دعوى قسمة عبر ناجز لدى دائرة القسمة، ولا تتوقف الدعوى بغياب أحد الشركاء، بل يُودع نصيبه لدى الجهة المختصة، ويجوز إحضاره جبراً. ${R('لائحة القسمة','٨ و٩')}`,
+  `يحصر قسم الإسناد القضائي أموال التركة ووثائقها خلال مدة لا تتجاوز شهرين، وللدائرة ندب خبير يحدد ما يقبل القسمة ونصيب كل شريك. ${R('لائحة القسمة','١٥ و١٦')}`,
+  P.div==='n'?`العقار لا يقبل القسمة: يُباع بحكم المحكمة ويأخذ كل شريك نصيبه من الثمن، ما لم تتفقوا على غير ذلك. ${R('لائحة القسمة',18)}`:
+   P.div==='y'?`العقار يقبل القسمة ورفض أحد الشركاء: تحكم المحكمة بالقسمة الإجبارية وتسليم كل شريك نصيبه، وتصدر كتابة العدل الصكوك. ${R('لائحة القسمة',17)}`:
+   `يقبل القسمة؟ تحكم المحكمة بقسمته إجبارياً. لا يقبلها؟ يُباع بحكمها ويوزع الثمن. ${R('لائحة القسمة','١٧ و١٨')}`,
+  `للمحكمة تعيين مصفٍّ للتركة تختارونه باتفاقكم أو تختاره هي، وبعد تعيينه لا يجوز لكم التصرف في المال المشترك. ${R('لائحة القسمة','٢١ و٣١')}`,
+  `تحتاج جزءاً من نصيبك قبل انتهاء القسمة؟ للمحكمة أن تحكم عاجلاً بصرف جزء منه لمن يحتاجه. ${R('لائحة القسمة',19)}`];
+  alt=`إذا اتفقتم لاحقاً على البيع دون نزاع منظور، يمكن طلب ذلك من مركز الإسناد والتصفية. والبيع الجبري بحكم قضائي معفى من ضريبة التصرفات العقارية.`;
+ }
+ if(P.occ==='y')steps.push(`الوارث الذي يضع يده على العقار ويمنع البقية: لكل شريك رفع دعوى لإخلائه، ومن استولى على المال المشترك أو عطّل القسمة عمداً يُحال إلى النيابة العامة. ولكم الاتفاق على تقاسم المنفعة زماناً أو مكاناً (المهايأة) حتى تتم القسمة. ${R('لائحة القسمة','٥ و٣٧ و٦')}`);
+ if(num(est.debt))steps.push(`على التركة ديون: تُسدد من النقد أولاً، ثم الأوراق المالية، ثم المنقولات، ثم العقار عند الحاجة فقط. ${R('لائحة القسمة',42)}`);
+ el.innerHTML=`<div class="route"><h3>الطريق المقترح: ${t}</h3><div class="rb"><ol>${steps.map(s=>`<li>${s}</li>`).join('')}</ol>${alt?`<p class="alt">${alt}</p>`:''}</div></div>`;}
+
+function all(){renderInputs();renderResult();renderRoute();save();
+ const u=location.href;document.getElementById('xShare').href='https://x.com/intent/tweet?text='+encodeURIComponent('احسب نصيب كل وارث من العقار وطريق القسمة أو البيع نظاماً، أداة من القانون العقاري @re_laws')+'&url='+encodeURIComponent(u.split('#')[0]);}
+
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.g){S.gender=b.dataset.g;if(S.gender==='m')S.husband=0;else S.wives=0;all();return}
+ if(b.dataset.k&&b.dataset.d){const k=b.dataset.k;S[k]=Math.min(MAX[k],Math.max(0,S[k]+ +b.dataset.d));all();
+  const nb=document.querySelector(`button[data-k="${k}"][data-d="${b.dataset.d}"]`);if(nb&&!nb.disabled)nb.focus();else{const o=document.querySelector(`button[data-k="${k}"]:not(:disabled)`);o&&o.focus()}return}
+ if(b.dataset.q){P[b.dataset.q]=P[b.dataset.q]===b.dataset.v?null:b.dataset.v;renderQs();renderRoute();save();return}
+ if(b.id==='copyLink'){navigator.clipboard&&navigator.clipboard.writeText(location.href).then(()=>{b.textContent='تم النسخ ✓';setTimeout(()=>b.textContent='نسخ رابط النتيجة',1800)});return}
+ if(b.id==='reset'){ALL.forEach(([k])=>S[k]=0);S.gender='m';P={agree:null,minor:null,div:null,occ:null};['val','area','debt','will'].forEach(k=>{est[k]='';document.getElementById(k).value=''});renderQs();all();return}
+});
+document.addEventListener('change',e=>{const c=e.target;if(c.classList.contains('chk')){S[c.dataset.k]=c.checked?1:0;if(c.dataset.k==='father'&&c.checked)S.gf=0;if(c.dataset.k==='mother'&&c.checked){S.gmM=0;S.gmF=0}all();
+ const n=document.querySelector(`.chk[data-k="${c.dataset.k}"]`);n&&n.focus();}});
+['val','area','debt','will'].forEach(k=>{const i=document.getElementById(k);i.addEventListener('input',()=>{est[k]=i.value;renderResult();renderRoute();save()})});
+
+load();['val','area','debt','will'].forEach(k=>document.getElementById(k).value=est[k]);
+if([...G2].flatMap(g=>g.items).some(([k])=>S[k]))document.getElementById('moreBox').open=true;
+renderQs();all();
+})();
+</script>
+</body>
+</html>
