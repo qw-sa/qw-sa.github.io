@@ -81,6 +81,23 @@
   .jbtn{width:100%;margin-top:12px;background:var(--brand);color:#fff}
   .foot{text-align:center;font-size:13px;margin:22px 0 0}
   .foot a{color:var(--muted)}
+  .retog{display:flex;align-items:center;gap:10px;width:100%;margin:4px 0 2px;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;font-weight:800;font-size:16px;color:var(--ink);text-align:right}
+  .retog .sw{margin-inline-start:auto;width:44px;height:26px;border-radius:13px;background:#ddd6c8;position:relative;transition:.2s}
+  .retog .sw::after{content:"";position:absolute;top:3px;right:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:.2s}
+  .retog.on{border-color:#b45309;background:#fff7ea}
+  .retog.on .sw{background:#b45309}
+  .retog.on .sw::after{right:21px}
+  .rebox{display:none;background:#fff;border:1.5px solid #f2d3a6;border-radius:16px;padding:2px 12px 12px;margin-top:8px}
+  .rebox.on{display:block}
+  .rebox textarea{min-height:70px}
+  .chips{display:flex;gap:6px;flex-wrap:wrap}
+  .chip{border:1.5px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:7px 12px;font-size:14px;font-weight:700}
+  .chip.on{background:#b45309;border-color:#b45309;color:#fff}
+  .ppm{color:#b45309;font-size:13.5px;font-weight:700;margin-top:6px;min-height:18px}
+  .tabs{display:flex;gap:8px;margin:16px 0 0}
+  .tabs .chip.on{background:var(--brand);border-color:var(--brand)}
+  .price{background:#b45309;color:#fff;border-radius:12px;padding:4px 12px;font-weight:800;font-size:16px;white-space:nowrap}
+  .retag{display:inline-block;background:#fff7ea;color:#92400e;border-radius:8px;padding:2px 8px;font-size:13px;font-weight:800;margin-bottom:4px}
   .install{display:none;background:#fff8e6;border:1.5px solid #f5d38a;border-radius:18px;padding:14px 16px;margin:14px 0 0;line-height:1.75;font-size:15px}
   .install.on{display:block}
   .install b.h{display:block;font-size:17px;color:#92400e;margin-bottom:2px}
@@ -112,6 +129,7 @@
       <button class="later" id="installLater">لاحقاً</button>
     </div>
   </div>
+  <div class="tabs" id="tabs"></div>
   <div id="list"></div>
   <form class="join" id="join" autocomplete="on">
     <div class="jt">🎁 النسخة المميزة قادمة</div>
@@ -133,7 +151,26 @@
   <form class="panel" id="form" autocomplete="off">
     <h3 id="formTitle">عنوان جديد</h3>
 
-    <label>اسم المكان</label>
+    <button type="button" class="retog" id="reTog">🏠 عقار معروض للبيع <span class="sw"></span></button>
+    <div class="rebox" id="reBox">
+      <label>الصق نص الإعلان (اختياري)</label>
+      <textarea id="re-ad" placeholder="الصق إعلان العقار هنا، ونعبّي النوع والمساحة والسعر تلقائياً"></textarea>
+      <label>نوع العقار</label>
+      <div class="chips" id="reType"></div>
+      <div class="row">
+        <div><label>المدينة</label><input id="re-city" placeholder="الرياض"></div>
+        <div><label>الحي</label><input id="re-dist" placeholder="الملقا"></div>
+      </div>
+      <div class="row">
+        <div><label>المساحة (م²)</label><input id="re-area" inputmode="decimal" placeholder="400"></div>
+        <div><label>السعر (ريال)</label><input id="re-price" inputmode="decimal" placeholder="2500000"></div>
+      </div>
+      <div class="ppm" id="rePpm"></div>
+      <label>رقم ترخيص الإعلان (فال) — اختياري</label>
+      <input id="re-lic" inputmode="numeric" placeholder="مثال: 7100000000">
+    </div>
+
+    <label id="lbl-name">اسم المكان</label>
     <input id="f-name" placeholder="مثال: البيت، الاستراحة، المكتب" required>
 
     <div class="row">
@@ -142,7 +179,7 @@
         <input id="f-door" inputmode="numeric" placeholder="مثال: 12">
       </div>
       <div>
-        <label>رقم الجوال</label>
+        <label id="lbl-phone">رقم الجوال</label>
         <input id="f-phone" type="tel" inputmode="tel" placeholder="05xxxxxxxx" dir="ltr" style="text-align:right">
       </div>
     </div>
@@ -154,7 +191,7 @@
     </div>
     <div id="locMsg" class="hint">اضغط "موقعي الحالي" وأنت عند البيت</div>
 
-    <label>صورة الباب</label>
+    <label id="lbl-photo">صورة الباب</label>
     <div class="pick" id="pick"><span id="pickTxt">📷 صوّر الباب أو اختر صورة</span></div>
     <div class="row" style="margin-top:8px">
       <label class="btn b-soft" style="margin:0">
@@ -165,7 +202,7 @@
       </label>
     </div>
 
-    <label>ملاحظة للمندوب (اختياري)</label>
+    <label id="lbl-note">ملاحظة للمندوب (اختياري)</label>
     <textarea id="f-note" placeholder="مثال: الباب البني جنب المسجد، اتصل قبل توصل"></textarea>
 
     <button type="submit" class="save">حفظ</button>
@@ -180,7 +217,7 @@
 (function(){
   var KEY = 'door-addresses-v1';
   var items = [];
-  var editing = null, draftPhoto = null, draftLat = null, draftLng = null;
+  var editing = null, draftPhoto = null, draftLat = null, draftLng = null, draftRE = null, view = 'all';
   var $ = function(id){ return document.getElementById(id); };
 
   /* ---------- storage (IndexedDB for photos, fallback memory) ---------- */
@@ -223,7 +260,44 @@
     if(it.lat!=null && it.lng!=null) return 'https://maps.google.com/?q='+it.lat+','+it.lng;
     return it.map || '';
   }
+  /* ---------- real estate ---------- */
+  var RE_TYPES=['أرض','فيلا','شقة','دور','عمارة','محل','مزرعة','استراحة','مكتب','أخرى'];
+  var CITIES=['الرياض','جدة','مكة','المدينة','الدمام','الخبر','الظهران','الطائف','بريدة','عنيزة','تبوك','أبها','خميس مشيط','حائل','جازان','نجران','الأحساء','الهفوف','الجبيل','ينبع','القطيف','الخرج','الباحة','سكاكا','عرعر','المجمعة','حفر الباطن','الزلفي','الرس','الدرعية'];
+  function ar2en(t){ return String(t||'').replace(/[٠-٩]/g,function(c){return '٠١٢٣٤٥٦٧٨٩'.indexOf(c);}); }
+  function num(v){ if(v==null||v==='') return NaN; return parseFloat(ar2en(v).replace(/[٬,\s]/g,'').replace('٫','.')); }
+  function full(n){ return n>0 ? Math.round(n).toLocaleString('en-US') : ''; }
+  function money(n){ if(!(n>0)) return ''; if(n>=1e6) return (Math.round(n/1e4)/100).toLocaleString('en-US')+' مليون'; if(n>=1e3 && n%1000===0) return (n/1000).toLocaleString('en-US')+' ألف'; return full(n); }
+  function ppm(r){ var a=num(r.area), p=num(r.price); return (a>0&&p>0)?p/a:0; }
+  function reLoc(r){ return [r.dist&&('حي '+r.dist.replace(/^حي\s*/,'')), r.city].filter(Boolean).join('، '); }
+  function reTitle(r){ var l=reLoc(r); return (r.type||'عقار')+' للبيع'+(l?' — '+l:''); }
+  function parseRE(text){
+    var t=ar2en(text), r={};
+    var a=t.match(/(\d[\d,٬\.]*)\s*(?:م2|م²|متر\s*مربع|متر|م(?=[\s،,\.]|$))/); if(a) r.area=String(num(a[1]));
+    var p=t.match(/(?:السعر|سعر|بسعر|المطلوب|السوم)\s*[:：]?\s*(\d[\d,٬\.]*)\s*(مليون|ألف|الف|ريال)?/) || t.match(/(\d[\d,٬\.]*)\s*(مليون|ألف|الف|ريال)/);
+    if(p){ var v=num(p[1]); if(/مليون/.test(p[2]||'')) v*=1e6; else if(/ألف|الف/.test(p[2]||'')) v*=1e3; if(v>1000) r.price=String(Math.round(v)); }
+    for(var i=0;i<RE_TYPES.length-1;i++){ if(t.indexOf(RE_TYPES[i])>=0){ r.type=RE_TYPES[i]; break; } }
+    if(!r.type && /ارض/.test(t)) r.type='أرض';
+    var d=t.match(/حي[ \t]+([^\s،,\.]+(?:[ \t][^\s،,\.]+)?)/); if(d) r.dist=d[1].replace(/[ \t](في|بـ?|ب|مساحة|المساحة|السعر|بسعر).*$/,'').replace(/\d.*$/,'').trim();
+    for(var c=0;c<CITIES.length;c++){ if(t.indexOf(CITIES[c])>=0){ r.city=CITIES[c]; break; } }
+    var ph=t.match(/(05\d{8}|\+?9665\d{8})/); if(ph) r.phone=ph[1];
+    var lic=t.match(/(?:ترخيص|فال|رقم الإعلان|رقم الاعلان)[^\d]{0,20}(\d{6,12})/); if(lic) r.lic=lic[1];
+    var mp=t.match(/https?:\/\/(?:maps\.app\.goo\.gl|goo\.gl\/maps|(?:www\.)?google\.[a-z.]+\/maps|maps\.google\.[a-z.]+)[^\s]*/i); if(mp) r.map=mp[0];
+    return r;
+  }
+
   function message(it){
+    if(it.re){
+      var r=it.re, L=['🏠 '+reTitle(r)];
+      if(num(r.area)>0) L.push('📐 المساحة: '+full(num(r.area))+' م²');
+      if(num(r.price)>0) L.push('💰 السعر: '+full(num(r.price))+' ريال'+(ppm(r)?' (المتر: '+full(ppm(r))+' ريال)':''));
+      if(it.phone) L.push('📞 للتواصل: '+it.phone);
+      var ru=mapUrl(it); if(ru) L.push('🗺️ الموقع: '+ru);
+      if(it.door) L.push('🚪 رقم المبنى/الباب: '+it.door);
+      if(r.lic) L.push('🔖 ترخيص الإعلان: '+r.lic);
+      if(it.note) L.push('📝 '+it.note);
+      L.push(''); L.push('— أُرسلت عبر «عنواني للمندوب»: https://qw-sa.github.io/door/');
+      return L.join('\n');
+    }
     var m = ['📍 '+it.name];
     if(it.door) m.push('🚪 رقم الباب: '+it.door);
     if(it.phone) m.push('📞 الجوال: '+it.phone);
@@ -261,12 +335,36 @@
     var joined=false; try{ joined=!!localStorage.getItem('door-joined'); }catch(e){}
     $('join').classList.toggle('on', items.length>0 && !joined);
     var L=$('list');
+    var nRe=items.filter(function(x){return x.re;}).length;
+    $('tabs').innerHTML = (nRe && nRe<items.length) ? ['all','addr','re'].map(function(k){
+      var n = k==='all'?items.length : (k==='re'?nRe:items.length-nRe);
+      return '<button class="chip'+(view===k?' on':'')+'" data-v="'+k+'">'+({all:'الكل',addr:'📍 عناوين',re:'🏠 عقارات'})[k]+' '+n+'</button>';
+    }).join('') : '';
+    if(!(nRe && nRe<items.length)) view='all';
     if(!items.length){
       L.innerHTML='<div class="empty"><div class="big">🏠</div><b>ما فيه عناوين محفوظة</b><br>اضغط "إضافة عنوان" تحت</div>';
       return;
     }
     L.innerHTML = items.map(function(it,i){
+      if(view==='re' && !it.re) return ''; if(view==='addr' && it.re) return '';
       var u=mapUrl(it);
+      if(it.re){
+        var r=it.re, pr=money(num(r.price));
+        return '<div class="card">'+
+          (it.photo?'<img src="'+it.photo+'" alt="صورة العقار">':'<div class="noimg">🏠 بدون صورة</div>')+
+          '<div class="body"><span class="retag">🏠 '+esc(r.type||'عقار')+' للبيع</span>'+
+          '<div class="title"><h2>'+esc(it.name)+'</h2>'+(pr?'<span class="price">'+pr+'</span>':'')+'</div>'+
+          '<p class="meta">'+(reLoc(r)?'📍 '+esc(reLoc(r))+'<br>':'')+
+            (num(r.area)>0?'📐 <b>'+full(num(r.area))+' م²</b>'+(ppm(r)?' • المتر '+full(ppm(r))+' ريال':'')+'<br>':'')+
+            (it.phone?'📞 <b dir="ltr">'+esc(it.phone)+'</b><br>':'')+(u?'🗺️ الموقع محفوظ':'<span style="color:var(--warn)">⚠️ بدون موقع</span>')+(it.note?'<br>📝 '+esc(it.note):'')+'</p>'+
+          '<div class="actions">'+
+            '<button class="b-wa full" data-a="share" data-i="'+i+'">إرسال للعميل (واتساب)</button>'+
+            '<button class="b-soft" data-a="copy" data-i="'+i+'">📋 نسخ</button>'+
+            (u?'<a class="btn b-soft" href="'+esc(u)+'" target="_blank" rel="noopener">🗺️ الخريطة</a>':'<button class="b-soft" data-a="edit" data-i="'+i+'">✏️ تعديل</button>')+
+            (u?'<button class="b-soft" data-a="edit" data-i="'+i+'">✏️ تعديل</button>':'')+
+            '<button class="b-del'+(u?'':' full')+'" data-a="del" data-i="'+i+'">حذف</button>'+
+          '</div></div></div>';
+      }
       return '<div class="card">'+
         (it.photo?'<img src="'+it.photo+'" alt="صورة الباب">':'<div class="noimg">بدون صورة</div>')+
         '<div class="body">'+
@@ -282,6 +380,8 @@
         '</div></div>';
     }).join('');
   }
+
+  $('tabs').addEventListener('click',function(e){ var b=e.target.closest('[data-v]'); if(!b) return; view=b.dataset.v; render(); });
 
   /* ---------- actions ---------- */
   $('list').addEventListener('click', function(e){
@@ -338,8 +438,18 @@
       var m=document.createElement('canvas').getContext('2d');
       m.direction='rtl';
       var rows=[];
+      if(it.re){
+        var R=it.re;
+        if(reLoc(R)) rows.push({t:'📍 '+reLoc(R), f:'700 44px '+F, h:64, c:'#1c1917'});
+        if(num(R.area)>0) rows.push({t:'📐 المساحة: '+full(num(R.area))+' م²', f:'700 44px '+F, h:64, c:'#1c1917'});
+        if(num(R.price)>0) rows.push({t:'💰 '+full(num(R.price))+' ريال', f:'800 50px '+F, h:72, c:'#b45309'});
+        if(ppm(R)) rows.push({t:'سعر المتر: '+full(ppm(R))+' ريال', f:'500 38px '+F, h:54, c:'#57534e'});
+        if(it.phone) rows.push({t:'📞 للتواصل: '+it.phone, f:'700 44px '+F, h:64, c:'#1c1917'});
+        if(R.lic) rows.push({t:'🔖 ترخيص الإعلان: '+R.lic, f:'500 34px '+F, h:50, c:'#57534e'});
+      } else {
       if(it.door) rows.push({t:'🚪 رقم الباب: '+it.door, f:'800 50px '+F, h:72, c:'#0b5e57'});
       if(it.phone) rows.push({t:'📞 الجوال: '+it.phone, f:'700 44px '+F, h:64, c:'#1c1917'});
+      }
       if(it.note){ m.font='500 38px '+F; wrap(m,'📝 '+it.note,textW).forEach(function(l){ rows.push({t:l,f:'500 38px '+F,h:54,c:'#57534e'}); }); }
       if(!url) rows.push({t:'⚠️ بدون موقع', f:'500 38px '+F, h:54, c:'#b45309'});
       var textH = 92 + rows.reduce(function(s,r){return s+r.h;},0);
@@ -354,7 +464,11 @@
       if(img){
         var s=Math.max(W/img.width, photoH/img.height), iw=img.width*s, ih=img.height*s;
         x.save(); x.beginPath(); x.rect(0,0,W,photoH); x.clip(); x.drawImage(img,(W-iw)/2,(photoH-ih)/2,iw,ih); x.restore();
-        if(it.door){ // door number badge on the photo
+        if(it.re && num(it.re.price)>0){ // price badge on the photo
+          var pt=money(num(it.re.price))+' ريال'; x.font='800 56px '+F; var pw=x.measureText(pt).width+80;
+          x.fillStyle='rgba(180,83,9,.95)'; rr(x,W-P-pw,P,pw,104,26); x.fill();
+          x.fillStyle='#fff'; x.textAlign='center'; x.fillText(pt, W-P-pw/2, P+22);
+        } else if(it.door){ // door number badge on the photo
           x.font='800 64px '+F; var bw=Math.max(150, x.measureText(it.door).width+80);
           x.fillStyle='rgba(15,118,110,.95)'; rr(x,W-P-bw,P,bw,110,26); x.fill();
           x.fillStyle='#fff'; x.textAlign='center'; x.fillText(it.door, W-P-bw/2, P+22);
@@ -363,7 +477,8 @@
 
       var y=photoH+P;
       x.textAlign='right';
-      x.font='800 64px '+F; x.fillStyle='#1c1917'; x.fillText('📍 '+it.name, W-P, y); y+=92;
+      x.font='800 64px '+F; x.fillStyle='#1c1917'; var tl = it.re ? ((it.re.type||'عقار')+' للبيع'+(it.name && it.name.indexOf(it.re.type||'عقار')!==0 ? ' • '+it.name : '')) : it.name;
+      x.fillText((it.re?'🏠 ':'📍 ')+tl, W-P, y); y+=92;
       rows.forEach(function(r){ x.font=r.f; x.fillStyle=r.c; x.fillText(r.t, W-P, y); y+=r.h; });
 
       if(url && window.qrcode){
@@ -418,7 +533,8 @@
     $('f-name').value=it.name||''; $('f-door').value=it.door||''; $('f-phone').value=it.phone||'';
     $('f-map').value=it.map||''; $('f-note').value=it.note||'';
     draftPhoto=it.photo||null; draftLat=it.lat!=null?it.lat:null; draftLng=it.lng!=null?it.lng:null;
-    $('pickTxt').innerHTML = draftPhoto ? '<img src="'+draftPhoto+'">' : '📷 صوّر الباب أو اختر صورة';
+    draftRE=it.re?JSON.parse(JSON.stringify(it.re)):null; $('re-ad').value=''; drawRE();
+    $('pickTxt').innerHTML = draftPhoto ? '<img src="'+draftPhoto+'">' : (draftRE?'📷 صوّر العقار أو اختر صورة':'📷 صوّر الباب أو اختر صورة');
     setLocMsg();
     $('sheet').classList.add('on');
   }
@@ -459,6 +575,35 @@
   $('f-photo').addEventListener('change',onPhoto);
   $('f-gallery').addEventListener('change',onPhoto);
 
+  var RE_F={city:'re-city',dist:'re-dist',area:'re-area',price:'re-price',lic:'re-lic'};
+  function drawRE(){
+    var on=!!draftRE, r=draftRE||{};
+    $('reTog').classList.toggle('on',on); $('reBox').classList.toggle('on',on);
+    $('lbl-name').textContent = on ? 'اسم العقار (اختياري)' : 'اسم المكان';
+    $('f-name').placeholder = on ? 'مثال: فيلا الملقا، أرض الشاطئ' : 'مثال: البيت، الاستراحة، المكتب';
+    $('f-name').required = !on;
+    $('lbl-phone').textContent = on ? 'رقم التواصل' : 'رقم الجوال';
+    $('lbl-photo').textContent = on ? 'صورة العقار' : 'صورة الباب';
+    $('lbl-note').textContent = on ? 'تفاصيل للعميل (اختياري)' : 'ملاحظة للمندوب (اختياري)';
+    $('f-note').placeholder = on ? 'مثال: شارع ٢٠ شمالي، صك إلكتروني، قابل للتفاوض' : 'مثال: الباب البني جنب المسجد، اتصل قبل توصل';
+    if(!draftPhoto) $('pickTxt').textContent = on ? '📷 صوّر العقار أو اختر صورة' : '📷 صوّر الباب أو اختر صورة';
+    Object.keys(RE_F).forEach(function(k){ $(RE_F[k]).value=r[k]||''; });
+    $('reType').innerHTML=RE_TYPES.map(function(t){ return '<button type="button" class="chip'+(r.type===t?' on':'')+'" data-t="'+t+'">'+t+'</button>'; }).join('');
+    drawPpm();
+  }
+  function drawPpm(){ var r=draftRE||{}, v=ppm(r); $('rePpm').textContent = v ? ('سعر المتر: '+full(v)+' ريال • الإجمالي '+money(num(r.price))) : (num(r.price)>0?'السعر: '+money(num(r.price))+' ريال':''); }
+  $('reTog').onclick=function(){ draftRE = draftRE ? null : {}; drawRE(); };
+  $('reType').addEventListener('click',function(e){ var b=e.target.closest('[data-t]'); if(!b||!draftRE) return; draftRE.type = draftRE.type===b.dataset.t ? '' : b.dataset.t; drawRE(); });
+  Object.keys(RE_F).forEach(function(k){ $(RE_F[k]).addEventListener('input',function(){ if(!draftRE) return; draftRE[k]=this.value.trim(); if(k==='area'||k==='price') drawPpm(); }); });
+  $('re-ad').addEventListener('input',function(){
+    if(!draftRE) return;
+    var g=parseRE(this.value);
+    ['type','city','dist','area','price','lic'].forEach(function(k){ if(g[k] && !draftRE[k]) draftRE[k]=g[k]; });
+    if(g.phone && !$('f-phone').value) $('f-phone').value=g.phone;
+    if(g.map && !$('f-map').value && draftLat==null){ $('f-map').value=g.map; setLocMsg('✅ سيُرسل رابط الخريطة اللي لصقته','ok'); }
+    drawRE();
+  });
+
   $('form').addEventListener('submit',function(e){
     e.preventDefault();
     var it={
@@ -469,7 +614,8 @@
       note:$('f-note').value.trim(),
       photo:draftPhoto, lat:draftLat, lng:draftLng
     };
-    if(editing==null){ items.unshift(it); track('حفظ عنوان'); } else items[editing]=it;
+    if(draftRE){ it.re=draftRE; if(!$('f-name').value.trim()) it.name=(draftRE.type||'عقار')+(draftRE.dist?' '+draftRE.dist.replace(/^حي\s*/,''):''); }
+    if(editing==null){ items.unshift(it); track(it.re?'حفظ عقار':'حفظ عنوان'); } else items[editing]=it;
     persist(); render(); closeForm(); toast('تم الحفظ ✅');
   });
 
