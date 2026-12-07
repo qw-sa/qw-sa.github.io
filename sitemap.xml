@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://qw-sa.github.io/</loc><lastmod>2026-10-31</lastmod></url>
-  <url><loc>https://qw-sa.github.io/map/</loc></url>
   <url><loc>https://qw-sa.github.io/rett/</loc><lastmod>2026-11-19</lastmod></url>
   <url><loc>https://qw-sa.github.io/mohal/</loc><lastmod>2026-11-15</lastmod></url>
   <url><loc>https://qw-sa.github.io/evict/</loc><lastmod>2026-11-15</lastmod></url>
@@ -18,6 +17,4 @@
   <url><loc>https://qw-sa.github.io/ziyada/</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://qw-sa.github.io/aqd/</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://qw-sa.github.io/warth/</loc><lastmod>2026-11-29</lastmod></url>
-  <url><loc>https://qw-sa.github.io/compliance-rega.html</loc></url>
-  <url><loc>https://qw-sa.github.io/compliance-cma.html</loc></url>
 </urlset>
