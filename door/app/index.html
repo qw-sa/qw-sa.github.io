@@ -70,7 +70,7 @@
   .hint{color:var(--muted);font-size:13px;margin-top:4px}
   .save{width:100%;margin-top:18px;background:var(--brand);color:#fff;font-size:18px;padding:16px}
   .cancel{width:100%;margin-top:8px;background:transparent;color:var(--muted)}
-  .join{display:none;background:linear-gradient(135deg,#ecfdf9,#fff);border:1.5px solid #a7e3d8;border-radius:20px;padding:16px;margin:18px 0 0}
+  .join{display:none;background:linear-gradient(135deg,#ecfdf9,#fff);border:1.5px solid #a7e3d8;border-radius:20px;padding:16px;margin:14px 0 0;box-shadow:0 8px 20px -14px rgba(15,118,110,.5)}
   .join.on{display:block}
   .join .jt{font-size:19px;font-weight:800;color:var(--brand-d)}
   .join .jp{margin:4px 0 10px;color:var(--muted);font-size:15px;line-height:1.6}
@@ -79,6 +79,7 @@
   .join .ck input{width:20px;height:20px;flex:none;margin-top:2px;accent-color:var(--brand)}
   .join .ck a{color:var(--brand)}
   .jbtn{width:100%;margin-top:12px;background:var(--brand);color:#fff}
+  .jlater{width:100%;margin-top:6px;background:transparent;color:var(--muted);font-size:14px;padding:8px}
   .foot{text-align:center;font-size:13px;margin:22px 0 0}
   .foot a{color:var(--muted)}
   .retog{display:flex;align-items:center;gap:10px;width:100%;margin:4px 0 2px;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;font-weight:800;font-size:16px;color:var(--ink);text-align:right}
@@ -129,8 +130,6 @@
       <button class="later" id="installLater">لاحقاً</button>
     </div>
   </div>
-  <div class="tabs" id="tabs"></div>
-  <div id="list"></div>
   <form class="join" id="join" autocomplete="on">
     <div class="jt">🎁 النسخة المميزة قادمة</div>
     <p class="jp">سجّل رقمك الحين، وتحصل على <b>٣ أشهر مجاناً</b> أول ما تنطلق.</p>
@@ -141,8 +140,11 @@
       <label class="ck"><input type="checkbox" id="j-ok" required> أوافق على حفظ بياناتي للتواصل معي بخصوص التطبيق، حسب <a href="../privacy.html">سياسة الخصوصية</a>.</label>
       <div id="joinErr" class="err"></div>
       <button type="submit" class="jbtn">سجّلني</button>
+      <button type="button" class="jlater" id="joinLater">لاحقاً</button>
     </div>
   </form>
+  <div class="tabs" id="tabs"></div>
+  <div id="list"></div>
   <p class="foot"><a href="../privacy.html">سياسة الخصوصية</a></p>
 </main>
 <button class="fab" id="addBtn">＋ إضافة عنوان</button>
@@ -333,7 +335,8 @@
   function render(){
     setTimeout(prebuild, 50);
     var joined=false; try{ joined=!!localStorage.getItem('door-joined'); }catch(e){}
-    $('join').classList.toggle('on', items.length>0 && !joined);
+    var jsnooze=0; try{ jsnooze=+localStorage.getItem('door-join-later')||0; }catch(e){}
+    $('join').classList.toggle('on', !joined && Date.now()>jsnooze);
     var L=$('list');
     var nRe=items.filter(function(x){return x.re;}).length;
     $('tabs').innerHTML = (nRe && nRe<items.length) ? ['all','addr','re'].map(function(k){
@@ -636,6 +639,7 @@
     track('استخدام يومي');
   }
 
+  $('joinLater').onclick=function(){ try{ localStorage.setItem('door-join-later', Date.now()+3*864e5); }catch(e){} $('join').classList.remove('on'); track('تأجيل التسجيل'); };
   $('join').addEventListener('submit',function(e){
     e.preventDefault();
     var ph=$('j-phone').value.replace(/[\s\-]/g,'').replace(/[٠-٩]/g,function(c){return '٠١٢٣٤٥٦٧٨٩'.indexOf(c);});
