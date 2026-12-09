@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>اضغط على أرضك واعرف اشتراطات البناء | القانون العقاري</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 400 400%22%3E%3Cdefs%3E%3ClinearGradient id=%22qg%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%232a6fd0%22/%3E%3Cstop offset=%221%22 stop-color=%22%2303398a%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx=%22200%22 cy=%22200%22 r=%22200%22 fill=%22url%28%23qg%29%22/%3E%3Cpath d=%22M95 400V120l70-30v310M235 400V60l80 35v305%22 fill=%22none%22 stroke=%22%23ffffff%22 stroke-opacity=%22.10%22 stroke-width=%2210%22/%3E%3Ctext x=%22200%22 y=%22182%22 text-anchor=%22middle%22 font-family=%22Cairo%2CTajawal%2Csans-serif%22 font-weight=%22800%22 font-size=%2284%22 fill=%22%23ffffff%22%3E%D8%A7%D9%84%D9%82%D8%A7%D9%86%D9%88%D9%86%3C/text%3E%3Ctext x=%22200%22 y=%22282%22 text-anchor=%22middle%22 font-family=%22Cairo%2CTajawal%2Csans-serif%22 font-weight=%22800%22 font-size=%2284%22 fill=%22%23ffffff%22%3E%D8%A7%D9%84%D8%B9%D9%82%D8%A7%D8%B1%D9%8A%3C/text%3E%3C/svg%3E">
+<link rel="canonical" href="https://qw-sa.github.io/ardi/">
+<meta name="description" content="حدد موقع أرضك على خريطة المملكة، وتعرف اشتراطات البناء والارتدادات ومساحة كل دور، والطراز المعماري والأكواد التي تتبعها، مع رابط قطعتك في الخرائط العمرانية في بلدي.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_SA">
+<meta property="og:site_name" content="القانون العقاري">
+<meta property="og:title" content="اضغط على أرضك واعرف اشتراطات البناء">
+<meta property="og:description" content="حدد موقع أرضك على خريطة المملكة، وتعرف اشتراطات البناء والارتدادات ومساحة كل دور، والطراز المعماري والأكواد التي تتبعها، مع رابط قطعتك في الخرائط العمرانية في بلدي.">
+<meta property="og:url" content="https://qw-sa.github.io/ardi/">
+<meta property="og:image" content="https://qw-sa.github.io/ardi/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="اضغط على أرضك واعرف اشتراطات البناء">
+<meta name="twitter:description" content="حدد موقع أرضك على خريطة المملكة، وتعرف اشتراطات البناء والارتدادات ومساحة كل دور، والطراز المعماري والأكواد التي تتبعها، مع رابط قطعتك في الخرائط العمرانية في بلدي.">
+<meta name="twitter:image" content="https://qw-sa.github.io/ardi/og.jpg">
+<link rel="stylesheet" href="leaflet.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800&family=Tajawal:wght@400;500;700;800&display=swap">
+<style>
+:root{--b1:#0345a0;--b2:#1d5eb8;--b3:#2a6fd0;--ink:#14213a;--mut:#5b6678;--bg:#f1f4f9;--card:#fff;--line:#dbe3ef;--ok:#1d7a4f;--okbg:#e5f4ec;--warn:#a25a00;--warnbg:#fff3df;--soft:#e8f0fb}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Tajawal,system-ui,sans-serif;font-size:17px;line-height:1.7}
+a{color:var(--b2)}
+.top{background:linear-gradient(135deg,var(--b1),var(--b2) 60%,var(--b3));color:#fff;padding:26px 16px 70px;position:relative;overflow:hidden}
+.top::after{content:"";position:absolute;inset:auto -120px -200px auto;width:420px;height:420px;border-radius:50%;border:2px solid rgba(255,255,255,.16)}
+.wrap{max-width:860px;margin:0 auto;position:relative;z-index:1}
+.brand{display:flex;align-items:center;gap:12px;font-family:Cairo,sans-serif;font-weight:800;font-size:18px}
+.brand svg{width:44px;height:44px;border-radius:50%;box-shadow:0 0 0 2px rgba(255,255,255,.45)}
+.brand small{display:block;font-family:Tajawal;font-weight:500;opacity:.8;font-size:13px}
+h1{font-family:Cairo,sans-serif;font-size:clamp(30px,6vw,44px);line-height:1.25;margin:22px 0 8px}
+h1 em{font-style:normal;color:#bfe0ff}
+.lead{max-width:640px;opacity:.92;margin:0}
+.panel{max-width:860px;margin:-48px auto 0;padding:0 16px 30px;position:relative;z-index:2}
+.card{background:var(--card);border-radius:18px;box-shadow:0 18px 50px rgba(10,40,90,.14);padding:22px;margin-bottom:16px}
+h2{font-family:Cairo,sans-serif;font-size:20px;margin:0 0 12px}
+.seg{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.chip{border:2px solid var(--line);background:#fff;border-radius:99px;padding:7px 16px;font:700 15px Tajawal;cursor:pointer;color:var(--ink)}
+.chip.sel{border-color:var(--b2);background:var(--soft);color:var(--b1)}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));margin-top:12px}
+.f label{display:block;font-weight:700;font-size:14px;margin-bottom:4px}
+.f input,.f select{width:100%;border:2px solid var(--line);border-radius:12px;padding:10px 12px;font:700 18px Cairo,sans-serif;color:var(--ink);background:#fff}
+.f input:focus,.f select:focus{outline:0;border-color:var(--b2)}
+.f select{font:700 15px Tajawal}
+.sides{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.side{border:2px solid var(--line);border-radius:14px;padding:12px}
+.side b{font-family:Cairo,sans-serif}
+.side .row{display:flex;gap:8px;margin-top:8px}
+.side .row>*{flex:1}
+.plot{display:flex;justify-content:center;margin:8px 0 4px}
+.plot svg{max-width:100%;height:auto}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:12px 0}
+.stat{background:#f6f8fc;border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.stat small{display:block;color:var(--mut);font-size:13px}
+.stat b{font-family:Cairo,sans-serif;font-size:22px;color:var(--b1)}
+.stat.t{background:var(--soft);border-color:#b9cdea}
+ul{margin:6px 0;padding-inline-start:20px}
+li{margin:4px 0}
+.ref{color:var(--mut);font-size:13px}
+.box{border-radius:14px;padding:12px 14px;margin-top:12px;font-size:15px}
+.box.w{background:var(--warnbg);color:#5a3a00}
+.box.i{background:var(--okbg);color:#0f4d30}
+footer{text-align:center;color:var(--mut);font-size:13px;padding:10px 16px 30px;max-width:860px;margin:0 auto}
+@media(max-width:560px){.sides{grid-template-columns:1fr}}
+#map{height:430px;border-radius:14px;border:2px solid var(--line);z-index:1}
+.maptools{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 0}
+.btn{border:0;border-radius:12px;padding:10px 16px;font:800 15px Tajawal;cursor:pointer;background:var(--b2);color:#fff;text-decoration:none;display:inline-block}
+.btn.o{background:#fff;color:var(--b1);border:2px solid var(--b2)}
+.hint{color:var(--mut);font-size:14px;margin:6px 0 0}
+.loc{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.loc b{font-family:Cairo,sans-serif;font-size:22px;color:var(--b1)}
+.codes li{margin:8px 0}
+.leaflet-container{font-family:Tajawal,sans-serif}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<div class="brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" xmlns:c2pa="http://c2pa.org/manifest"><defs><linearGradient id="qg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a6fd0"/><stop offset="1" stop-color="#03398a"/></linearGradient></defs><circle cx="200" cy="200" r="200" fill="url(#qg)"/><path d="M95 400V120l70-30v310M235 400V60l80 35v305" fill="none" stroke="#ffffff" stroke-opacity=".10" stroke-width="10"/><text x="200" y="182" text-anchor="middle" font-family="Cairo,Tajawal,sans-serif" font-weight="800" font-size="84" fill="#ffffff">القانون</text><text x="200" y="282" text-anchor="middle" font-family="Cairo,Tajawal,sans-serif" font-weight="800" font-size="84" fill="#ffffff">العقاري</text><metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTo5NGYxZTZkNi1jOWU5LTQwMDItODI0NC1hOGNlYzllMjZjNmYAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaPd6I0V73uh5lEHSUheDyZsAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDo4YmE4Y2Q1Yy1kYzJmLTQ1NmYtOThmOC1iZTIyZjM2NjBlN2ZscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNob/HZXsDATE8asN4MgriwzwAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFgg7eB3VpAhF8cls6qpGvE7CxO4MzZutzsNTJNan+I+/I6kZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaF108MoDGljjNHzwztJEWYAAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYII16ldZDF8II4d6oFBPsSlpRYCE2u8ztPlc8tXEP9KJVZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GQL4Zmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjk0ZjFlNmQ2LWM5ZTktNDAwMi04MjQ0LWE4Y2VjOWUyNmM2Zi9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOmQ5MWZjOGE2LWFhOGEtNGI0Zi1iYjk1LWJlMmNmNjgwMjJmMHJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCDt4HdWkCEXxyWzqqka8TsLE7gzNm63Ow1Mk1qf4j78jqJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggdStT0hc1GqYw7M3BJy3ugANHLfsiWTpG5p9LR/tM9YGiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFgg3xS7S1CvdRzJTYMvnLYpd+BVgtan5xl8GoCvk2RAdkR0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQDnCTTF3jn/RqNeTfE4yPIFjhWOwDzXrnQ8pM2oWd4nKMXf3gWAGaiSaYydVYA9MSFvUxJdBT0rju96T2gsqJEg=</c2pa:manifest></metadata></svg>
+<div>القانون العقاري<small dir="ltr">@re_laws</small></div></div>
+<h1>اضغط على <em>أرضك</em> واعرف اشتراطاتها</h1>
+<p class="lead">حدد موقع أرضك على الخريطة، وتطلع لك اشتراطات البناء والارتدادات ومساحة كل دور، والطراز المعماري والكود الذي تتبعه، ورابط قطعتك في الخرائط العمرانية الرسمية.</p>
+</div></header>
+<main class="panel">
+<section class="card">
+<h2>١. حدد موقع أرضك</h2>
+<div id="map" role="application" aria-label="خريطة المملكة"></div>
+<div class="maptools">
+<button class="btn" id="me" type="button">موقعي الحالي</button>
+<select id="city" class="btn o" aria-label="أو اختر المدينة"><option value="">أو اختر المدينة</option></select>
+</div>
+<p class="hint">اضغط على مكان الأرض في الخريطة. أرقام القطع والمخططات الرسمية موجودة في الخرائط العمرانية في بلدي، والزر يظهر لك بعد التحديد.</p>
+<div id="where"></div>
+</section>
+<section class="card" id="inputs" hidden>
+<h2>٢. بيانات الأرض</h2>
+<div class="seg" id="type">
+<button class="chip sel" data-v="villa" type="button">فيلا سكنية</button>
+<button class="chip" data-v="bldg" type="button">عمارة سكنية</button>
+</div>
+<div class="grid">
+<div class="f"><label>عرض الأرض (الواجهة) بالمتر</label><input id="w" type="number" inputmode="decimal" value="20" min="5"></div>
+<div class="f"><label>عمق الأرض بالمتر</label><input id="d" type="number" inputmode="decimal" value="25" min="5"></div>
+<div class="f"><label>عرض الشارع الأمامي بالمتر</label><input id="sw" type="number" inputmode="decimal" value="20" min="4"></div>
+<div class="f"><label>الأرض زاوية؟</label><select id="corner"><option value="0">لا، شارع واحد</option><option value="1">نعم، شارع جانبي</option></select></div>
+<div class="f" id="sw2-wrap" hidden><label>عرض الشارع الجانبي بالمتر</label><input id="sw2" type="number" inputmode="decimal" value="15" min="4"></div>
+<div class="f" id="fl-wrap" hidden><label>عدد الأدوار المسموح في منطقتك</label><input id="fl" type="number" inputmode="numeric" value="3" min="1"></div>
+</div>
+</section>
+<section class="card" id="out" hidden></section>
+<section class="card">
+<h2>المصادر وحالة السريان</h2>
+<ul>
+<li>اشتراطات إنشاء المباني السكنية، وزارة البلديات والإسكان، القرار الوزاري ٤٥٠٠٩٤٣١٣٩/١ (يوليو ٢٠٢٤م)، ما زالت الإصدار المدرج في <a href="https://momah.gov.sa/ar/regulations" target="_blank" rel="noopener">قائمة الوزارة</a>.</li>
+<li>الطرز ومراحل التطبيق: موقع <a href="https://architsaudi.dasc.gov.sa/ar/design-guidelines" target="_blank" rel="noopener">العمارة السعودية</a> والإعلانات الرسمية للمراحل.</li>
+<li>نظام تطبيق كود البناء السعودي ولائحته، ونظام إجراءات التراخيص البلدية (المرسوم م/٥٩ لعام ١٤٣٥هـ، ساري).</li>
+<li>تحققنا من المصادر في ٩ ديسمبر ٢٠٢٦م. الخريطة من OpenStreetMap، ولا تعرض حدود القطع الرسمية.</li>
+</ul>
+</section>
+</main>
+<footer>الأداة للتوعية، والنتيجة تقديرية. المرجع النهائي هو نظام البناء في أمانة مدينتك ورخصة البناء في بلدي والمكتب الهندسي. لسنا جهة رسمية. محدّثة حتى ٩ ديسمبر ٢٠٢٦م · القانون العقاري <span dir="ltr">@re_laws</span></footer>
+<script src="leaflet.js"></script>
+<script>
+(function(){
+var $=function(s){return document.querySelector(s)},$$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+var nf=new Intl.NumberFormat('ar-SA',{maximumFractionDigits:1});function n(x){return nf.format(Math.round(x*10)/10)}
+var AB='https://architsaudi.dasc.gov.sa/';
+var S={najdi:['العمارة النجدية','ar/central-najdi-architecture'],nnajdi:['العمارة النجدية الشمالية','ar/northern-najdi-architecture'],ahsa:['عمارة واحات الأحساء','ar/Al-Ahsa-oasis-architecture'],qatif:['عمارة القطيف','ar/design-guidelines/%D8%B9%D9%90%D9%85%D9%8E%D8%A7%D8%B1%D9%8E%D8%A9-%D8%A7%D9%84%D9%82%D8%B7%D9%8A%D9%81-0'],east:['عمارة الساحل الشرقي','ar/design-guidelines/%D8%B9%D9%90%D9%85%D9%8E%D8%A7%D8%B1%D9%8E%D8%A9-%D8%A7%D9%84%D8%B3%D8%A7%D8%AD%D9%84-%D8%A7%D9%84%D8%B4%D8%B1%D9%82%D9%8A'],hejazi:['العمارة الحجازية الساحلية','ar/hejazi-coastal-architecture'],madinah:['عمارة المدينة المنورة','ar/inner-city-architecture'],taif:['عمارة الطائف','ar/taif-highlands-architecture'],sarawat:['عمارة جبال السروات','ar/sarawat-mountains-architecture'],abha:['عمارة مرتفعات أبها','ar/design-guidelines/%D8%B9%D9%90%D9%85%D9%8E%D8%A7%D8%B1%D9%8E%D8%A9-%D9%85%D8%B1%D8%AA%D9%81%D8%B9%D8%A7%D8%AA-%D8%A3%D8%A8%D9%87%D8%A7'],tcoast:['عمارة ساحل تهامة','ar/tihamah-coastal-architecture'],farasan:['عمارة جزر فرسان','ar/farsan-islands-architecture'],bisha:['عمارة بيشة الصحراوية','ar/design-guidelines/%D8%B9%D9%90%D9%85%D9%8E%D8%A7%D8%B1%D9%8E%D8%A9-%D8%A8%D9%8A%D8%B4%D8%A9-%D8%A7%D9%84%D8%B5%D8%AD%D8%B1%D8%A7%D9%88%D9%8A%D8%A9'],najran:['عمارة نجران','ar/najran-architecture'],tabuk:['عمارة ساحل تبوك','ar/design-guidelines/%D8%B9%D9%90%D9%85%D9%8E%D8%A7%D8%B1%D9%8E%D8%A9-%D8%B3%D8%A7%D8%AD%D9%84-%D8%AA%D8%A8%D9%88%D9%83'],mecca:['عمارة مكة المكرمة والمشاعر المقدسة',null]};
+var P1='ضمن المرحلة الأولى (٢٠٢٥) لتطبيق موجهات العمارة السعودية.',P2='ضمن المرحلة الثانية (٢٠٢٥) لتطبيق الموجهات، وبدأت بالمشاريع الحكومية الكبرى والمباني التجارية.',P4R='المرحلة الرابعة (مايو ٢٠٢٦) شملت مدناً ومحافظات في منطقة الرياض دون تسميتها، فتأكد من الأمانة.',P4N='المرحلة الرابعة (مايو ٢٠٢٦) شملت مدناً في الحدود الشمالية دون تسميتها.',P4S='طراز منطقتك ضمن طرز المرحلة الرابعة (مايو ٢٠٢٦)، دون تسمية المدن في الإعلان.',NA='لم نجد إعلاناً رسمياً ببدء تطبيق الموجهات في مدينتك بعد، فتأكد من الأمانة قبل التصميم.';
+var C=[['الرياض',24.7136,46.6753,'najdi',P4R],['بريدة',26.326,43.975,'najdi',NA],['حائل',27.5114,41.7208,'najdi',P2],['سكاكا',29.9697,40.2064,'nnajdi',NA],['عرعر',30.9753,41.0381,'nnajdi',P4N],['الأحساء',25.3833,49.5867,'ahsa',P1],['القطيف',26.565,49.9964,'qatif',P2],['الدمام',26.4207,50.0888,'east',P2],['الخبر',26.2172,50.1971,'east',P2],['الظهران',26.2361,50.0393,'east',NA],['الجبيل',27.0174,49.6225,'east',NA],['جدة',21.4858,39.1925,'hejazi','<b>إلزامي:</b> أمانة جدة تطبق موجهات العمارة الحجازية الساحلية على رخص البناء السكني الجديدة وطلبات ترميم الواجهات منذ مايو ٢٠٢٥.'],['ينبع',24.0895,38.0618,'hejazi',NA],['مكة المكرمة',21.3891,39.8579,'mecca',P1],['المدينة المنورة',24.5247,39.5692,'madinah',P2],['الطائف',21.2703,40.4158,'taif',P1],['الباحة',20.0129,41.4677,'sarawat',P2],['أبها',18.2164,42.5053,'abha',P1],['بيشة',19.9947,42.6052,'bisha',P4S],['جازان',16.8892,42.5511,'tcoast',NA],['فرسان',16.7022,42.1183,'farasan',P4S],['نجران',17.4924,44.1277,'najran',P2],['الوجه',26.2286,36.4636,'tabuk',P4S]];
+var cur=null,pt=null,T='villa';
+var map=L.map('map',{zoomControl:true}).setView([24.2,45.1],5);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; OpenStreetMap'}).addTo(map);
+var mk=null;
+function dist(a,b,c,d){var R=6371,r=Math.PI/180,x=(d-b)*r*Math.cos((a+c)/2*r),y=(c-a)*r;return Math.sqrt(x*x+y*y)*R}
+function pick(lat,lng,forced){
+  pt=[lat,lng];if(mk)mk.setLatLng(pt);else mk=L.marker(pt).addTo(map);
+  var best=-1,bd=1e9;C.forEach(function(c,i){var k=dist(lat,lng,c[1],c[2]);if(k<bd){bd=k;best=i}});
+  if(forced!=null){best=forced;bd=0}
+  cur={c:C[best],km:bd,near:bd<=60};
+  $('#city').value=cur.near?String(best):'';
+  var h='<div class="loc" style="margin-top:12px"><span>الموقع:</span><b>'+(cur.near?cur.c[0]:'خارج المدن المدرجة')+'</b>'+(cur.near?'':'<span class="hint">أقرب مدينة مدرجة: '+cur.c[0]+' ('+n(bd)+' كم)</span>')+'</div>';
+  h+='<div class="maptools"><a class="btn" href="https://balady.gov.sa/ar/services/urban-maps" target="_blank" rel="noopener">افتح قطعتك في الخرائط العمرانية (بلدي)</a><a class="btn o" href="https://www.google.com/maps?q='+lat.toFixed(6)+','+lng.toFixed(6)+'" target="_blank" rel="noopener">الموقع في خرائط قوقل</a></div>';
+  $('#where').innerHTML=h;$('#inputs').hidden=false;$('#out').hidden=false;calc();
+}
+map.on('click',function(e){pick(e.latlng.lat,e.latlng.lng)});
+$('#city').innerHTML+=C.map(function(c,i){return '<option value="'+i+'">'+c[0]+'</option>'}).join('');
+$('#city').addEventListener('change',function(){var i=this.value;if(i==='')return;var c=C[+i];map.setView([c[1],c[2]],12);pick(c[1],c[2],+i)});
+$('#me').addEventListener('click',function(){if(!navigator.geolocation){alertBox('المتصفح لا يدعم تحديد الموقع.');return}
+  navigator.geolocation.getCurrentPosition(function(p){map.setView([p.coords.latitude,p.coords.longitude],16);pick(p.coords.latitude,p.coords.longitude)},function(){alertBox('لم نتمكن من تحديد موقعك. اضغط على الخريطة بدلاً من ذلك.')})});
+function alertBox(t){$('#where').innerHTML='<div class="box w">'+t+'</div>'}
+function setback(sw,front){var v=Math.max(sw/5,front?3:2);if(front&&T==='villa'&&sw>=30)v=Math.min(v,6);return v}
+function calc(){
+  if(!cur)return;
+  var W=+$('#w').value||0,D=+$('#d').value||0,A=W*D,sw=+$('#sw').value||0,cor=$('#corner').value==='1',sw2=+$('#sw2').value||0;
+  $('#sw2-wrap').hidden=!cor;
+  var sf=setback(sw,true),sr=cor?setback(sw2,false):2,sl=2,sb=2;
+  var env=Math.max(0,W-sr-sl)*Math.max(0,D-sf-sb);
+  var g=Math.min(env,A*(T==='villa'?0.75:0.65)),u=Math.min(env,A*0.75),an=u*0.70;
+  var fl=T==='villa'?2:Math.max(1,+$('#fl').value||1);
+  var tot=T==='villa'?g+u+an:g+u*(fl-1)+an;
+  var c=cur.c,s=S[c[3]];
+  var h='<h2>اشتراطات أرضك'+(cur.near?' في '+c[0]:'')+'</h2>';
+  h+='<div class="stats">'+st('مساحة الأرض',n(A)+' م²')+st('بعد الارتدادات',n(env)+' م²')+st('الدور الأرضي (حد أقصى)',n(g)+' م²')+st(T==='villa'?'الدور الأول (حد أقصى)':'الأول وكل دور متكرر',n(u)+' م²')+st('الملحق العلوي (حد أقصى)',n(an)+' م²')+st(T==='villa'?'إجمالي البناء التقريبي':'الإجمالي بـ '+n(fl)+' أدوار + ملحق',n(tot)+' م²',1)+'</div>';
+  var L1=[];
+  L1.push('الارتدادات: الأمام '+n(sf)+'م'+(cor?'، الجانب على الشارع '+n(sr)+'م':'')+'، وباقي الجهات على الجيران ٢م. <span class="ref">(خُمس عرض الشارع، وأقله ٣م للأمامي و٢م لغيره)</span>');
+  if(T==='villa'){L1.push('نسب البناء: الأرضي ٧٥٪ والأول ٧٥٪ من الأرض، والملحق العلوي ٧٠٪ من الدور الذي تحته.');L1.push('أقصى ارتفاع ١٤م من الرصيف إلى سطح الملحق، والمواقف داخل الأرض '+(A<=400?'موقف واحد (الأرض ٤٠٠م² أو أقل)':'موقفان (الأرض أكبر من ٤٠٠م²)')+'.')}
+  else{L1.push('نسب البناء: الأرضي ٦٥٪، والأول والمتكرر ٧٥٪، والملحق ٧٠٪.');L1.push('المواقف: موقف ونصف لكل شقة، وموقف لكل ٤٥م² من المحلات. وأي مبنى أعلى من ٢٣م يُصنف برجاً بأحكام أخرى.')}
+  L1.push('السور على حد الملكية لا يتجاوز ٤٫٥م شاملاً السواتر.');
+  h+='<ul>'+L1.map(li).join('')+'</ul>';
+  h+='<div class="box w"><b>عدد الأدوار</b> لا تحدده الاشتراطات الوطنية، بل نظام البناء في أمانة مدينتك حسب الحي والمخطط وعرض الشارع، وتجده في الخرائط العمرانية لقطعتك.</div>';
+  h+='<h2 style="margin-top:18px">الطراز المعماري</h2>';
+  h+='<div class="stat t"><small>طراز '+(cur.near?c[0]:'أقرب مدينة مدرجة')+'</small><b>'+s[0]+'</b></div>';
+  h+='<div class="box '+(c[4]===NA?'w':'i')+'">'+c[4]+'</div>';
+  h+='<p>'+(s[1]?'<a href="'+AB+s[1]+'" target="_blank" rel="noopener">أدلة الطراز الرسمية (الفلل والمباني منخفضة الارتفاع)</a>':'<a href="https://www.rcmc.gov.sa/urban-design-studio/evidence-and-models" target="_blank" rel="noopener">أدلة الهيئة الملكية لمدينة مكة المكرمة والمشاعر المقدسة</a>')+'</p>';
+  h+='<h2 style="margin-top:18px">الأنظمة والأكواد التي تتبعها</h2><ul class="codes">';
+  var K=['<b>اشتراطات إنشاء المباني السكنية</b> (يوليو ٢٠٢٤م): الارتدادات والنسب والارتفاعات والمواقف أعلاه.','<b>كود البناء السعودي</b>: يُلزم به التصميم والتنفيذ، وتصدر للمبنى <b>شهادة امتثال</b> قبل إيصال الخدمات.','<b>موجهات العمارة السعودية</b>: طراز '+s[0]+' للواجهات، حسب مرحلة التطبيق في مدينتك.','<b>نظام إجراءات التراخيص البلدية</b>: تُصدر الرخصة إلكترونياً عبر بلدي، والرفض يكون مسبباً.','<b>تأمين العيوب الخفية</b> (للمباني المشمولة) و<b>الإشراف الهندسي</b> من مكتب معتمد خلال التنفيذ.'];
+  if(c[0]==='الرياض')K.push('<b>أكواد عمرانية خاصة</b>: إن كانت أرضك في نطاق وادي حنيفة أو الدرعية فلها كود عمراني خاص يتقدم على الاشتراطات العامة.');
+  if(c[0]==='مكة المكرمة'||c[0]==='المدينة المنورة')K.push('<b>المناطق المركزية</b> حول الحرمين لها اشتراطات خاصة من الهيئة الملكية وهيئة التطوير.');
+  h+=K.map(li).join('')+'</ul>';
+  h+='<div class="box i">الخطوة التالية: افتح قطعتك في <a href="https://balady.gov.sa/ar/services/urban-maps" target="_blank" rel="noopener">الخرائط العمرانية في بلدي</a> لتعرف رقم القطعة والمخطط واستخدام الأرض وعدد الأدوار المسموح، ثم كلّف مكتباً هندسياً معتمداً بالرخصة.</div>';
+  $('#out').innerHTML=h;
+}
+function st(a,b,t){return '<div class="stat'+(t?' t':'')+'"><small>'+a+'</small><b>'+b+'</b></div>'}
+function li(x){return '<li>'+x+'</li>'}
+$$('#type .chip').forEach(function(b){b.addEventListener('click',function(){$$('#type .chip').forEach(function(c){c.classList.remove('sel')});b.classList.add('sel');T=b.dataset.v;$('#fl-wrap').hidden=T==='villa';calc()})});
+$('#inputs').addEventListener('input',calc);$('#inputs').addEventListener('change',calc);
+})();
+</script>
+</body>
+</html>
