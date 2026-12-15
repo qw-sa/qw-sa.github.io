@@ -113,6 +113,21 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:10px 16px 30px;
 </div>
 </section>
 <section class="card" id="out" hidden></section>
+<section class="card" id="v3" hidden>
+<h2>شكل البناء المسموح على أرضك (ثلاثي الأبعاد)</h2>
+<p class="hint">نموذج تقريبي لأقصى كتلة بناء حسب الارتدادات والنسب أعلاه. اسحب بإصبعك للتدوير، وقرّب بإصبعين.</p>
+<div id="v3box" style="width:100%;border-radius:12px;overflow:hidden;touch-action:none"></div>
+<div class="maptools"><button class="btn o" id="v3top" type="button">منظر علوي</button><button class="btn o" id="v3spin" type="button">تدوير تلقائي</button></div>
+<div class="legend3" style="display:flex;flex-wrap:wrap;gap:10px;font-size:13px;margin-top:8px">
+<span><i style="display:inline-block;width:14px;height:3px;background:#c0392b;vertical-align:middle"></i> حد الارتدادات</span>
+<span><i style="display:inline-block;width:12px;height:12px;background:#d9b98c;vertical-align:middle;border-radius:2px"></i> الدور الأرضي</span>
+<span><i style="display:inline-block;width:12px;height:12px;background:#e6cba3;vertical-align:middle;border-radius:2px"></i> الأدوار العليا</span>
+<span><i style="display:inline-block;width:12px;height:12px;background:#f0dcc0;vertical-align:middle;border-radius:2px;border:1px solid #ccc"></i> الملحق العلوي</span>
+<span><i style="display:inline-block;width:12px;height:12px;background:#6f7782;vertical-align:middle;border-radius:2px"></i> الشارع</span>
+<span><i style="display:inline-block;width:12px;height:12px;background:rgba(192,57,43,.25);vertical-align:middle;border-radius:2px"></i> سقف الارتفاع للفلل (١٤م)</span>
+</div>
+<p class="hint">الشكل للتوضيح وليس تصميماً معمارياً: الارتفاع محسوب بـ٣٫٥م للدور، والكتلة موضوعة في وسط المساحة المسموحة، والتصميم الفعلي يحدده المكتب الهندسي.</p>
+</section>
 <section class="card">
 <h2>المصادر وحالة السريان</h2>
 <ul>
@@ -185,6 +200,8 @@ function calc(){
   h+=K.map(li).join('')+'</ul>';
   h+='<div class="box i">الخطوة التالية: افتح قطعتك في <a href="https://balady.gov.sa/ar/services/urban-maps" target="_blank" rel="noopener">الخرائط العمرانية في بلدي</a> لتعرف رقم القطعة والمخطط واستخدام الأرض وعدد الأدوار المسموح، ثم كلّف مكتباً هندسياً معتمداً بالرخصة.</div>';
   $('#out').innerHTML=h;
+  var P3={W:W,D:D,sw:sw,cor:cor,sw2:sw2,sf:sf,sr:sr,g:g,u:u,an:an,levels:T==='villa'?2:fl,style:c[3],maxH:T==='villa'?14:0};
+  if(window.ardi3d)window.ardi3d(P3);else{window.__ardiPending=P3;if(!window.__ardiLoad){window.__ardiLoad=1;var m=document.createElement('script');m.type='module';m.src='ardi3d.js';m.onerror=function(){$('#v3').hidden=true};document.body.appendChild(m)}}
 }
 function st(a,b,t){return '<div class="stat'+(t?' t':'')+'"><small>'+a+'</small><b>'+b+'</b></div>'}
 function li(x){return '<li>'+x+'</li>'}
