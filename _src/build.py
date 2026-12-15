@@ -14,7 +14,7 @@ Daily articles: add one new file in _src/articles, run this script, commit, PR, 
 import glob, html, json, os, re, datetime
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SITE = "https://qw-sa.github.io"
+SITE = "https://qw-sa.com"
 WA = "https://wa.me/966559937588"
 WA_ICON = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" '
            'stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/>'
