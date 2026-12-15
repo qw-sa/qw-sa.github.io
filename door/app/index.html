@@ -297,7 +297,7 @@
       if(it.door) L.push('🚪 رقم المبنى/الباب: '+it.door);
       if(r.lic) L.push('🔖 ترخيص الإعلان: '+r.lic);
       if(it.note) L.push('📝 '+it.note);
-      L.push(''); L.push('— أُرسلت عبر «عنواني للمندوب»: https://qw-sa.github.io/door/');
+      L.push(''); L.push('— أُرسلت عبر «عنواني للمندوب»: https://qw-sa.com/door/');
       return L.join('\n');
     }
     var m = ['📍 '+it.name];
@@ -306,7 +306,7 @@
     var u = mapUrl(it); if(u) m.push('🗺️ الموقع: '+u);
     if(it.note) m.push('📝 '+it.note);
     m.push('');
-    m.push('— أُرسلت عبر «عنواني للمندوب» جرّبها مجاناً: https://qw-sa.github.io/door/');
+    m.push('— أُرسلت عبر «عنواني للمندوب» جرّبها مجاناً: https://qw-sa.com/door/');
     return m.join('\n');
   }
   function dataURLtoFile(d, name){
@@ -501,7 +501,7 @@
       var fy=H-footH, g=x.createLinearGradient(0,fy,W,H); g.addColorStop(0,'#14b8a6'); g.addColorStop(1,'#0b5e57');
       x.fillStyle=g; x.fillRect(0,fy,W,footH);
       x.fillStyle='#fff'; x.textAlign='center'; x.font='700 36px '+F;
-      x.fillText('عنواني للمندوب  •  qw-sa.github.io/door', W/2, fy+28);
+      x.fillText('عنواني للمندوب  •  qw-sa.com/door', W/2, fy+28);
 
       return new Promise(function(res){
         c.toBlob(function(b){ res(new File([b], 'عنوان-'+(it.door||it.name)+'.jpg', {type:'image/jpeg'})); }, 'image/jpeg', 0.88);

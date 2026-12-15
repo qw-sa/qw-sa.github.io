@@ -7,8 +7,8 @@
 <meta name="description" content="المصحف الشريف برواية حفص عن عاصم: تصفح بصفحات مصحف المدينة، فهرس السور والأجزاء، بحث، علامات، واستماع لكبار القراء.">
 <meta property="og:title" content="مصحفي — المصحف الشريف">
 <meta property="og:description" content="مصحف كامل على جوالك: صفحات مصحف المدينة، بحث، علامات، وتلاوات كبار القراء. مجاني وبدون تسجيل.">
-<meta property="og:image" content="https://qw-sa.github.io/mushaf/og.png">
-<meta property="og:url" content="https://qw-sa.github.io/mushaf/">
+<meta property="og:image" content="https://qw-sa.com/mushaf/og.png">
+<meta property="og:url" content="https://qw-sa.com/mushaf/">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#1f6b4f">
@@ -344,7 +344,7 @@ function stop(){au.pause();au.removeAttribute('src');playing=0;$('player').class
 $('pStop').onclick=stop;
 $('bListen').onclick=()=>{if(playing&&pageOf(playing)===page){$('pToggle').onclick();return}play(P[page])};
 
-$('share').onclick=()=>{const u='https://qw-sa.github.io/mushaf/',t='مصحفي — مصحف كامل على جوالك، مجاني وبدون تسجيل:\n'+u;
+$('share').onclick=()=>{const u='https://qw-sa.com/mushaf/',t='مصحفي — مصحف كامل على جوالك، مجاني وبدون تسجيل:\n'+u;
   if(navigator.share){navigator.share({title:'مصحفي',text:t}).catch(()=>{})}else{const done=()=>toast('نُسخ الرابط، أرسله لمن تحب');(navigator.clipboard&&navigator.clipboard.writeText)?navigator.clipboard.writeText(t).then(done,()=>fallbackCopy(t,done)):fallbackCopy(t,done)}};
 let tT;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(tT);tT=setTimeout(()=>t.classList.remove('show'),2000)}
 
