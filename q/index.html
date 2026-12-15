@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>عقار Q | اعرف أرضك في دقيقة</title>
+<meta name="description" content="عقار Q: حدد أرضك على الخريطة، واعرف وش تقدر تبني عليها بالأرقام وبشكل ثلاثي الأبعاد، وأسعار صفقات حيّك الرسمية من وزارة العدل، واطبع تقرير أرضك مجاناً.">
+<meta name="theme-color" content="#0b2a4a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="عقار Q">
+<meta property="og:title" content="عقار Q | اعرف أرضك في دقيقة">
+<meta property="og:description" content="المسموح لك تبنيه، وشكله ثلاثي الأبعاد، وأسعار صفقات حيّك الرسمية. مجاناً.">
+<meta property="og:image" content="https://qw-sa.com/q/og.jpg">
+<meta property="og:url" content="https://qw-sa.com/q/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://qw-sa.com/q/">
+<link rel="stylesheet" href="leaflet.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800&family=Tajawal:wght@400;500;700;800&display=swap">
+<style>
+:root{--n1:#0b2a4a;--n2:#123d68;--g:#f2b134;--g2:#ffd36e;--ink:#13233a;--mut:#5d6a7c;--bg:#f3f5f8;--card:#fff;--line:#dde4ee;--ok:#167a4c;--okbg:#e4f4ec;--warn:#9a5600;--warnbg:#fff4df;--soft:#eef3fa;--bad:#b3261e;--badbg:#fdecea}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:118px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Tajawal,system-ui,sans-serif;font-size:17px;line-height:1.7;padding-bottom:env(safe-area-inset-bottom)}
+a{color:var(--n2)}
+.bar{position:sticky;top:0;z-index:50;background:var(--n1);color:#fff;display:flex;align-items:center;gap:10px;padding:10px 14px;box-shadow:0 4px 18px rgba(0,0,0,.18)}
+.bar .logo{width:38px;height:38px;flex:none}
+.bar b{font-family:Cairo,sans-serif;font-size:20px;letter-spacing:.3px}
+.bar b i{font-style:normal;color:var(--g)}
+.bar .sp{flex:1}
+.bar .beta{font-size:12px;border:1px solid rgba(255,255,255,.35);border-radius:99px;padding:2px 10px;opacity:.85}
+#install{display:none;background:var(--g);color:var(--n1);border:0;border-radius:10px;font:800 14px Tajawal;padding:6px 12px;cursor:pointer}
+.hero{background:radial-gradient(1200px 400px at 80% -10%,#1d5a92 0,transparent 60%),linear-gradient(160deg,var(--n1),var(--n2));color:#fff;padding:26px 16px 74px}
+.wrap{max-width:900px;margin:0 auto}
+h1{font-family:Cairo,sans-serif;font-size:clamp(28px,6vw,42px);line-height:1.3;margin:6px 0 8px}
+h1 em{font-style:normal;color:var(--g2)}
+.lead{max-width:660px;opacity:.92;margin:0}
+.feat{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.feat span{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:99px;padding:4px 12px;font-size:14px}
+.steps{position:sticky;top:58px;z-index:40;display:flex;gap:6px;overflow-x:auto;padding:8px 14px;background:rgba(243,245,248,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);scrollbar-width:none}
+.steps a{flex:none;text-decoration:none;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:99px;padding:5px 14px;font:700 14px Tajawal}
+.steps a.dis{opacity:.45;pointer-events:none}
+.panel{max-width:900px;margin:-52px auto 0;padding:0 14px 30px;position:relative;z-index:2}
+.card{background:var(--card);border-radius:18px;box-shadow:0 14px 40px rgba(11,42,74,.10);padding:20px;margin-bottom:16px}
+h2{font-family:Cairo,sans-serif;font-size:20px;margin:0 0 10px;display:flex;align-items:center;gap:8px}
+h2 .no{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--n1);color:var(--g);font-size:15px;flex:none}
+h3{font-family:Cairo,sans-serif;font-size:17px;margin:16px 0 6px}
+.seg{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.chip{border:2px solid var(--line);background:#fff;border-radius:99px;padding:6px 15px;font:700 15px Tajawal;cursor:pointer;color:var(--ink)}
+.chip.sel{border-color:var(--n2);background:var(--soft);color:var(--n1)}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));margin-top:12px}
+.f label{display:block;font-weight:700;font-size:14px;margin-bottom:4px}
+.f input,.f select{width:100%;border:2px solid var(--line);border-radius:12px;padding:10px 12px;font:700 18px Cairo,sans-serif;color:var(--ink);background:#fff}
+.f select{font:700 15px Tajawal}
+.f input:focus,.f select:focus{outline:0;border-color:var(--n2)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:12px 0}
+.stat{background:#f6f8fb;border:1px solid var(--line);border-radius:14px;padding:11px 14px}
+.stat small{display:block;color:var(--mut);font-size:13px}
+.stat b{font-family:Cairo,sans-serif;font-size:21px;color:var(--n1)}
+.stat.t{background:var(--n1);border-color:var(--n1)}.stat.t small{color:#c9d6e6}.stat.t b{color:var(--g2)}
+ul{margin:6px 0;padding-inline-start:20px}li{margin:4px 0}
+.ref{color:var(--mut);font-size:13px}
+.box{border-radius:14px;padding:11px 14px;margin-top:12px;font-size:15px}
+.box.w{background:var(--warnbg);color:#5a3a00}.box.i{background:var(--okbg);color:#0f4d30}.box.b{background:var(--soft);color:var(--n1)}
+#map{height:420px;border-radius:14px;border:2px solid var(--line);z-index:1}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 0}
+.btn{border:0;border-radius:12px;padding:10px 16px;font:800 15px Tajawal;cursor:pointer;background:var(--n1);color:#fff;text-decoration:none;display:inline-block}
+.btn.g{background:var(--g);color:var(--n1)}
+.btn.o{background:#fff;color:var(--n1);border:2px solid var(--n1)}
+.hint{color:var(--mut);font-size:14px;margin:6px 0 0}
+.loc{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px}
+.loc b{font-family:Cairo,sans-serif;font-size:21px;color:var(--n1)}
+.big{font-family:Cairo,sans-serif;font-size:34px;color:var(--n1);line-height:1.2}
+.big small{font-size:15px;color:var(--mut);font-family:Tajawal}
+.meter{position:relative;height:12px;border-radius:99px;background:linear-gradient(90deg,#d8e6f6,#7fa7d6,#d8e6f6);margin:22px 0 30px}
+.meter i{position:absolute;top:-7px;width:4px;height:26px;border-radius:2px;background:var(--n1)}
+.meter i.u{background:var(--g);width:6px}
+.meter span{position:absolute;top:18px;transform:translateX(50%);font-size:12px;color:var(--mut);white-space:nowrap}
+.cmp{font-family:Cairo,sans-serif;font-size:20px}
+.up{color:var(--bad)}.dn{color:var(--ok)}
+table{width:100%;border-collapse:collapse;font-size:15px;margin-top:8px}
+td,th{border-bottom:1px solid var(--line);padding:7px 6px;text-align:right}
+th{color:var(--mut);font-weight:700;font-size:13px}
+.codes li{margin:8px 0}
+footer{text-align:center;color:var(--mut);font-size:13px;padding:6px 16px 40px;max-width:900px;margin:0 auto}
+.leaflet-container{font-family:Tajawal,sans-serif}
+.rep-only{display:none}
+@media(max-width:560px){#map{height:360px}.card{padding:16px}}
+@media print{
+ body{background:#fff;font-size:13px}.bar,.steps,.hero,.noprint,#map,.tools,footer .noprint{display:none!important}
+ .panel{margin:0;max-width:none;padding:0}.card{box-shadow:none;border:1px solid #ccd;break-inside:avoid;padding:12px;margin-bottom:10px}
+ .rep-only{display:block}#v3box canvas{max-width:100%;height:auto!important}
+}
+</style>
+</head>
+<body>
+<header class="bar"><span class="logo"><svg width="38" height="38" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#0b2a4a"/><circle cx="244" cy="238" r="128" fill="none" stroke="#f2b134" stroke-width="44"/><path d="M318 318l92 92" stroke="#f2b134" stroke-width="48" stroke-linecap="round"/><path d="M184 262l60-54 60 54v52h-120z" fill="#fff"/><rect x="230" y="276" width="28" height="38" fill="#0b2a4a"/></svg></span><b>عقار <i>Q</i></b><span class="beta">نسخة تجريبية مجانية</span><span class="sp"></span><button id="install" type="button">ثبّت التطبيق</button></header>
+<section class="hero"><div class="wrap">
+<h1>اعرف <em>أرضك</em> في دقيقة</h1>
+<p class="lead">حدد أرضك على الخريطة، ويطلع لك وش تقدر تبني عليها بالأرقام، وشكل البناء المسموح ثلاثي الأبعاد، وأسعار الصفقات الفعلية في حيّك من بيانات وزارة العدل، وتقرير تحفظه وترسله.</p>
+<div class="feat"><span>المسموح لك تبنيه</span><span>ثلاثي الأبعاد</span><span>أسعار صفقات الحي</span><span>الطراز والأنظمة</span><span>تقرير PDF مجاني</span></div>
+</div></section>
+<nav class="steps noprint" id="steps"><a href="#s1">١ الموقع</a><a href="#s2" class="dis">٢ بيانات الأرض</a><a href="#out" class="dis">٣ المسموح لك</a><a href="#v3" class="dis">٤ ثلاثي الأبعاد</a><a href="#px" class="dis">٥ أسعار الحي</a><a href="#rep" class="dis">٦ التقرير</a></nav>
+<main class="panel">
+<section class="card rep-only" id="rephead"></section>
+<section class="card" id="s1">
+<h2><span class="no">١</span>حدد موقع أرضك</h2>
+<div id="map" role="application" aria-label="خريطة المملكة"></div>
+<div class="tools">
+<button class="btn" id="me" type="button">موقعي الحالي</button>
+<select id="city" class="btn o" aria-label="أو اختر المدينة"><option value="">أو اختر المدينة</option></select>
+</div>
+<p class="hint">اضغط على مكان الأرض في الخريطة. حدود القطع الرسمية وأرقامها في الخرائط العمرانية في بلدي، والزر يظهر لك بعد التحديد.</p>
+<div id="where"></div>
+</section>
+<section class="card" id="s2" hidden>
+<h2><span class="no">٢</span>بيانات الأرض</h2>
+<div class="seg" id="type">
+<button class="chip sel" data-v="villa" type="button">فيلا سكنية</button>
+<button class="chip" data-v="bldg" type="button">عمارة سكنية</button>
+</div>
+<div class="grid">
+<div class="f"><label>عرض الأرض (الواجهة) بالمتر</label><input id="w" type="number" inputmode="decimal" value="20" min="5"></div>
+<div class="f"><label>عمق الأرض بالمتر</label><input id="d" type="number" inputmode="decimal" value="25" min="5"></div>
+<div class="f"><label>عرض الشارع الأمامي بالمتر</label><input id="sw" type="number" inputmode="decimal" value="20" min="4"></div>
+<div class="f"><label>الأرض زاوية؟</label><select id="corner"><option value="0">لا، شارع واحد</option><option value="1">نعم، شارع جانبي</option></select></div>
+<div class="f" id="sw2-wrap" hidden><label>عرض الشارع الجانبي بالمتر</label><input id="sw2" type="number" inputmode="decimal" value="15" min="4"></div>
+<div class="f" id="fl-wrap" hidden><label>عدد الأدوار المسموح في منطقتك</label><input id="fl" type="number" inputmode="numeric" value="3" min="1"></div>
+</div>
+</section>
+<section class="card" id="out" hidden></section>
+<section class="card" id="v3" hidden>
+<h2><span class="no">٤</span>شكل البناء المسموح على أرضك</h2>
+<p class="hint noprint">نموذج تقريبي لأقصى كتلة بناء حسب الارتدادات والنسب. اسحب بإصبعك للتدوير، وقرّب بإصبعين.</p>
+<div id="v3box" style="width:100%;border-radius:12px;overflow:hidden;touch-action:none"></div>
+<div class="tools"><button class="btn o" id="v3top" type="button">منظر علوي</button><button class="btn o" id="v3spin" type="button">تدوير تلقائي</button></div>
+<div style="display:flex;flex-wrap:wrap;gap:10px;font-size:13px;margin-top:8px">
+<span><i style="display:inline-block;width:14px;height:3px;background:#c0392b;vertical-align:middle"></i> حد الارتدادات</span>
+<span><i style="display:inline-block;width:12px;height:12px;background:#d9b98c;vertical-align:middle;border-radius:2px"></i> الدور الأرضي</span>
+<span><i style="display:inline-block;width:12px;height:12px;background:#e6cba3;vertical-align:middle;border-radius:2px"></i> الأدوار العليا</span>
+<span><i style="display:inline-block;width:12px;height:12px;background:#f0dcc0;vertical-align:middle;border-radius:2px;border:1px solid #ccc"></i> الملحق العلوي</span>
+<span><i style="display:inline-block;width:12px;height:12px;background:#6f7782;vertical-align:middle;border-radius:2px"></i> الشارع</span>
+<span><i style="display:inline-block;width:12px;height:12px;background:rgba(192,57,43,.25);vertical-align:middle;border-radius:2px"></i> سقف ارتفاع الفلل (١٤م)</span>
+</div>
+<p class="hint">الشكل للتوضيح وليس تصميماً معمارياً: ارتفاع الدور محسوب ٣٫٥م، والتصميم الفعلي يحدده المكتب الهندسي.</p>
+</section>
+<section class="card" id="px" hidden>
+<h2><span class="no">٥</span>مؤشر أسعار الصفقات في حيّك</h2>
+<p class="hint">صفقات البيع الفعلية المسجلة في وزارة العدل، لآخر ١٢ شهراً منشورة (أبريل ٢٠٢٥م إلى مارس ٢٠٢٦م).</p>
+<div class="grid noprint">
+<div class="f"><label>المدينة</label><select id="pcity"></select></div>
+<div class="f"><label>الحي</label><select id="pdist"></select></div>
+</div>
+<div class="seg noprint" id="pcls" style="margin-top:12px"></div>
+<div id="pxout"></div>
+<div class="grid noprint">
+<div class="f"><label>سعر المتر المعروض عليك (اختياري)</label><input id="ask" type="number" inputmode="decimal" placeholder="مثال: 2500"></div>
+</div>
+<div id="askout"></div>
+<div class="box b">هذا <b>مؤشر</b> من بيانات رسمية منشورة، وليس تقييماً عقارياً. الصفقات تشمل الأراضي والمباني والشقق دون تمييز في البيانات المنشورة، لذلك نفصلها بالمساحة: الصفقات ٢٥٠م² فأكثر أقرب للأراضي والفلل، والأصغر يغلب عليها الشقق. وسعر قطعتك يتأثر بمساحتها وشوارعها وموقعها داخل الحي. التقييم المعتمد يصدره مقيم مرخص من الهيئة السعودية للمقيمين المعتمدين (تقييم).</div>
+</section>
+<section class="card" id="rep" hidden>
+<h2><span class="no">٦</span>تقرير أرضك</h2>
+<p>تقرير مرتب فيه الموقع والمسموح لك والشكل الثلاثي الأبعاد ومؤشر أسعار الحي، تحفظه PDF وترسله للمكتب الهندسي أو للمشتري.</p>
+<div class="tools"><button class="btn g" id="print" type="button">احفظ التقرير PDF</button><button class="btn o" id="share" type="button">شارك رابط الأداة</button></div>
+<p class="hint">على الجوال: بعد الضغط اختر «حفظ كملف PDF» من خيارات الطباعة.</p>
+</section>
+<section class="card">
+<h2>المصادر وحالة السريان</h2>
+<ul>
+<li>اشتراطات إنشاء المباني السكنية، وزارة البلديات والإسكان، القرار الوزاري ٤٥٠٠٩٤٣١٣٩/١ (يوليو ٢٠٢٤م)، الإصدار المدرج في <a href="https://momah.gov.sa/ar/regulations" target="_blank" rel="noopener">قائمة الوزارة</a>.</li>
+<li>الطرز ومراحل التطبيق: موقع <a href="https://architsaudi.dasc.gov.sa/ar/design-guidelines" target="_blank" rel="noopener">العمارة السعودية</a> والإعلانات الرسمية للمراحل.</li>
+<li>أسعار الصفقات: البيانات المفتوحة لوزارة العدل (صفقات البيع العقارية) عبر <a href="https://open.data.gov.sa" target="_blank" rel="noopener">منصة البيانات المفتوحة</a>، برخصة البيانات المفتوحة السعودية. استبعدنا الصفقات متعددة العقارات والقيم الشاذة، والمعروض هو الوسيط وليس المتوسط.</li>
+<li>الخريطة وأسماء الأحياء من OpenStreetMap، ولا تعرض حدود القطع الرسمية.</li>
+</ul>
+</section>
+</main>
+<footer>عقار Q نسخة تجريبية للتوعية، والنتائج تقديرية. المرجع النهائي نظام البناء في أمانة مدينتك ورخصة البناء في بلدي والمكتب الهندسي. لسنا جهة رسمية. محدّث حتى ١٥ ديسمبر ٢٠٢٦م.</footer>
+<script src="leaflet.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
