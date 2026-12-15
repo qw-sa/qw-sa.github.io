@@ -1,0 +1,10 @@
+<!DOCTYPE html><html lang="ar"><meta charset="utf-8"><title>نقل المقطع</title>
+<body style="font-family:sans-serif;padding:30px" dir="rtl"><p id="s">جاري التحميل...</p>
+<script>
+const f=new URLSearchParams(location.search).get('f')||'khabeer.mp4';
+fetch(f).then(r=>r.arrayBuffer()).then(b=>{
+  document.getElementById('s').textContent='تم التحميل: '+b.byteLength;
+  if(window.opener){window.opener.postMessage({qwVideo:b,name:f},'https://x.com',[b]);document.getElementById('s').textContent+=' - أُرسل';}
+  else document.getElementById('s').textContent+=' - لا توجد نافذة أصل';
+}).catch(e=>document.getElementById('s').textContent='خطأ '+e);
+</script></body></html>
