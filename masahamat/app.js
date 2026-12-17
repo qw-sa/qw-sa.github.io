@@ -32,9 +32,9 @@ map.attributionControl.setPrefix('');
 map.setMaxBounds([[10, 28], [36, 62]]);
 
 const bases = {
-  map: L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
-    maxZoom: 20, subdomains: 'abcd', detectRetina: false,
-    attribution: '&copy; OpenStreetMap &copy; CARTO'}),
+  map: L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 20, maxNativeZoom: 19,
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}),
   sat: L.layerGroup([
     L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
       maxZoom: 20, maxNativeZoom: 19, attribution: 'صور: Esri, Maxar, Earthstar Geographics'}),
@@ -111,7 +111,7 @@ function drawRegions() {
       ly.on('click', e => { if (map.getZoom() < 8) { L.DomEvent.stop(e); map.flyToBounds(ly.getBounds(), {padding: [40, 40], duration: .8}); } });
       const p = f.properties;
       L.marker([p.c[1], p.c[0]], {pane: 'labels', interactive: false,
-        icon: L.divIcon({className: 'lbl reg', html: esc(p.ar.replace('منطقة ', '')), iconSize: null})}).addTo(regionLabels);
+        icon: L.divIcon({className: 'lbl reg', html: esc(p.ar.replace(/^(ال)?منطقة /, '')), iconSize: null})}).addTo(regionLabels);
     }
   }).addTo(regionLayer);
 }
