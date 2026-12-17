@@ -12,7 +12,8 @@ const STATUS = {
   open:  {t: 'مطروحة الآن', c: 'var(--c-open)', hex: '#3aa883'},
   soon:  {t: 'قريباً', c: 'var(--c-soon)', hex: '#e9a23b'},
   build: {t: 'تحت التنفيذ', c: 'var(--c-build)', hex: '#318992'},
-  done:  {t: 'مكتملة', c: 'var(--c-done)', hex: '#8a94a8'}
+  done:  {t: 'مكتملة', c: 'var(--c-done)', hex: '#8a94a8'},
+  closed: {t: 'انتهى الاكتتاب', c: 'var(--c-done)', hex: '#6b7a90'}
 };
 const PARTY = {
   dev: {t: 'المطورون المؤهلون للمساهمات', s: 'شهادة تأهيل من الهيئة العامة للعقار'},
@@ -87,6 +88,9 @@ Promise.all([
   getJSON('data/regions.json'), getJSON('data/cities.json'), getJSON('data/parties.json'), getJSON('data/listings.json')
 ]).then(([r, c, p, l]) => {
   regions = r; cities = c; parties = p; listings = l;
+  const today = new Date().toISOString().slice(0, 10);
+  listings.contributions.forEach(x => { if (x.start && x.end) x.status = today < x.start ? 'soon' : today <= x.end ? 'open' : 'closed'; });
+  listings.contributions.sort((a, b) => ({open: 0, soon: 1, closed: 2}[a.status] ?? 3) - ({open: 0, soon: 1, closed: 2}[b.status] ?? 3));
   drawRegions(); drawChips(); counts(); refresh();
   getJSON('data/dindex.json').then(d => { dindex = d; });
 }).catch(e => { $('crumb').textContent = 'تعذر تحميل البيانات'; console.error(e); });
@@ -224,7 +228,30 @@ function drawListings() {
   if (!listings) return;
   const z = map.getZoom();
   const far = z < 9;
+  // group items that would overlap on screen into one bubble that zooms in to them
+  const items = [];
+  if (show.r) listings.requests.forEach(x => items.push({k: 'r', x}));
+  if (show.o) listings.offers.forEach(x => items.push({k: 'o', x}));
+  if (show.c) listings.contributions.forEach(x => items.push({k: 'c', x}));
+  const groups = [];
+  if (z < 13) items.forEach(it => {
+    const p = map.latLngToLayerPoint([it.x.lat, it.x.lng]);
+    const g = groups.find(g => g.p.distanceTo(p) < 44);
+    if (g) g.m.push(it); else groups.push({p, m: [it]});
+  });
+  const solo = new Set();
+  groups.forEach(g => {
+    if (g.m.length === 1) { solo.add(g.m[0].x); return; }
+    const b = L.latLngBounds(g.m.map(it => [it.x.lat, it.x.lng]));
+    const col = g.m.every(it => it.k === 'c') ? '#3aa883' : g.m.every(it => it.k === 'o') ? '#7b5cd6' : g.m.every(it => it.k === 'r') ? '#e2574c' : 'var(--navy)';
+    L.marker(b.getCenter(), {pane: 'listings', zIndexOffset: 800, title: fmt(g.m.length) + ' في هذا الموقع',
+      icon: L.divIcon({className: '', iconSize: [42, 42], iconAnchor: [21, 21], html: '<div class="cnt" style="background:' + col + '">' + fmt(g.m.length) + '</div>'})})
+      .on('click', () => map.flyToBounds(b, {padding: [90, 90], maxZoom: 16, duration: 1.4}))
+      .addTo(listLayer);
+  });
+  const vis = x => z >= 13 || solo.has(x);
   if (show.r) listings.requests.forEach(x => {
+    if (!vis(x)) return;
     if (far) { L.marker([x.lat, x.lng], {pane: 'listings', title: 'طلب مطور', icon: pinIcon('#e2574c', ICON.r, '')}).on('click', () => goTo(x, openReq)).addTo(listLayer); return; }
     L.circle([x.lat, x.lng], {radius: x.r, pane: 'areas', renderer: canvas, color: '#e2574c', weight: 2.5, dashArray: '8 6', fillColor: '#e2574c', fillOpacity: .12})
       .on('click', () => openReq(x)).addTo(listLayer);
@@ -232,10 +259,12 @@ function drawListings() {
       .setLatLng([x.lat, x.lng]).setContent('طلب مطور: ' + esc(x.use)).addTo(listLayer);
   });
   if (show.o) listings.offers.forEach(x => {
+    if (!vis(x)) return;
     L.marker([x.lat, x.lng], {pane: 'listings', title: 'عرض مالك', icon: pinIcon('#7b5cd6', ICON.o, z >= 10 ? fmt(x.area) + ' م²' : '')})
       .on('click', () => goTo(x, openOff)).addTo(listLayer);
   });
   if (show.c) listings.contributions.forEach(x => {
+    if (!vis(x)) return;
     L.marker([x.lat, x.lng], {pane: 'listings', title: x.name, zIndexOffset: 500, icon: pinIcon('#3aa883', ICON.c, z >= 9 ? mil(x.capital) : '')})
       .on('click', () => goTo(x, openCon)).addTo(listLayer);
   });
@@ -275,7 +304,7 @@ function openConList() {
   panelRows = listings.contributions.map(x => ({t: x.name, s: x.city + ' · ' + STATUS[x.status].t + ' · ' + mil(x.capital), x}));
   $('pt').textContent = 'المساهمات (' + fmt(panelRows.length) + ')';
   $('pq').value = '';
-  renderPanel('أمثلة توضيحية. في التشغيل الفعلي تظهر هنا المساهمات المرخصة فقط.');
+  renderPanel('المساهمات المرخصة المطروحة طرحاً عاماً، من سجل هيئة السوق المالية ونشرات الإصدار. آخر تحديث: ' + dt(listings.updated) + '.');
   document.querySelectorAll('.rail button').forEach(x => x.setAttribute('aria-expanded', false));
   $('panel').classList.add('on');
 }
@@ -309,28 +338,28 @@ function openCon(x) {
   const s = STATUS[x.status], left = daysTo(x.end), start = daysTo(x.start);
   const span = Math.max(1, (new Date(x.end) - new Date(x.start)) / 864e5);
   const pct = x.status === 'open' ? Math.min(100, Math.max(4, 100 - left / span * 100)) : x.status === 'soon' ? 0 : 100;
-  const when = x.status === 'open' ? 'باقي ' + fmt(Math.max(0, left)) + ' يوماً على نهاية الطرح' : x.status === 'soon' ? 'يبدأ الطرح بعد ' + fmt(Math.max(0, start)) + ' يوماً' : 'انتهى الطرح';
+  const when = x.status === 'open' ? 'باقي ' + fmt(Math.max(0, left)) + ' يوماً على نهاية الاكتتاب' : x.status === 'soon' ? 'يبدأ الاكتتاب بعد ' + fmt(Math.max(0, start)) + ' يوماً' : 'انتهى الاكتتاب';
   sheet(s.t, s.hex, x.name,
     '<div class="kv">' +
-    '<div class="w"><small>الموقع</small><b>' + esc(x.city + '، حي ' + x.district) + '</b></div>' +
-    '<div><small>رأس مال المساهمة</small><b>' + mil(x.capital) + ' ريال</b></div>' +
-    '<div><small>الاستخدام</small><b>' + esc(x.use) + '</b></div>' +
-    '<div><small>قيمة الوحدة</small><b>' + fmt(x.unit) + ' ريال</b></div>' +
-    '<div><small>الحد الأدنى للاكتتاب</small><b>' + fmt(x.min) + ' ريال</b></div>' +
-    '<div><small>المدة المتوقعة</small><b>' + fmt(x.months) + ' شهراً</b></div>' +
-    '<div><small>العائد المتوقع (حسب النشرة)</small><b><span dir="ltr">' + esc(x.ret) + '</span></b></div>' +
-    '<div class="w"><small>فترة الطرح</small><b>' + dt(x.start) + ' إلى ' + dt(x.end) + '</b><div class="bar"><i style="width:' + pct + '%"></i></div><small>' + when + '</small></div>' +
+    '<div class="w"><small>الموقع</small><b>' + esc(x.city + '، حي ' + x.district + (x.street ? '، ' + x.street : '')) + '</b>' + (x.approx ? '<small>الدبوس على الخريطة في وسط الحي تقريباً</small>' : '') + '</div>' +
+    '<div><small>رأس مال المساهمة</small><b>' + fmt(x.capital) + ' ريال</b></div>' +
+    '<div><small>قيمة الطرح</small><b>' + fmt(x.offerVal || x.capital) + ' ريال</b></div>' +
+    '<div class="w"><small>نوع المشروع</small><b>' + esc(x.use) + (x.units ? ' · ' + esc(x.units) : '') + '</b></div>' +
+    (x.land ? '<div><small>مساحة الأرض</small><b>' + fmt(x.land) + ' م²</b></div>' : '') +
+    '<div><small>مدة المساهمة</small><b>' + fmt(x.months) + ' شهراً</b></div>' +
+    '<div><small>سعر الشهادة</small><b>' + fmt(x.unit) + ' ريال</b></div>' +
+    '<div><small>العائد المستهدف (حسب النشرة)</small><b><span dir="ltr">' + esc(x.ret) + '</span></b></div>' +
+    '<div class="w"><small>فترة الاكتتاب</small><b>' + dt(x.start) + ' إلى ' + dt(x.end) + '</b><div class="bar"><i style="width:' + pct + '%"></i></div><small>' + when + '</small></div>' +
     '<div class="w"><small>المطور</small><b>' + esc(x.dev) + '</b></div>' +
     '<div class="w"><small>مدير الطرح</small><b>' + esc(x.fin) + '</b></div>' +
-    '<div class="w"><small>الترخيص</small><b>' + esc(x.lic) + '</b></div>' +
-    '<div class="w"><small>نوع الطرح</small><b>' + esc(x.offer) + '</b></div>' +
+    '<div><small>رقم ترخيص المساهمة</small><b dir="ltr">' + esc(x.lic) + '</b></div>' +
+    '<div><small>نوع الطرح</small><b>' + esc(x.offer) + '</b></div>' +
     '</div>' +
-    (x.status === 'open'
-      ? '<button type="button" class="big" id="sub">اكتتب الآن عبر مدير الطرح</button>'
+    (x.status === 'open' && x.url ? '<a class="big" id="sub" href="' + esc(x.url) + '" target="_blank" rel="noopener">اكتتب الآن عبر مدير الطرح</a>'
       : x.status === 'soon' ? '<button type="button" class="big alt" id="notify">نبّهني عند بدء الطرح</button>' : '') +
-    '<p class="fine">كيو دبليو للمساهمات منصة معلومات وإعلان. الاكتتاب ودفع المبالغ يتمان لدى مدير الطرح المرخص من هيئة السوق المالية مباشرة، والمنصة لا تستلم أي مبلغ. العائد المتوقع ليس مضموناً، واقرأ نشرة الإصدار قبل الاكتتاب.</p>');
-  const sub = $('sub'), nt = $('notify');
-  if (sub) sub.addEventListener('click', () => { sub.textContent = 'مثال: في التشغيل الفعلي ينقلك هذا الزر لصفحة مدير الطرح'; });
+    (x.pdf ? '<a class="big alt" href="' + esc(x.pdf) + '" target="_blank" rel="noopener">نشرة الإصدار</a>' : '') +
+    '<p class="fine">كيو دبليو للمساهمات منصة معلومات وإعلان. الاكتتاب ودفع المبالغ يتمان لدى مدير الطرح المرخص من هيئة السوق المالية مباشرة، والمنصة لا تستلم أي مبلغ. العائد المستهدف ليس مضموناً، واقرأ نشرة الإصدار قبل الاكتتاب.</p>');
+  const nt = $('notify');
   if (nt) nt.addEventListener('click', () => wa('أرغب بالتنبيه عند بدء طرح: ' + x.name));
 }
 function openReq(x) {
