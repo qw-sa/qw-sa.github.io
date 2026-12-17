@@ -203,6 +203,7 @@ function countIn(g) {
 const show = {c: true, r: true, o: true};
 const ICON = {
   c: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 21V9l8-6 8 6v12H4zM9 21v-6h6v6"/></svg>',
+  r: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg>',
   o: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M3 20h18M6 20l3-9 4 5 3-4 3 8"/></svg>'
 };
 function pinIcon(color, ic, label) {
@@ -210,23 +211,21 @@ function pinIcon(color, ic, label) {
     html: (label ? '<div class="price" style="border-color:' + color + ';left:17px;top:0">' + esc(label) + '</div>' : '') +
       '<div class="pin" style="background:' + color + '">' + ic + '</div>'});
 }
+// fly all the way to the item, then open it
+function goTo(x, open) {
+  const target = Math.max(map.getZoom(), x.r ? 13 : 15);
+  if (map.getZoom() >= target - .5 && map.getBounds().pad(-.2).contains([x.lat, x.lng])) { open(x); return; }
+  closeSheet();
+  map.once('moveend', () => open(x));
+  map.flyTo([x.lat, x.lng], target, {duration: 1.4});
+}
 function drawListings() {
   listLayer.clearLayers();
   if (!listings) return;
   const z = map.getZoom();
-  if (z < 8) {
-    // count bubbles per region
-    const per = {};
-    const add = (a, k) => show[k] && a.forEach(x => { const r = regionOf(x.lat, x.lng); if (r) { per[r.id] = per[r.id] || {n: 0, r}; per[r.id].n++; } });
-    add(listings.contributions, 'c'); add(listings.requests, 'r'); add(listings.offers, 'o');
-    Object.values(per).forEach(({n, r}) => {
-      L.marker([r.c[1], r.c[0]], {pane: 'listings', icon: L.divIcon({className: '', iconSize: [40, 40], iconAnchor: [20, 52], html: '<div class="cnt">' + fmt(n) + '</div>'}), title: r.ar})
-        .on('click', () => { const f = regions.features.find(f => f.properties.id === r.id); map.flyToBounds(L.geoJSON(f).getBounds(), {padding: [40, 40], duration: .8}); })
-        .addTo(listLayer);
-    });
-    return;
-  }
+  const far = z < 9;
   if (show.r) listings.requests.forEach(x => {
+    if (far) { L.marker([x.lat, x.lng], {pane: 'listings', title: 'طلب مطور', icon: pinIcon('#e2574c', ICON.r, '')}).on('click', () => goTo(x, openReq)).addTo(listLayer); return; }
     L.circle([x.lat, x.lng], {radius: x.r, pane: 'areas', renderer: canvas, color: '#e2574c', weight: 2.5, dashArray: '8 6', fillColor: '#e2574c', fillOpacity: .12})
       .on('click', () => openReq(x)).addTo(listLayer);
     if (z >= 11) L.tooltip({permanent: true, direction: 'center', className: 'rq', pane: 'listings'})
@@ -234,12 +233,11 @@ function drawListings() {
   });
   if (show.o) listings.offers.forEach(x => {
     L.marker([x.lat, x.lng], {pane: 'listings', title: 'عرض مالك', icon: pinIcon('#7b5cd6', ICON.o, z >= 10 ? fmt(x.area) + ' م²' : '')})
-      .on('click', () => openOff(x)).addTo(listLayer);
+      .on('click', () => goTo(x, openOff)).addTo(listLayer);
   });
   if (show.c) listings.contributions.forEach(x => {
-    const s = STATUS[x.status];
-    L.marker([x.lat, x.lng], {pane: 'listings', title: x.name, zIndexOffset: 500, icon: pinIcon(s.hex, ICON.c, z >= 9 ? mil(x.capital) : '')})
-      .on('click', () => openCon(x)).addTo(listLayer);
+    L.marker([x.lat, x.lng], {pane: 'listings', title: x.name, zIndexOffset: 500, icon: pinIcon('#3aa883', ICON.c, z >= 9 ? mil(x.capital) : '')})
+      .on('click', () => goTo(x, openCon)).addTo(listLayer);
   });
 }
 
@@ -289,7 +287,7 @@ function renderPanel(note) {
     (rows.length ? '' : '<div class="note">لا توجد نتائج</div>');
   $('pb').querySelectorAll('.row').forEach(b => b.addEventListener('click', () => {
     const r = panelRows[+b.dataset.i];
-    if (r.x) { map.flyTo([r.x.lat, r.x.lng], 14, {duration: .8}); openCon(r.x); }
+    if (r.x) goTo(r.x, openCon);
     else if (r.w) { const a = document.createElement('a'); a.href = 'https://' + r.w.replace(/^https?:\/\//, ''); a.target = '_blank'; a.rel = 'noopener'; a.click(); }
   }));
 }
@@ -426,8 +424,18 @@ $('q').addEventListener('input', () => {
     const ct = cities.find(c => c[0] === d[2]);
     out.push({w: (ct ? ct[6] : 0) + (d[1] === 'حي ' + q ? 40 : 0), t: d[1], s: (ct ? ct[2] : '') + ' · ' + regName(d[3]), go: () => map.flyTo([d[5], d[4]], 15, {duration: 1.6})});
   });
+  const has = (...v) => v.some(t => t && String(t).includes(q));
+  if (listings) {
+    listings.contributions.forEach(x => { if (has(x.name, x.city, x.district, x.dev, x.use)) out.push({w: 2e6, t: x.name, s: 'مساهمة · ' + x.city + ' · ' + STATUS[x.status].t, go: () => goTo(x, openCon)}); });
+    listings.offers.forEach(x => { if (has(x.city, x.district, x.use, 'عرض', 'أرض')) out.push({w: 2e6 - 1, t: 'عرض أرض: ' + x.city + '، ' + x.district, s: 'عرض مالك · ' + fmt(x.area) + ' م²', go: () => goTo(x, openOff)}); });
+    listings.requests.forEach(x => { if (has(x.city, x.district, x.use, 'طلب')) out.push({w: 2e6 - 2, t: 'طلب أرض: ' + x.city + '، ' + x.district, s: 'طلب مطور · ' + x.use, go: () => goTo(x, openReq)}); });
+  }
+  if (parties) for (const k in PARTY) parties[k].forEach(p => {
+    if (has(p.n)) out.push({w: 1.5e6, t: p.n, s: PARTY[k].t + (p.c ? ' · ' + p.c : ''), go: () => { openParty(k, document.querySelector('.rail button[data-p="' + k + '"]')); $('pq').value = p.n; renderPanel(''); }});
+  });
+  if ('مساهمة مساهمات'.includes(q)) out.push({w: 3e6, t: 'كل المساهمات', s: 'قائمة', go: openConList});
   out.sort((a, b) => b.w - a.w);
-  box.innerHTML = out.slice(0, 18).map((o, i) => '<button type="button" data-i="' + i + '"><span>' + esc(o.t) + '</span><small>' + esc(o.s) + '</small></button>').join('') ||
+  box.innerHTML = out.slice(0, 25).map((o, i) => '<button type="button" data-i="' + i + '"><span>' + esc(o.t) + '</span><small>' + esc(o.s) + '</small></button>').join('') ||
     '<button type="button" disabled><span>لا توجد نتائج</span></button>';
   box.style.display = 'block';
   box.querySelectorAll('button[data-i]').forEach(b => b.addEventListener('click', () => { out[+b.dataset.i].go(); box.style.display = 'none'; $('q').blur(); }));
