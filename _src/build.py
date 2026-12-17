@@ -10,10 +10,18 @@ Content lives in:
                                    "keywords":"...","related":["service-slug", ...]}-->
                               The rest of the file is the article body (plain HTML: h2, h3, p, ul, ol, table, blockquote).
 Daily articles: add one new file in _src/articles, run this script, commit, PR, merge.
+
+Branding rules (approved by the owner, 2026-12-17):
+  - Page <title>/og:title = "<topic>" + BRAND_SUFFIX (" | كيو دبليو QW"); the build adds the suffix,
+    so do NOT put "كيو دبليو" in an article's "title". Homepage title: «كيو دبليو QW | دراسات الجدوى والمساهمات العقارية».
+  - Inside each article body, mention the company as «كيو دبليو QW» (Arabic name + QW together) naturally
+    2-3 times, e.g. one mention in the body where it fits and a closing section
+    <h2>كيف تساعدك كيو دبليو QW؟</h2> + a short paragraph with a call to contact. No keyword stuffing.
 """
 import glob, html, json, os, re, datetime
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+BRAND_SUFFIX = " | كيو دبليو QW"  # every page title ends with this (homepage: «كيو دبليو QW | دراسات الجدوى والمساهمات العقارية»)
 SITE = "https://qw-sa.com"
 WA = "https://wa.me/966559937588"
 WA_ICON = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" '
@@ -52,7 +60,7 @@ def head(title, desc, path, keywords="", og_type="website", jsonld=None):
 <link rel="canonical" href="{url}">
 <link rel="icon" href="/assets/logo.png">
 <meta property="og:type" content="{og_type}">
-<meta property="og:site_name" content="كيو دبليو للمساهمات العقارية">
+<meta property="og:site_name" content="كيو دبليو QW">
 <meta property="og:locale" content="ar_SA">
 <meta property="og:url" content="{url}">
 <meta property="og:title" content="{esc(title)}">
@@ -127,7 +135,7 @@ def build_service(s, services, arts):
                   "url": SITE + path}
     faq_ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in s["faq"]]}
-    out = [head(s["title"] + " | كيو دبليو", s["description"], path, s.get("keywords", ""), jsonld=[cr_ld, service_ld, faq_ld]),
+    out = [head(s["title"] + BRAND_SUFFIX, s["description"], path, s.get("keywords", ""), jsonld=[cr_ld, service_ld, faq_ld]),
            header("services"), "<main>",
            f'<div class="hero"><div class="in">{cr}<h1>{esc(s["h1"])}</h1><p>{esc(s["intro"])}</p>'
            f'<div class="cta"><a class="btn wa" href="{WA}?text={esc(s["wa_text"])}" target="_blank" rel="noopener">{WA_ICON}اطلب الخدمة عبر واتساب</a>'
@@ -176,13 +184,13 @@ def build_article(a, services, arts):
               "publisher": {"@type": "Organization", "name": ORG["name"], "logo": {"@type": "ImageObject", "url": ORG["logo"]}}}
     rel_s = [s for s in services if s["slug"] in a.get("related", [])] or services[:2]
     others = [x for x in arts if x["slug"] != a["slug"]][:4]
-    out = [head(a["title"] + " | كيو دبليو", a["description"], path, a.get("keywords", ""), "article", [cr_ld, art_ld]),
+    out = [head(a["title"] + BRAND_SUFFIX, a["description"], path, a.get("keywords", ""), "article", [cr_ld, art_ld]),
            header("articles"), "<main>",
            f'<div class="hero"><div class="in narrow">{cr}<h1>{esc(a["title"])}</h1><p>{esc(a["description"])}</p>'
-           f'<div class="meta">كيو دبليو للدراسات والاستشارات العقارية · <time datetime="{a["date"]}">{ar_date(a["date"])}</time></div></div></div>',
+           f'<div class="meta">كيو دبليو QW للدراسات والاستشارات العقارية · <time datetime="{a["date"]}">{ar_date(a["date"])}</time></div></div></div>',
            f'<section><div class="in narrow"><article class="prose">{a["body"]}</article>'
            '<p class="src">هذا المقال للتوعية العامة ولا يغني عن الرجوع إلى النصوص النظامية المحدّثة لدى الهيئة العامة للعقار وهيئة السوق المالية، أو عن استشارة متخصصة لحالتك.</p>',
-           '<div class="sh" style="margin-top:34px"><small>خدماتنا</small><h2>نساعدك في هذا</h2></div><div class="grid two">'
+           '<div class="sh" style="margin-top:34px"><small>خدمات كيو دبليو QW</small><h2>كيو دبليو QW تساعدك في هذا</h2></div><div class="grid two">'
            + "".join(f'<a class="card" href="/khidmat/{s["slug"]}/"><h3>{esc(s["title"])}</h3><p>{esc(s["card"])}</p><span class="go">اقرأ عن الخدمة ←</span></a>' for s in rel_s)
            + "</div>"]
     if others:
@@ -200,7 +208,7 @@ def build_index(services, arts):
     blog_ld = {"@context": "https://schema.org", "@type": "Blog", "name": "مقالات كيو دبليو عن المساهمات العقارية",
                "url": SITE + path, "publisher": ORG}
     desc = "مقالات يومية عن المساهمات العقارية في السعودية: نظام المساهمات ولائحته، الترخيص من الهيئة العامة للعقار، الطرح لدى هيئة السوق المالية، دراسات الجدوى والتقييم."
-    out = [head("مقالات المساهمات العقارية | كيو دبليو", desc, path, "مقالات المساهمات العقارية, نظام المساهمات العقارية, ترخيص مساهمة عقارية", jsonld=[cr_ld, blog_ld]),
+    out = [head("مقالات المساهمات العقارية" + BRAND_SUFFIX, desc, path, "مقالات المساهمات العقارية, نظام المساهمات العقارية, ترخيص مساهمة عقارية", jsonld=[cr_ld, blog_ld]),
            header("articles"), "<main>",
            f'<div class="hero"><div class="in">{cr}<h1>مقالات المساهمات العقارية</h1><p>{esc(desc)}</p></div></div>',
            '<section><div class="in narrow"><div class="alist">'
