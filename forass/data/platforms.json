@@ -1,0 +1,156 @@
+{
+"updated": "2026-12-18",
+"note": "منصات مرخصة أو مصرح لها تطرح فرصاً استثمارية حالياً. الفرص نفسها تتغير يومياً وتُعرض في صفحة كل منصة.",
+"platforms": [
+{
+"id": "afaq",
+"name": "آفاق المالية",
+"url": "https://afaq.co/ar",
+"reg": "CMA"
+},
+{
+"id": "owais",
+"name": "أويس",
+"url": "https://owais.sa/ar",
+"reg": "CMA"
+},
+{
+"id": "arat",
+"name": "أرات المالية",
+"url": "https://www.arat.co/",
+"reg": "CMA"
+},
+{
+"id": "tal",
+"name": "تال للتمويل",
+"url": "https://www.talfinance.sa/landingPage",
+"reg": "SAMA"
+},
+{
+"id": "tam",
+"name": "تام المالية",
+"url": "https://tamcapital.sa/",
+"reg": "CMA"
+},
+{
+"id": "tarmeez",
+"name": "ترميز المالية",
+"url": "https://tarmeez.co/",
+"reg": "CMA"
+},
+{
+"id": "jana",
+"name": "جنى المالية",
+"url": "https://janafinancial.sa/",
+"reg": "CMA"
+},
+{
+"id": "jyad",
+"name": "جياد المالية",
+"url": "https://jyad.sa/",
+"reg": "CMA"
+},
+{
+"id": "dnaneer",
+"name": "دنانير",
+"url": "https://dnaneer.com/",
+"reg": "SAMA"
+},
+{
+"id": "dinar",
+"name": "دينار",
+"url": "https://www.dinar.sa/",
+"reg": "CMA"
+},
+{
+"id": "tlh",
+"name": "ذا ليندينق هب",
+"url": "https://www.thelendinghub.sa/",
+"reg": "SAMA-S"
+},
+{
+"id": "raqamyah",
+"name": "رقمية",
+"url": "https://raqamyah.com/",
+"reg": "SAMA"
+},
+{
+"id": "rakeez",
+"name": "ركيز المالية",
+"url": "https://rakeez.sa/",
+"reg": "CMA"
+},
+{
+"id": "sukuk",
+"name": "صكوك المالية",
+"url": "https://sukuk.sa/investor",
+"reg": "CMA"
+},
+{
+"id": "awaed",
+"name": "عوائد",
+"url": "https://awaed.capital/",
+"reg": "CMA"
+},
+{
+"id": "fsouq",
+"name": "فندينق سوق",
+"url": "https://fundingsouq.com/sa/ar/",
+"reg": "SAMA"
+},
+{
+"id": "qarar",
+"name": "قرار المالية",
+"url": "https://qararfintech.com/",
+"reg": "CMA"
+},
+{
+"id": "kafaa",
+"name": "كفاءة المالية",
+"url": "https://kafaacapital.com/",
+"reg": "CMA"
+},
+{
+"id": "lendo",
+"name": "ليندو",
+"url": "https://www.lendo.sa/invest/how-it-works",
+"reg": "SAMA"
+},
+{
+"id": "mdd",
+"name": "مدد بلس",
+"url": "https://mddplus.sa/",
+"reg": "SAMA"
+},
+{
+"id": "muder",
+"name": "مُدِر",
+"url": "https://muder.sa/ar",
+"reg": "REGA-S"
+},
+{
+"id": "manafa",
+"name": "منافع",
+"url": "https://manafa.sa/",
+"reg": "SAMA"
+},
+{
+"id": "moneymoon",
+"name": "موني مون",
+"url": "https://moneymoon.sa/",
+"reg": "SAMA-S"
+},
+{
+"id": "wadaie",
+"name": "ودائع",
+"url": "https://wadaie.com/ar",
+"reg": "SAMA-S"
+},
+{
+"id": "ulend",
+"name": "يولند",
+"url": "https://ulend.sa/",
+"reg": "SAMA"
+}
+]
+}
