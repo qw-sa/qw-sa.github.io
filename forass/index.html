@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>خريطة الفرص الاستثمارية في المملكة | كيو دبليو QW</title>
-<meta name="description" content="كيو دبليو QW: خريطة واحدة لكل الفرص الاستثمارية المطروحة من الجهات المرخصة في المملكة: المساهمات العقارية، صناديق الريت، ومنصات التمويل الجماعي. قارن ثم انتقل لصفحة المرخص.">
+<meta name="description" content="كيو دبليو QW: خريطة واحدة لكل الفرص الاستثمارية المطروحة من الجهات المرخصة في المملكة: المساهمات العقارية، صناديق الريت، صناديق الاستثمار العامة، ومنصات التمويل الجماعي. قارن ثم انتقل لصفحة المرخص.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#233667">
 <link rel="icon" href="/assets/logo.png">
@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/MarkerCluster.min.css">
 <style>
 :root{--navy:#233667;--navy2:#1a2850;--teal:#318992;--green:#3aa883;--ink:#17223d;--mut:#56637d;--line:#dbe3ea;--mist:#f2f6f8;
---c-con:#3aa883;--c-reit:#7b5cd6;--c-plat:#e9a23b}
+--c-con:#3aa883;--c-reit:#7b5cd6;--c-fund:#2f7fd1;--c-plat:#e9a23b;--c-act:#00b86b}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%;margin:0}
 body{font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;color:var(--ink);background:var(--mist);overflow:hidden}
@@ -42,6 +42,20 @@ a{color:inherit}
 .chip i{width:12px;height:12px;border-radius:50%;display:inline-block}
 .chip span{background:var(--mist);border-radius:999px;padding:0 8px;font-size:13px}
 .chip[aria-pressed=false]{opacity:.5}
+.chip.act{background:#e3f7ee;color:#0d6b45}
+.chip.act i{background:var(--c-act);box-shadow:0 0 0 0 rgba(0,184,107,.6);animation:pulse 1.6s infinite}
+.chip.act[aria-pressed=true]{background:var(--c-act);color:#fff;opacity:1}
+.chip.act[aria-pressed=true] i{background:#fff}
+.chip.act[aria-pressed=true] span{background:rgba(255,255,255,.25);color:#fff}
+.cl.live{background:var(--c-act);animation:pulse 1.6s infinite}
+.chip.act[aria-pressed=false]{opacity:1}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(0,184,107,.55)}70%{box-shadow:0 0 0 14px rgba(0,184,107,0)}100%{box-shadow:0 0 0 0 rgba(0,184,107,0)}}
+.pin.live{animation:pulse 1.6s infinite;border-color:#d8ffe9}
+.legend{position:fixed;z-index:900;bottom:76px;right:12px;background:#fff;border-radius:12px;box-shadow:0 3px 12px rgba(10,20,50,.2);padding:8px 12px;font-size:12px;line-height:1.9}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-inline-end:6px;vertical-align:middle}
+.row.live{background:#f0fbf6;border-inline-start:4px solid var(--c-act)}
+.row .v b.neg{color:#c4453b}
+.st.avail{background:#e6f0fb;color:#1e5c9c}
 .base{position:fixed;z-index:900;bottom:18px;left:12px;display:flex;background:#fff;border-radius:12px;box-shadow:0 3px 12px rgba(10,20,50,.2);overflow:hidden}
 .base button{border:0;background:none;padding:10px 14px;font-weight:600;color:var(--mut)}
 .base button[aria-pressed=true]{background:var(--navy);color:#fff}
@@ -107,6 +121,7 @@ a{color:inherit}
  .chip{flex:none;height:34px;font-size:14px}
  .legal{right:8px;left:8px;max-width:none;bottom:66px;font-size:11px;padding:6px 10px}
  .base{left:8px;bottom:12px}
+ .legend{display:none}
  .panel,.sheet{inset:auto 0 0 0;width:auto;top:auto;height:78vh;border-radius:18px 18px 0 0;padding-bottom:env(safe-area-inset-bottom)}
  .plats{grid-template-columns:1fr 1fr}
 }
@@ -135,6 +150,7 @@ a{color:inherit}
  <button data-b="sat" aria-pressed="false">قمر صناعي</button>
 </div>
 
+<div class="legend" aria-hidden="true"><div><i style="background:var(--c-act)"></i>نشطة الآن (الاكتتاب مفتوح)</div><div><i style="background:#e9a23b"></i>تبدأ قريباً</div><div><i style="background:#9aa3b5"></i>انتهى الاكتتاب</div><div><i style="background:var(--c-reit)"></i>صندوق ريت (متداول)</div><div><i style="background:var(--c-fund)"></i>مدير صناديق استثمار</div></div>
 <div class="legal">كيو دبليو QW تعرض الفرص للاطلاع فقط ولا تستقبل أموالاً ولا تقدم توصية. الاشتراك يتم مباشرة لدى الجهة المرخصة.</div>
 
 <section class="panel" id="panel" aria-label="قائمة الفرص">
@@ -142,6 +158,7 @@ a{color:inherit}
  <div class="tabs" id="tabs"></div>
  <div class="pf" id="pf">
   <select id="fReg" aria-label="المنطقة"><option value="">كل المناطق</option></select>
+  <select id="fCls" aria-label="نوع الصندوق" style="display:none"><option value="">كل أنواع الصناديق</option><option value="MM">أسواق النقد والمرابحة</option><option value="EQ">أسهم</option><option value="BS">صكوك وسندات</option><option value="MA">متعدد الأصول</option><option value="FF">صندوق صناديق</option><option value="RE">عقارات</option><option value="OT">أخرى</option></select>
   <select id="fSort" aria-label="الترتيب">
    <option value="ret">الأعلى عائداً</option>
    <option value="end">الأقرب انتهاءً</option>
@@ -155,6 +172,6 @@ a{color:inherit}
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/leaflet.markercluster.min.js"></script>
-<script src="app.js?v=1"></script>
+<script src="app.js?v=2"></script>
 </body>
 </html>
