@@ -1,0 +1,9 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1"><title>نسخ تصاميم كيو دبليو</title>
+<style>body{font-family:Tahoma,sans-serif;background:#f3f6f9;margin:0;padding:16px}main{max-width:900px;margin:auto;display:flex;flex-direction:column;gap:22px}img{width:100%;border-radius:8px}button{background:#233667;color:#fff;border:0;border-radius:6px;padding:10px 18px;font-size:16px;cursor:pointer}.ok{color:#1a7f37;margin-inline-start:10px}</style></head><body><main>
+<h1 style="color:#233667;font-size:20px;margin:0">نسخ تصاميم كيو دبليو</h1>
+<figure><img id="i8" src="d8.jpg" alt="تصميم 8"><p><button onclick="cp(8)">نسخ الصورة 8</button><span class="ok" id="s8"></span></p></figure>
+<figure><img id="i9" src="d9.jpg" alt="تصميم 9"><p><button onclick="cp(9)">نسخ الصورة 9</button><span class="ok" id="s9"></span></p></figure>
+<figure><img id="i10" src="d10.jpg" alt="تصميم 10"><p><button onclick="cp(10)">نسخ الصورة 10</button><span class="ok" id="s10"></span></p></figure>
+</main><script>
+async function cp(n){const s=document.getElementById('s'+n);s.textContent='...';try{const im=document.getElementById('i'+n);const c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;c.getContext('2d').drawImage(im,0,0);const b=await new Promise(r=>c.toBlob(r,'image/png'));await navigator.clipboard.write([new ClipboardItem({'image/png':b})]);s.textContent='تم النسخ'}catch(e){s.textContent='خطأ: '+e.message}}
+</script></body></html>
