@@ -1,0 +1,11 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>نسخ صور السجل العقاري</title>
+<style>body{font-family:sans-serif;background:#f3f5f9;margin:0;padding:20px}.c{max-width:760px;margin:0 auto 24px;background:#fff;padding:14px;border-radius:10px}img{width:100%;display:block}button{margin-top:8px;padding:10px 22px;font-size:16px;background:#1d5eb8;color:#fff;border:0;border-radius:6px;cursor:pointer}</style></head><body>
+<div class="c"><img id="i1" src="1.jpg"><button onclick="cp(1)">نسخ الصورة 1</button> <span id="s1"></span></div>
+<div class="c"><img id="i2" src="2.jpg"><button onclick="cp(2)">نسخ الصورة 2</button> <span id="s2"></span></div>
+<div class="c"><img id="i3" src="3.jpg"><button onclick="cp(3)">نسخ الصورة 3</button> <span id="s3"></span></div>
+<div class="c"><img id="i4" src="4.jpg"><button onclick="cp(4)">نسخ الصورة 4</button> <span id="s4"></span></div>
+<div class="c"><img id="i5" src="5.jpg"><button onclick="cp(5)">نسخ الصورة 5</button> <span id="s5"></span></div>
+<div class="c"><img id="i6" src="6.jpg"><button onclick="cp(6)">نسخ الصورة 6</button> <span id="s6"></span></div>
+<script>
+async function cp(n){const s=document.getElementById('s'+n);s.textContent='جار النسخ...';try{const img=document.getElementById('i'+n);const c=document.createElement('canvas');c.width=img.naturalWidth;c.height=img.naturalHeight;c.getContext('2d').drawImage(img,0,0);const b=await new Promise(r=>c.toBlob(r,'image/png'));await navigator.clipboard.write([new ClipboardItem({'image/png':b})]);s.textContent='تم النسخ ✓'}catch(e){s.textContent='تعذّر النسخ: '+e.message}}
+</script></body></html>
