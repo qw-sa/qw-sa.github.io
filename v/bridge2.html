@@ -1,0 +1,6 @@
+<!DOCTYPE html><html lang="ar"><meta charset="utf-8"><title>نقل الصورة</title>
+<body><script>
+const f=new URLSearchParams(location.search).get('f');
+const t=window.opener||window.parent;
+fetch(f).then(r=>r.arrayBuffer()).then(b=>{t.postMessage({qwVideo:b,name:f},'https://x.com',[b]);}).catch(e=>t.postMessage({qwErr:String(e)},'https://x.com'));
+</script></body></html>
