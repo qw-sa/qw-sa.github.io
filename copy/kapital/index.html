@@ -1,0 +1,7 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="robots" content="noindex"><title>نسخ</title>
+<body style="font-family:sans-serif;margin:0;padding:8px;background:#111;color:#fff">
+<div id="b" style="display:flex;gap:6px;flex-wrap:wrap"></div><p id="s"></p>
+<script>
+const s=document.getElementById('s');
+for(let i=1;i<=8;i++){const b=document.createElement('button');b.textContent='نسخ الصورة '+i;b.style.cssText='font-size:18px;padding:10px 14px';b.onclick=async()=>{s.textContent='...';try{const r=await fetch(i+'.jpg?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw r.status;const bm=await createImageBitmap(await r.blob());const c=document.createElement('canvas');c.width=bm.width;c.height=bm.height;c.getContext('2d').drawImage(bm,0,0);const png=await new Promise(z=>c.toBlob(z,'image/png'));await navigator.clipboard.write([new ClipboardItem({'image/png':png})]);s.textContent='تم النسخ '+i;}catch(e){s.textContent='خطأ '+e}};document.getElementById('b').appendChild(b);}
+</script></body></html>
