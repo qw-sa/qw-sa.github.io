@@ -68,7 +68,7 @@ select,input[type=search]{font:16px inherit;font-family:inherit;height:44px;bord
   <textarea id="tx"></textarea>
   <div class="tools"><button class="btn ghost" id="reset">استرجاع النص الأصلي</button></div>
  </details>
- <p class="hint"><b>لكل مطور خطوتين:</b><br>١) اضغط الزر الأخضر (رقم الجوال): تفتح محادثته والرسالة مكتوبة باسمه، اضغط إرسال وارجع هنا.<br>٢) اضغط «ملف الخريطة PDF»: تطلع قائمة المشاركة، اختر واتساب ثم محادثة المطور (تكون أول وحدة فوق لأنك راسلته قبل شوي) واضغط إرسال. بعدها ينعلّم «تم».<br>الأفضل 30 إلى 50 مطور باليوم حتى لا يقيّد واتساب الرقم.</p>
+ <p class="hint"><b>لكل مطور خطوتين:</b><br>١) اضغط الزر الأخضر (رقم الجوال): تفتح محادثته والرسالة مكتوبة باسمه، اضغط إرسال وارجع هنا.<br>٢) اضغط «ملف الخريطة PDF»: تطلع قائمة المشاركة، اختر واتساب ثم محادثة المطور (تكون أول وحدة فوق لأنك راسلته قبل شوي) واضغط إرسال. بعدها ينعلّم «تم».<br><b>إذا ما ضبطت المشاركة:</b> اضغط «فتح الملف»، يفتح ملف الخريطة، اضغط زر المشاركة (المربع والسهم) ثم واتساب ثم محادثة المطور. وبعد الإرسال ارجع للصفحة.<br>الأفضل 30 إلى 50 مطور باليوم حتى لا يقيّد واتساب الرقم.</p>
  <div class="filters">
   <select id="fc" aria-label="المدينة"></select>
   <select id="fa" aria-label="المصدر"><option value="">كل الأرقام</option><option value="1">من سجل الحصر</option><option value="2">من البحث (يُتحقق)</option></select>
@@ -84,7 +84,7 @@ select,input[type=search]{font:16px inherit;font-family:inherit;height:44px;bord
 <script>
 {
 const $=id=>document.getElementById(id);
-const PDFURL='/tarif/qw-masahamat-map.pdf',PDFNAME='خريطة المساهمات العقارية - كيو دبليو.pdf';
+const PDFURL='/tarif/qw-masahamat-map.pdf',PDFNAME='QW-Contributions-Map.pdf';
 let pdfFile=null;fetch(PDFURL).then(r=>r.blob()).then(b=>pdfFile=new File([b],PDFNAME,{type:'application/pdf'})).catch(()=>{});
 function toast(m){$('toast').textContent=m;$('toast').classList.add('on');setTimeout(()=>$('toast').classList.remove('on'),2200)}
 async function start(){
@@ -107,18 +107,19 @@ async function start(){
   return D.filter(x=>(!c||x[2]===c)&&(!a||String(x[4])===a)&&(!hs||!sent[x[0]])&&(!q||(x[1]+' '+x[3].map(m=>'0'+m.slice(3)).join(' ')).includes(q)))}
  function row(x){const s=sent[x[0]],h=half[x[0]];
   return `<div class="row${s?' sent':h?' half':''}"><div><div class="nm">${esc(x[1])}</div><div class="meta">${esc(x[2]==='-'?'':x[2])}${x[4]==2?' <span class="badge b1">رقم من البحث</span>':''}</div></div>
-  <div class="acts">${s?`<span class="done">✓ تم ${esc(new Date(s).toLocaleDateString('ar-SA-u-ca-gregory-nu-latn',{day:'numeric',month:'numeric'}))}</span><button class="btn ghost" data-u="${x[0]}">تراجع</button>`:`<div class="nums">${x[3].map(m=>`<a class="btn wa" target="_blank" rel="noopener" data-h="${x[0]}" href="${esc(link(x,m))}">١ <span dir="ltr">${fmt(m)}</span></a>`).join('')}<button class="btn pdf" data-p="${x[0]}">٢ ملف الخريطة PDF</button></div>${h?'<div class="step">✓ الرسالة أُرسلت، باقي الملف</div>':''}`}</div></div>`}
+  <div class="acts">${s?`<span class="done">✓ تم ${esc(new Date(s).toLocaleDateString('ar-SA-u-ca-gregory-nu-latn',{day:'numeric',month:'numeric'}))}</span><button class="btn ghost" data-u="${x[0]}">تراجع</button>`:`<div class="nums">${x[3].map(m=>`<a class="btn wa" target="_blank" rel="noopener" data-h="${x[0]}" href="${esc(link(x,m))}">١ <span dir="ltr">${fmt(m)}</span></a>`).join('')}<button class="btn pdf" data-p="${x[0]}">٢ ملف الخريطة PDF</button><button class="btn ghost" data-o="${x[0]}">فتح الملف</button></div>${h?'<div class="step">✓ الرسالة أُرسلت، باقي الملف</div>':''}`}</div></div>`}
  function render(){const L=filt();$('cnt').textContent=`المعروض ${L.length} مطور · المتبقي بدون إرسال: ${L.filter(x=>!sent[x[0]]).length}`;
   $('list').innerHTML=L.map(row).join('');
   const n=D.filter(x=>sent[x[0]]).length;$('nSent').textContent=n;$('nAll').textContent=D.length;$('pbar').style.width=(n/D.length*100)+'%';
   const nx=L.find(x=>!sent[x[0]]);if(nx){$('nxn').textContent=nx[1];$('nxa').href=link(nx,nx[3][0]);$('nxa').dataset.h=nx[0];$('nxp').dataset.p=nx[0];$('nx').style.display=''}else{$('nx').style.display='none'}}
+ function openPdf(id){sent[id]=Date.now();ST.s('qwdev-sent',sent);render();location.href=PDFURL}
  async function share(id){
-  if(!pdfFile){toast('الملف لسه يتحمّل، جرّب بعد ثانية');return}
-  if(navigator.canShare&&navigator.canShare({files:[pdfFile]})){
-   try{await navigator.share({files:[pdfFile]});sent[id]=Date.now();ST.s('qwdev-sent',sent);render()}
-   catch(e){if(e.name!=='AbortError')toast('تعذرت المشاركة: '+e.message)}}
-  else{window.open(PDFURL,'_blank');toast('المشاركة غير متاحة هنا، افتح الصفحة من الجوال')}}
+  if(pdfFile&&navigator.canShare&&navigator.canShare({files:[pdfFile]})){
+   try{await navigator.share({files:[pdfFile]});sent[id]=Date.now();ST.s('qwdev-sent',sent);render();return}
+   catch(e){if(e.name==='AbortError')return;toast('المشاركة المباشرة ما نجحت ('+e.name+')، نفتح الملف بدالها')}}
+  setTimeout(()=>openPdf(id),900);}
  document.addEventListener('click',e=>{const a=e.target.closest('[data-h]');if(a){half[a.dataset.h]=Date.now();ST.s('qwdev-half',half);setTimeout(render,400);return}
+  const o=e.target.closest('[data-o]');if(o){openPdf(o.dataset.o);return}
   const p=e.target.closest('[data-p]');if(p){share(p.dataset.p);return}
   const u=e.target.closest('[data-u]');if(u){delete sent[u.dataset.u];delete half[u.dataset.u];ST.s('qwdev-sent',sent);ST.s('qwdev-half',half);render()}});
  ['fc','fa','hs'].forEach(i=>$(i).onchange=render);$('q').oninput=render;
