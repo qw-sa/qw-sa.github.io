@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive"><meta name="referrer" content="no-referrer">
+<title>واتساب المطورين المؤهلين للمساهمات | كيو دبليو QW</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: practical, calm call-sheet for a working day
+   IDEA: a printed call list with tick boxes, one line per agent
+   PICTURE: the list itself + a big progress number
+   COLOUR and TYPE: deep green field, WhatsApp green accent, IBM Plex Sans Arabic
+   LAYOUT: sticky filter bar, one column of rows, sticky "next" bar at bottom */
+:root{color-scheme:light dark;--bg:light-dark(#f6f8f6,#0d1512);--card:light-dark(#fff,#15211c);--ink:light-dark(#14201b,#e7efe9);--mut:light-dark(#5d6b64,#94a59c);--line:light-dark(#dfe6e1,#24332c);--deep:#0f3d2e;--wa:#1fa855;--red:#c0392b;--amb:#b7791f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip;padding-bottom:90px}
+header{background:var(--deep);color:#fff;padding:22px max(5vw,16px) 18px}
+h1{margin:0;font-size:clamp(24px,5vw,34px);line-height:1.15}
+.sub{color:#cfe3d8;font-size:14px;margin-top:4px}
+.prog{display:flex;align-items:baseline;gap:10px;margin-top:14px;flex-wrap:wrap}
+.big{font-size:44px;font-weight:700;line-height:1}
+.bar{height:8px;background:#ffffff2a;border-radius:9px;margin-top:10px;overflow:hidden}.bar i{display:block;height:100%;background:#4ade80;width:0;transition:width .3s}
+main{max-width:860px;margin:0 auto;padding:0 max(3vw,12px)}
+details.msg{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:14px 0;padding:10px 14px}
+details.msg summary{cursor:pointer;font-weight:600;min-height:32px;display:flex;align-items:center}
+textarea{width:100%;min-height:230px;font:16px/1.6 inherit;font-family:inherit;border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--bg);color:var(--ink)}
+.hint{font-size:13px;color:var(--mut);margin:6px 0}
+.filters{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0;display:grid;grid-template-columns:1fr 1fr;gap:8px;border-bottom:1px solid var(--line)}
+.filters input[type=search]{grid-column:1/-1}
+select,input[type=search]{font:16px inherit;font-family:inherit;height:44px;border:1px solid var(--line);border-radius:10px;padding:0 10px;background:var(--card);color:var(--ink);width:100%}
+.tg{grid-column:1/-1;display:flex;gap:14px;flex-wrap:wrap;font-size:14px;color:var(--mut)}
+.tg label{display:flex;align-items:center;gap:6px;min-height:32px}
+.count{font-size:13px;color:var(--mut);margin:10px 2px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:8px}
+.row.sent{opacity:.6}
+.nm{font-weight:600;line-height:1.35}
+.meta{font-size:13px;color:var(--mut)}
+.meta b{font-weight:600;color:var(--ink);direction:ltr;unicode-bidi:isolate}
+.badge{display:inline-block;font-size:12px;padding:1px 8px;border-radius:20px;margin-inline-start:6px;vertical-align:middle}
+.b1{background:#fdf0d5;color:var(--amb)}.b2{background:#fde2df;color:var(--red)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 16px;border-radius:12px;font:600 15px inherit;font-family:inherit;text-decoration:none;border:0;cursor:pointer;white-space:nowrap}
+.wa{background:var(--wa);color:#fff}
+.ghost{background:transparent;color:var(--mut);border:1px solid var(--line)}
+.done{font-size:13px;color:var(--wa);font-weight:600}
+.acts{display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.more{width:100%;margin:8px 0 20px}
+.next{position:fixed;inset-inline:0;bottom:0;background:var(--deep);color:#fff;padding:10px max(3vw,12px) calc(10px + env(safe-area-inset-bottom));display:flex;gap:10px;align-items:center;z-index:9}
+.next .t{flex:1;font-size:14px;line-height:1.3;overflow:hidden}.next .t b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 2px}
+.toast{position:fixed;top:12px;inset-inline:0;margin:auto;width:max-content;max-width:90vw;background:#111;color:#fff;padding:8px 14px;border-radius:10px;font-size:14px;opacity:0;transition:opacity .2s;z-index:20}
+.toast.on{opacity:1}
+:focus-visible{outline:3px solid #4ade80;outline-offset:2px}
+@media(max-width:520px){.row{grid-template-columns:1fr}.acts{flex-direction:row;justify-content:space-between;align-items:center}.big{font-size:38px}}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style></head><body>
+
+<style>.nums{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.pdf{background:#233667;color:#fff}.step{font-size:12px;color:var(--mut);text-align:end}.row.half{border-color:#1fa855}.lock{max-width:520px;margin:60px auto;padding:20px;text-align:center}</style>
+</head><body>
+<header>
+ <h1>واتساب المطورين المؤهلين للمساهمات</h1>
+ <div class="sub">كيو دبليو QW · رسالة باسم المطور + ملف خريطة المساهمات PDF</div>
+ <div class="prog"><span class="big" id="nSent">0</span><span>تم الإرسال من <span id="nAll">0</span> مطور</span></div>
+ <div class="bar"><i id="pbar"></i></div>
+</header>
+<main id="app">
+ <details class="msg"><summary>نص الرسالة (اضغط للتعديل)</summary>
+  <p class="hint">{الاسم} يتبدل باسم المطور تلقائياً. التعديل يُحفظ على جهازك.</p>
+  <textarea id="tx"></textarea>
+  <div class="tools"><button class="btn ghost" id="reset">استرجاع النص الأصلي</button></div>
+ </details>
+ <p class="hint"><b>لكل مطور خطوتين:</b><br>١) اضغط الزر الأخضر (رقم الجوال): تفتح محادثته والرسالة مكتوبة باسمه، اضغط إرسال وارجع هنا.<br>٢) اضغط «ملف الخريطة PDF»: تطلع قائمة المشاركة، اختر واتساب ثم محادثة المطور (تكون أول وحدة فوق لأنك راسلته قبل شوي) واضغط إرسال. بعدها ينعلّم «تم».<br>الأفضل 30 إلى 50 مطور باليوم حتى لا يقيّد واتساب الرقم.</p>
+ <div class="filters">
+  <select id="fc" aria-label="المدينة"></select>
+  <select id="fa" aria-label="المصدر"><option value="">كل الأرقام</option><option value="1">من سجل الحصر</option><option value="2">من البحث (يُتحقق)</option></select>
+  <input type="search" id="q" placeholder="بحث بالاسم أو الجوال">
+  <div class="tg"><label><input type="checkbox" id="hs"> إخفاء من تم الإرسال لهم</label></div>
+ </div>
+ <div class="count" id="cnt"></div>
+ <div id="list"></div>
+ <div class="tools" style="margin:10px 0 24px"><button class="btn ghost" id="copy">نسخ قائمة من تم الإرسال لهم</button><a class="btn ghost" href="/tarif/qw-masahamat-map.pdf" target="_blank" rel="noopener">فتح ملف الخريطة</a></div>
+</main>
+<div class="next" id="nx"><div class="t">التالي<b id="nxn">—</b></div><a class="btn wa" id="nxa" href="#" target="_blank" rel="noopener">١ الرسالة</a><button class="btn pdf" id="nxp">٢ ملف PDF</button></div>
+<div class="toast" id="toast"></div>
+<script>
+{
+const $=id=>document.getElementById(id);
+const PDFURL='/tarif/qw-masahamat-map.pdf',PDFNAME='خريطة المساهمات العقارية - كيو دبليو.pdf';
+let pdfFile=null;fetch(PDFURL).then(r=>r.blob()).then(b=>pdfFile=new File([b],PDFNAME,{type:'application/pdf'})).catch(()=>{});
+function toast(m){$('toast').textContent=m;$('toast').classList.add('on');setTimeout(()=>$('toast').classList.remove('on'),2200)}
+async function start(){
+ const k=new URLSearchParams(location.hash.slice(1)).get('k');
+ if(!k){document.body.innerHTML='<div class="lock">الرابط ناقص. افتح الرابط كاملاً كما وصلك.</div>';return}
+ let P;try{const raw=new Uint8Array(await fetch('d.bin').then(r=>r.arrayBuffer()));
+  const key=await crypto.subtle.importKey('raw',Uint8Array.from(atob(k.replace(/-/g,'+').replace(/_/g,'/')+'=='.slice(0,(4-k.length%4)%4)),c=>c.charCodeAt(0)),'AES-GCM',false,['decrypt']);
+  P=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:raw.slice(0,12)},key,raw.slice(12))))}
+ catch(e){document.body.innerHTML='<div class="lock">تعذر فتح القائمة. تأكد من الرابط.</div>';return}
+ const D=P.D,DEF=P.msg;
+ const ST={g(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},s(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+ let sent=ST.g('qwdev-sent',{}),half=ST.g('qwdev-half',{}),txt=ST.g('qwdev-msg2',DEF);
+ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const clean=n=>n.replace(/\s*(شركة\s+)?(شخص واحد|ذات مسؤولية محدودة|المحدودة|مساهمة مقفلة|مساهمه مقفله|مساهمة سعودية مقفلة|مساهمة مدرجة|مساهمة غير مدرجة|شركة مساهمة غير مدرجة)\s*$/,'').trim();
+ const link=(x,m)=>'https://wa.me/'+m+'?text='+encodeURIComponent(txt.split('{الاسم}').join(clean(x[1])));
+ const fmt=w=>{const p='0'+w.slice(3);return p.slice(0,3)+' '+p.slice(3,6)+' '+p.slice(6)};
+ const cs={};D.forEach(x=>cs[x[2]]=(cs[x[2]]||0)+1);
+ $('fc').innerHTML='<option value="">كل المدن</option>'+Object.entries(cs).sort((a,b)=>b[1]-a[1]).map(([c,n])=>`<option value="${esc(c)}">${esc(c==='-'?'غير محددة':c)} (${n})</option>`).join('');
+ function filt(){const c=$('fc').value,a=$('fa').value,q=$('q').value.trim(),hs=$('hs').checked;
+  return D.filter(x=>(!c||x[2]===c)&&(!a||String(x[4])===a)&&(!hs||!sent[x[0]])&&(!q||(x[1]+' '+x[3].map(m=>'0'+m.slice(3)).join(' ')).includes(q)))}
+ function row(x){const s=sent[x[0]],h=half[x[0]];
+  return `<div class="row${s?' sent':h?' half':''}"><div><div class="nm">${esc(x[1])}</div><div class="meta">${esc(x[2]==='-'?'':x[2])}${x[4]==2?' <span class="badge b1">رقم من البحث</span>':''}</div></div>
+  <div class="acts">${s?`<span class="done">✓ تم ${esc(new Date(s).toLocaleDateString('ar-SA-u-ca-gregory-nu-latn',{day:'numeric',month:'numeric'}))}</span><button class="btn ghost" data-u="${x[0]}">تراجع</button>`:`<div class="nums">${x[3].map(m=>`<a class="btn wa" target="_blank" rel="noopener" data-h="${x[0]}" href="${esc(link(x,m))}">١ <span dir="ltr">${fmt(m)}</span></a>`).join('')}<button class="btn pdf" data-p="${x[0]}">٢ ملف الخريطة PDF</button></div>${h?'<div class="step">✓ الرسالة أُرسلت، باقي الملف</div>':''}`}</div></div>`}
+ function render(){const L=filt();$('cnt').textContent=`المعروض ${L.length} مطور · المتبقي بدون إرسال: ${L.filter(x=>!sent[x[0]]).length}`;
+  $('list').innerHTML=L.map(row).join('');
+  const n=D.filter(x=>sent[x[0]]).length;$('nSent').textContent=n;$('nAll').textContent=D.length;$('pbar').style.width=(n/D.length*100)+'%';
+  const nx=L.find(x=>!sent[x[0]]);if(nx){$('nxn').textContent=nx[1];$('nxa').href=link(nx,nx[3][0]);$('nxa').dataset.h=nx[0];$('nxp').dataset.p=nx[0];$('nx').style.display=''}else{$('nx').style.display='none'}}
+ async function share(id){
+  if(!pdfFile){toast('الملف لسه يتحمّل، جرّب بعد ثانية');return}
+  if(navigator.canShare&&navigator.canShare({files:[pdfFile]})){
+   try{await navigator.share({files:[pdfFile]});sent[id]=Date.now();ST.s('qwdev-sent',sent);render()}
+   catch(e){if(e.name!=='AbortError')toast('تعذرت المشاركة: '+e.message)}}
+  else{window.open(PDFURL,'_blank');toast('المشاركة غير متاحة هنا، افتح الصفحة من الجوال')}}
+ document.addEventListener('click',e=>{const a=e.target.closest('[data-h]');if(a){half[a.dataset.h]=Date.now();ST.s('qwdev-half',half);setTimeout(render,400);return}
+  const p=e.target.closest('[data-p]');if(p){share(p.dataset.p);return}
+  const u=e.target.closest('[data-u]');if(u){delete sent[u.dataset.u];delete half[u.dataset.u];ST.s('qwdev-sent',sent);ST.s('qwdev-half',half);render()}});
+ ['fc','fa','hs'].forEach(i=>$(i).onchange=render);$('q').oninput=render;
+ $('tx').value=txt;$('tx').oninput=()=>{txt=$('tx').value;ST.s('qwdev-msg2',txt);render()};
+ $('reset').onclick=()=>{txt=DEF;$('tx').value=txt;ST.s('qwdev-msg2',txt);render()};
+ $('copy').onclick=async()=>{const t=D.filter(x=>sent[x[0]]).map(x=>[x[1],x[3].map(m=>'0'+m.slice(3)).join(' / '),new Date(sent[x[0]]).toLocaleDateString('en-CA')].join('\t')).join('\n');
+  try{await navigator.clipboard.writeText(t);toast('تم النسخ')}catch(e){toast('النسخ غير متاح هنا')}};
+ render();
+}
+start();
+}
+</script></body></html>
